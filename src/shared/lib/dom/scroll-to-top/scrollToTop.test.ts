@@ -12,7 +12,8 @@ describe('scrollToTop', () => {
 
 		scrollToTop();
 
-		expect(scrollTo).toHaveBeenCalledExactlyOnceWith({
+		expect(scrollTo).toHaveBeenCalledTimes(1);
+		expect(scrollTo).toHaveBeenCalledWith({
 			top: 0,
 			behavior: 'smooth'
 		});
@@ -24,7 +25,8 @@ describe('scrollToTop', () => {
 
 		scrollToTop(undefined, { behavior: 'instant' });
 
-		expect(scrollTo).toHaveBeenCalledExactlyOnceWith({
+		expect(scrollTo).toHaveBeenCalledTimes(1);
+		expect(scrollTo).toHaveBeenCalledWith({
 			top: 0,
 			behavior: 'instant'
 		});
@@ -38,7 +40,8 @@ describe('scrollToTop', () => {
 
 		scrollToTop(element, { behavior: 'auto' });
 
-		expect(elementScrollTo).toHaveBeenCalledExactlyOnceWith({
+		expect(elementScrollTo).toHaveBeenCalledTimes(1);
+		expect(elementScrollTo).toHaveBeenCalledWith({
 			top: 0,
 			behavior: 'auto'
 		});
@@ -51,7 +54,8 @@ describe('scrollToTop', () => {
 
 		scrollToTop(null);
 
-		expect(scrollTo).toHaveBeenCalledExactlyOnceWith({
+		expect(scrollTo).toHaveBeenCalledTimes(1);
+		expect(scrollTo).toHaveBeenCalledWith({
 			top: 0,
 			behavior: 'smooth'
 		});
