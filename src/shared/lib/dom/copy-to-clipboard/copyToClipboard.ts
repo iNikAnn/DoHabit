@@ -5,7 +5,7 @@ interface CopyToClipboardParams {
 /**
  * Copies text to the system clipboard.
  */
-async function copyToClipboard({ text }: CopyToClipboardParams) {
+async function copyToClipboard({ text }: CopyToClipboardParams): Promise<boolean> {
 	if (typeof window === 'undefined' || !navigator?.clipboard) {
 		return false;
 	}
