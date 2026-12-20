@@ -1,71 +1,72 @@
 import styles from './Calendar.module.css';
 import { useMemo } from 'react';
 import Month from '../month/Month';
-import { countDaysBetween, getDatesRange } from '@shared/lib/date-time';
+import { getCalendarRange } from '../lib/getCalendarRange';
 
 interface CalendarProps {
+	/** First month of the range. Defaults to a trailing range ending at the current month. */
+	startMonth?: Date;
+	/** Number of rendered months. Defaults to two trailing months. */
+	monthsCount?: number;
+	columns?: number;
+
 	highlightToday?: boolean;
 	showDayNames?: boolean;
 	showDayNumbers?: boolean;
+
 	getCompletedDates: (days: string[]) => Set<string>;
 }
 
-const VISIBLE_MONTHS_COUNT = 2;
+const DEFAULT_MONTHS_COUNT = 2;
+const DEFAULT_COLUMNS = 2;
 
 /**
  * Main calendar component.
  */
 function Calendar(props: CalendarProps) {
 	const {
+		startMonth,
+		monthsCount = DEFAULT_MONTHS_COUNT,
+		columns = DEFAULT_COLUMNS,
 		highlightToday,
 		showDayNames,
 		showDayNumbers,
 		getCompletedDates,
 	} = props;
 
-	const now = new Date();
-	const currentYear = now.getFullYear();
-	const currentMonth = now.getMonth();
+	const now = useMemo(() => new Date(), []);
+	const startYear = startMonth?.getFullYear();
+	const startMonthIndex = startMonth?.getMonth();
 
-	// Set range boundaries
-	const firstDay = useMemo(
-		() => new Date(currentYear, currentMonth - VISIBLE_MONTHS_COUNT + 1, 1),
-		[currentMonth, currentYear]
-	);
-
-	const lastDay = new Date(currentYear, currentMonth + 1, 0);
-
-	// Get total days including start and end dates
-	const daysCount = countDaysBetween(firstDay, lastDay) + 2;
-
-	// Create date strings and get status set
-	const datesRange = useMemo(
-		() => getDatesRange(daysCount, { from: firstDay }),
-		[daysCount, firstDay]
+	const { months, datesRange } = useMemo(
+		() => getCalendarRange({
+			monthsCount,
+			now,
+			start: startYear === undefined || startMonthIndex === undefined
+				? undefined
+				: { year: startYear, month: startMonthIndex }
+		}),
+		[monthsCount, now, startMonthIndex, startYear]
 	);
 
 	const completedSet = getCompletedDates(datesRange);
 
 	return (
 		<div
-			style={{ gridTemplateColumns: `repeat(${VISIBLE_MONTHS_COUNT}, 1fr)` }}
+			style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
 			className={styles.calendar}
 		>
-			{Array.from({ length: VISIBLE_MONTHS_COUNT }).map((_, i) => {
-				const monthDate = new Date(currentYear, currentMonth - i, 1);
-
-				return (
-					<Month
-						key={monthDate.toISOString()}
-						today={now}
-						monthDate={monthDate}
-						completedSet={completedSet}
-						highlightToday={highlightToday}
-						showDayNames={showDayNames}
-						showDayNumbers={showDayNumbers}
-					/>
-				);
-			}).reverse()} {/* Sort months from oldest to newest */}
+			{months.map((monthDate) => (
+				<Month
+					key={monthDate.toISOString()}
+					today={now}
+					monthDate={monthDate}
+					completedSet={completedSet}
+					highlightToday={highlightToday}
+					showDayNames={showDayNames}
+					showDayNumbers={showDayNumbers}
+				/>
+			))}
 		</div>
 	);
 }
