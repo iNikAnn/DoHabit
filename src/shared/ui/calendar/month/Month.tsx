@@ -17,6 +17,7 @@ interface Props {
 	highlightToday?: boolean;
 	showDayNames?: boolean;
 	showDayNumbers?: boolean;
+	showMonthNames?: boolean;
 }
 
 const DPR = window.devicePixelRatio ?? 1;
@@ -34,7 +35,8 @@ function Month(props: Props) {
 		completedSet,
 		highlightToday,
 		showDayNames,
-		showDayNumbers
+		showDayNumbers,
+		showMonthNames
 	} = props;
 
 	// UI localization
@@ -157,9 +159,11 @@ function Month(props: Props) {
 
 	return (
 		<div className={styles.month}>
-			<div className={styles.monthTitle}>
-				{monthTitle}
-			</div>
+			{showMonthNames && (
+				<div className={styles.monthTitle}>
+					{monthTitle}
+				</div>
+			)}
 
 			<canvas
 				ref={canvasRef}

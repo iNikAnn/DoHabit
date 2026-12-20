@@ -14,6 +14,7 @@ interface CalendarProps {
 	paletteStyle: PaletteStyle;
 
 	highlightToday?: boolean;
+	showMonthNames?: boolean;
 	showDayNames?: boolean;
 	showDayNumbers?: boolean;
 
@@ -33,6 +34,7 @@ function Calendar(props: CalendarProps) {
 		columns = DEFAULT_COLUMNS,
 		paletteStyle,
 		highlightToday,
+		showMonthNames,
 		showDayNames,
 		showDayNumbers,
 		getCompletedDates,
@@ -70,6 +72,7 @@ function Calendar(props: CalendarProps) {
 					monthDate={monthDate}
 					completedSet={completedSet}
 					highlightToday={highlightToday}
+					showMonthNames={showMonthNames}
 					showDayNames={showDayNames}
 					showDayNumbers={showDayNumbers}
 				/>

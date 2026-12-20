@@ -77,6 +77,7 @@ function HabitStatisticsPage() {
 					columns={3}
 					paletteStyle={paletteStyle}
 					highlightToday={true}
+					showMonthNames={true}
 					getCompletedDates={(days) => getCompletedDatesSet(completedDays, ...days)}
 				/>
 			),
