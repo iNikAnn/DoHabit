@@ -4,13 +4,11 @@ import { AnimatePresence } from 'framer-motion';
 import HabitListEmpty from '../habit-list-empty/HabitListEmpty';
 import HabitListItem from '../habit-list-item/HabitListItem';
 import { useHabitsStore } from '@entities/habit';
-import { getAppPalette } from '@shared/lib/theme';
+import { getPaletteStyle } from '@shared/lib/theme';
 
 interface HabitListProps {
 	isArchive?: boolean;
 }
-
-const palette = getAppPalette();
 
 /**
  * Habit list widget.
@@ -46,7 +44,7 @@ function HabitList(props: HabitListProps) {
 						key={habit.id}
 						habit={habit}
 						index={index}
-						colorVariants={palette[habit.colorIndex] ?? palette[0]}
+						paletteStyle={getPaletteStyle(habit.colorIndex)}
 						isArchive={isArchive}
 					/>
 				))}

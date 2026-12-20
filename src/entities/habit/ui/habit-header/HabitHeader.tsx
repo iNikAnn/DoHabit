@@ -35,8 +35,8 @@ function HabitHeader(props: HabitHeaderProps) {
 					<div className={styles.description}>
 						<div
 							style={{
-								backgroundColor: 'var(--habit-color-dark)',
-								color: 'var(--habit-color-base)'
+								backgroundColor: 'var(--darkened-color)',
+								color: 'var(--base-color)'
 							}}
 							className={styles.badge}
 						>

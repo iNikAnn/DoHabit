@@ -10,7 +10,7 @@
 
 /* icon */
 .iconWrapper {
-	color: var(--habit-color-base);
+	color: var(--base-color);
 }
 
 .iconWrapper,
@@ -22,7 +22,7 @@
 	width: 48px;
 	height: 48px;
 	padding: 0;
-	background-color: var(--habit-color-dark);
+	background-color: var(--darkened-color);
 	border-radius: var(--border-radius-tertiary);
 }
 

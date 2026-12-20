@@ -73,8 +73,8 @@ function UpdateHabitProgress({ habit }: Props) {
 			<Button
 				style={{
 					backgroundColor: isCompleted
-						? 'var(--habit-color-base)'
-						: 'var(--habit-color-dark)'
+						? 'var(--base-color)'
+						: 'var(--darkened-color)'
 				}}
 				className={styles.button}
 				{...attrs}
@@ -87,7 +87,7 @@ function UpdateHabitProgress({ habit }: Props) {
 
 				{/* Render faint check for uncompleted single-step habits */}
 				{(!isCompleted && frequency === 1) && (
-					<FaCheck color="var(--habit-color-soft)" />
+					<FaCheck color="var(--softened-color)" />
 				)}
 
 				{/* Render progress bar for active multi-step habits */}
@@ -98,8 +98,8 @@ function UpdateHabitProgress({ habit }: Props) {
 						styles={{
 							...buildStyles({
 								strokeLinecap: 'butt',
-								pathColor: 'var(--habit-color-base)',
-								trailColor: 'var(--habit-color-soft)',
+								pathColor: 'var(--base-color)',
+								trailColor: 'var(--softened-color)',
 								textColor: 'var(--color-primary)',
 							}),
 							root: {
@@ -111,7 +111,7 @@ function UpdateHabitProgress({ habit }: Props) {
 						<RadialSeparators
 							count={frequency}
 							style={{
-								background: 'var(--habit-color-dark)',
+								background: 'var(--darkened-color)',
 								width: '2px',
 								// This needs to be equal to props.strokeWidth
 								height: `${18}%`

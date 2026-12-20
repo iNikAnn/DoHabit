@@ -1,12 +1,13 @@
 // import styles from './CompactCalendar.module.css';
 import { useEffect, useMemo, useRef } from 'react';
-// import clsx from 'clsx';
 import { formatDate, getDatesRange } from '@shared/lib/date-time';
+import { type PaletteStyle } from '@shared/lib/theme';
 
 interface Props {
 	weeksCount?: number;
 	highlightToday?: boolean;
 	getCompletedDates: (days: string[]) => Set<string>;
+	paletteStyle: PaletteStyle;
 }
 
 const DPR = window.devicePixelRatio ?? 1;
@@ -20,7 +21,8 @@ function CompactCalendar(props: Props) {
 	const {
 		weeksCount = 20,
 		highlightToday,
-		getCompletedDates
+		getCompletedDates,
+		paletteStyle
 	} = props;
 
 	const now = new Date();
@@ -66,8 +68,8 @@ function CompactCalendar(props: Props) {
 		canvas.height = logicalHeight * DPR;
 
 		canvas.style.borderColor = 'var(--color-primary)';
-		canvas.style.color = 'var(--habit-color-base)';
-		canvas.style.backgroundColor = 'var(--habit-color-dark)';
+		canvas.style.color = 'var(--base-color)';
+		canvas.style.backgroundColor = 'var(--darkened-color)';
 
 		const {
 			borderColor: strokeColor,
@@ -106,15 +108,17 @@ function CompactCalendar(props: Props) {
 				}
 			});
 		});
-	}, [completedSet, highlightToday, todayStr, weeks, weeksCount]);
+	}, [completedSet, highlightToday, paletteStyle, todayStr, weeks, weeksCount]);
 
 	return (
 		<canvas
 			ref={canvasRef}
+			className='paletteItem'
 			style={{
 				display: 'block',
 				width: '100%',
-				height: 'auto'
+				height: 'auto',
+				...paletteStyle
 			}}
 		/>
 	);
@@ -136,8 +140,8 @@ function CompactCalendar(props: Props) {
 	// 							key={date}
 	// 							style={{
 	// 								backgroundColor: isCompleted
-	// 									? 'var(--habit-color-base)'
-	// 									: 'var(--habit-color-dark)',
+	// 									? 'var(--base-color)'
+	// 									: 'var(--darkened-color)',
 	// 							}}
 	// 							className={clsx(
 	// 								styles.day,

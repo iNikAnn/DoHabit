@@ -7,13 +7,13 @@ import { RestoreHabit } from '@features/restore-habit';
 import { UpdateHabitProgress } from '@features/update-habit-progress';
 import { getCompletedDatesSet, HabitCard, type Habit } from '@entities/habit';
 import { useSettingsStore } from '@entities/settings';
-import type { ColorVariants } from '@shared/lib/theme';
+import { type PaletteStyle } from '@shared/lib/theme';
 import { Calendar, CompactCalendar } from '@shared/ui';
 
 interface HabitListItemProps {
 	habit: Habit;
 	index: number;
-	colorVariants: ColorVariants;
+	paletteStyle: PaletteStyle;
 	isArchive: boolean;
 }
 
@@ -21,7 +21,7 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 	const {
 		habit,
 		index,
-		colorVariants,
+		paletteStyle,
 		isArchive
 	} = props;
 
@@ -39,7 +39,8 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 		showDayNumbers: settings.calendarShowDayNumbers,
 		getCompletedDates: (days: string[]) => (
 			getCompletedDatesSet(habit.completedDays, ...days)
-		)
+		),
+		paletteStyle
 	};
 
 	const calendar = !isArchive
@@ -61,13 +62,13 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 			<HabitCard
 				habit={habit}
 				headerAction={headerAction}
-				colorVariants={colorVariants}
+				paletteStyle={paletteStyle}
 				currentStreak={isArchive ? undefined : habitStats.currentStreak}
 				content={calendar}
 				onClick={(e) => !isArchive && openHabitMenu({
 					habit,
 					habitStats,
-					colorVariants,
+					paletteStyle,
 					cardElement: e.currentTarget
 				})}
 			/>

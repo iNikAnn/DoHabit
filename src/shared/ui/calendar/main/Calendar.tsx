@@ -1,7 +1,9 @@
 import styles from './Calendar.module.css';
 import { useMemo } from 'react';
+import clsx from 'clsx';
 import Month from '../month/Month';
 import { getCalendarRange } from '../lib/getCalendarRange';
+import { type PaletteStyle } from '@shared/lib/theme';
 
 interface CalendarProps {
 	/** First month of the range. Defaults to a trailing range ending at the current month. */
@@ -9,6 +11,7 @@ interface CalendarProps {
 	/** Number of rendered months. Defaults to two trailing months. */
 	monthsCount?: number;
 	columns?: number;
+	paletteStyle: PaletteStyle;
 
 	highlightToday?: boolean;
 	showDayNames?: boolean;
@@ -28,6 +31,7 @@ function Calendar(props: CalendarProps) {
 		startMonth,
 		monthsCount = DEFAULT_MONTHS_COUNT,
 		columns = DEFAULT_COLUMNS,
+		paletteStyle,
 		highlightToday,
 		showDayNames,
 		showDayNumbers,
@@ -53,8 +57,11 @@ function Calendar(props: CalendarProps) {
 
 	return (
 		<div
-			style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
-			className={styles.calendar}
+			style={{
+				gridTemplateColumns: `repeat(${columns}, 1fr)`,
+				...paletteStyle
+			}}
+			className={clsx('paletteItem', styles.calendar)}
 		>
 			{months.map((monthDate) => (
 				<Month

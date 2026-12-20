@@ -3,13 +3,13 @@ import { type CSSProperties, type ReactNode } from 'react';
 import clsx from 'clsx';
 import type { Habit } from '../../model/types';
 import HabitHeader from '../habit-header/HabitHeader';
-import { type ColorVariants } from '@shared/lib/theme';
+import { type PaletteStyle } from '@shared/lib/theme';
 import { Card } from '@shared/ui';
 
 interface HabitCardProps {
 	habit: Habit;
 	headerAction?: ReactNode;
-	colorVariants: ColorVariants;
+	paletteStyle: PaletteStyle;
 	currentStreak?: number;
 	content?: ReactNode;
 	onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
@@ -19,19 +19,15 @@ function HabitCard(props: HabitCardProps) {
 	const {
 		habit,
 		headerAction,
-		colorVariants,
+		paletteStyle,
 		currentStreak,
 		content,
 		onClick
 	} = props;
 
-	// Dynamic colors as CSS variables
 	const style = {
 		padding: 0,
-		'--habit-color-base': colorVariants.baseColor,
-		'--habit-color-dark': colorVariants.darkenedColor,
-		'--habit-color-soft': colorVariants.softenedColor,
-		...colorVariants.style
+		...paletteStyle
 	} as CSSProperties;
 
 	return (

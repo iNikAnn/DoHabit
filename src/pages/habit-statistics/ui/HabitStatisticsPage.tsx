@@ -9,7 +9,7 @@ import { StreakOverview } from '@widgets/habit-stats/streak-overview';
 import { TotalCompletedMetric } from '@widgets/habit-stats/total-completed-metric';
 import { WeekdayChart } from '@widgets/habit-stats/weekday-chart';
 import { getCompletedDatesSet, getStreaks, useHabitsStore } from '@entities/habit';
-import { getAppPalette } from '@shared/lib/theme';
+import { getPaletteStyle } from '@shared/lib/theme';
 import { Calendar, useDialogStore, YearPicker } from '@shared/ui';
 import { useInitialRouteState } from '@shared/lib/router';
 
@@ -21,8 +21,7 @@ function HabitStatisticsPage() {
 	const openDialog = useDialogStore((s) => s.open);
 	const closeDialog = useDialogStore((s) => s.close);
 
-	const colorVariants = getAppPalette()[habit ? habit.colorIndex : 0];
-	const { baseColor } = colorVariants;
+	const paletteStyle = getPaletteStyle(habit?.colorIndex ?? 0);
 
 	const completedDays = habit ? habit.completedDays : [];
 
@@ -62,10 +61,11 @@ function HabitStatisticsPage() {
 	// FIXME: Canvas API doesn't support CSS color functions, so resolve them manually here.
 	const tempDiv = document.createElement('div');
 	tempDiv.className = clsx('paletteItem', styles.statistics);
-	tempDiv.style.setProperty('--hue', colorVariants.style['--hue']);
-	tempDiv.style.color = baseColor;
+	tempDiv.style.setProperty('--hue', paletteStyle['--hue']);
+	tempDiv.style.color = 'var(--base-color)';
 	document.querySelector('.App')?.append(tempDiv);
 	const computedColor = getComputedStyle(tempDiv).color;
+	tempDiv.remove();
 
 	const handleOpenYearCalendar = () => {
 		openDialog({
@@ -75,6 +75,7 @@ function HabitStatisticsPage() {
 					startMonth={new Date(selectedYear, 0, 1)}
 					monthsCount={12}
 					columns={4}
+					paletteStyle={paletteStyle}
 					highlightToday={true}
 					getCompletedDates={(days) => getCompletedDatesSet(completedDays, ...days)}
 				/>
@@ -89,7 +90,7 @@ function HabitStatisticsPage() {
 
 	return (
 		<div
-			style={colorVariants.style}
+			style={paletteStyle}
 			className={clsx('paletteItem', styles.statistics)}
 		>
 			<YearPicker

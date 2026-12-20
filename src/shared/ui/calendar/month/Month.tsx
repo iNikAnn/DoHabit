@@ -66,9 +66,9 @@ function Month(props: Props) {
 		canvas.height = logicalHeight * DPR;
 
 		canvas.style.borderColor = 'var(--color-primary)';
-		canvas.style.color = 'var(--habit-color-base)';
-		canvas.style.backgroundColor = 'var(--habit-color-dark)';
-		canvas.style.accentColor = 'var(--habit-color-soft)';
+		canvas.style.color = 'var(--base-color)';
+		canvas.style.backgroundColor = 'var(--darkened-color)';
+		canvas.style.accentColor = 'var(--softened-color)';
 
 		const {
 			borderColor: strokeColor,
@@ -172,10 +172,10 @@ function Month(props: Props) {
 	// 			style={{
 	// 				color: isCompleted
 	// 					? 'inherit'
-	// 					: 'var(--habit-color-soft)',
+	// 					: 'var(--softened-color)',
 	// 				backgroundColor: isCompleted
-	// 					? 'var(--habit-color-base)'
-	// 					: 'var(--habit-color-dark)',
+	// 					? 'var(--base-color)'
+	// 					: 'var(--darkened-color)',
 	// 				outline: (isToday && highlightToday) ? '2px solid var(--color-primary)' : '',
 	// 				outlineOffset: '-2px',
 	// 			}}
@@ -197,7 +197,7 @@ function Month(props: Props) {
 	// 				style={{
 	// 					color: (isToday && isCurrentMonth)
 	// 						? 'inherit'
-	// 						: 'var(--habit-color-soft)',
+	// 						: 'var(--softened-color)',
 	// 				}}
 	// 				className={styles.weekday}
 	// 			>

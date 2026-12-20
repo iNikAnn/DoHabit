@@ -5,7 +5,7 @@ import { MdLibraryBooks } from 'react-icons/md';
 import { type Habit, useHabitsStore } from '@entities/habit';
 import { takeScreenshot } from '@shared/lib/dom';
 import { getNavigationTarget } from '@shared/lib/router';
-import { type ColorVariants } from '@shared/lib/theme';
+import { type PaletteStyle } from '@shared/lib/theme';
 import { type DrawerAction, useDrawerStore } from '@shared/ui';
 import type { CSSProperties } from 'react';
 
@@ -16,7 +16,7 @@ interface OpenMenuParams {
 		isTodayCompleted: boolean;
 		currentStreak: number;
 	};
-	colorVariants: ColorVariants;
+	paletteStyle: PaletteStyle;
 	cardElement: HTMLElement;
 }
 
@@ -36,15 +36,13 @@ function useHabitActions() {
 				isTodayCompleted,
 				currentStreak
 			},
-			colorVariants,
+			paletteStyle,
 			cardElement
 		} = params;
 
-		const { darkenedColor, style } = colorVariants;
-
 		const buttonStyle: CSSProperties = {
-			backgroundColor: darkenedColor,
-			...style
+			backgroundColor: 'var(--darkened-color)',
+			...paletteStyle
 		};
 
 		return [

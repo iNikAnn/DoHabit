@@ -1,7 +1,7 @@
 import styles from './HabitColorPicker.module.css';
 import { useTranslation } from 'react-i18next';
 import { type Habit } from '@entities/habit';
-import { getAppPalette } from '@shared/lib/theme';
+import { getPaletteHues, getPaletteStyle } from '@shared/lib/theme';
 import { SectionHeader } from '@shared/ui';
 
 interface Props {
@@ -11,22 +11,25 @@ interface Props {
 
 function HabitColorPicker({ habits, initialColorIndex = 0 }: Props) {
 	const { t } = useTranslation();
-	const palette = getAppPalette();
+	const hues = getPaletteHues();
 	const usedColors = new Set(habits.map((h) => h.colorIndex));
 
-	const colorList = palette.map(({ baseColor, style }, index) => {
+	const colorList = hues.map((hue, index) => {
 		const isUsed = usedColors.has(index);
 
 		return (
 			<label
-				key={`${baseColor}-${style['--hue']}`}
-				style={{ backgroundColor: baseColor, ...style }}
+				key={hue}
+				style={{
+					backgroundColor: 'var(--base-color)',
+					...getPaletteStyle(index)
+				}}
 				className={`paletteItem ${styles.label}`}
 			>
 				<input
 					type='radio'
 					name='colorIndex'
-					id={baseColor}
+					id={`color-${index}`}
 					value={index}
 					defaultChecked={index === initialColorIndex || !index}
 				/>
