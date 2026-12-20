@@ -1,2 +1,2 @@
-export type { ColorScheme, ColorVariants } from './types';
-export { getAppPalette } from './get-app-palette/getAppPalette';
+export type { ColorScheme, PaletteStyle } from './types';
+export { getPaletteHues, getPaletteStyle } from './palette';
