@@ -74,7 +74,7 @@ function HabitStatisticsPage() {
 				<Calendar
 					startMonth={new Date(selectedYear, 0, 1)}
 					monthsCount={12}
-					columns={4}
+					columns={3}
 					paletteStyle={paletteStyle}
 					highlightToday={true}
 					getCompletedDates={(days) => getCompletedDatesSet(completedDays, ...days)}

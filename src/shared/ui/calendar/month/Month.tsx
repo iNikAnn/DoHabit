@@ -1,8 +1,14 @@
-// import styles from './Month.module.css';
-import { useEffect, useRef } from 'react';
+import styles from './Month.module.css';
+import { useEffect, useMemo, useRef } from 'react';
 import { startCase } from 'es-toolkit';
 import { useTranslation } from 'react-i18next';
-import { formatDate, getDaysInMonth, getMonthStartOffset, getWeekdayLabels } from '@shared/lib/date-time';
+import {
+	formatDate,
+	getDaysInMonth,
+	getMonthLabels,
+	getMonthStartOffset,
+	getWeekdayLabels
+} from '@shared/lib/date-time';
 
 interface Props {
 	today: Date;
@@ -39,6 +45,11 @@ function Month(props: Props) {
 	const month = monthDate.getMonth();
 	const monthStr = String(month + 1).padStart(2, '0');
 	const weekdayLables = getWeekdayLabels(lang, { length: lang === 'zh' ? 'narrow' : 'short' });
+
+	const monthTitle = useMemo(() => {
+		const label = getMonthLabels(lang)[month] ?? '';
+		return startCase(label);
+	}, [lang, month]);
 
 	// Get total days and empty cells before first day
 	const daysInMonth = getDaysInMonth(monthDate);
@@ -145,14 +156,20 @@ function Month(props: Props) {
 	}, [completedSet, highlightToday, month, monthStr, rows, startOffset, showDayNames, showDayNumbers, today, totalCells, weekdayLables, year]);
 
 	return (
-		<canvas
-			ref={canvasRef}
-			style={{
-				display: 'block',
-				width: '100%',
-				height: 'auto'
-			}}
-		/>
+		<div className={styles.month}>
+			<div className={styles.monthTitle}>
+				{monthTitle}
+			</div>
+
+			<canvas
+				ref={canvasRef}
+				style={{
+					display: 'block',
+					width: '100%',
+					height: 'auto'
+				}}
+			/>
+		</div>
 	);
 
 	// TODO: Remove this legacy DOM-based rendering after verifying canvas stability and performance

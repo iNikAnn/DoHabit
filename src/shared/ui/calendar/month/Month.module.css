@@ -5,6 +5,14 @@
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.monthTitle {
+	margin-bottom: 4px;
+	font-size: 0.75rem;
+	font-weight: bold;
+	line-height: 1.2;
+	color: var(--softened-color);
+}
+
 .daysGrid,
 .weekdaysGrid {
 	display: grid;
