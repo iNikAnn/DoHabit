@@ -1,21 +1,25 @@
 import styles from './HabitStatisticsPage.module.css';
 import { useState } from 'react';
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { type ChartOptions } from 'chart.js';
 import { MonthlyChart } from '@widgets/habit-stats/monthly-chart';
 import { StreakHistory } from '@widgets/habit-stats/streak-history';
 import { StreakOverview } from '@widgets/habit-stats/streak-overview';
 import { TotalCompletedMetric } from '@widgets/habit-stats/total-completed-metric';
 import { WeekdayChart } from '@widgets/habit-stats/weekday-chart';
-import { getStreaks, useHabitsStore } from '@entities/habit';
+import { getCompletedDatesSet, getStreaks, useHabitsStore } from '@entities/habit';
 import { getAppPalette } from '@shared/lib/theme';
-import { YearPicker } from '@shared/ui';
+import { Calendar, useDialogStore, YearPicker } from '@shared/ui';
 import { useInitialRouteState } from '@shared/lib/router';
 
 function HabitStatisticsPage() {
+	const { t } = useTranslation();
 	const { habitId } = useInitialRouteState<'STATISTICS'>();
 	const habits = useHabitsStore((s) => s.habits);
 	const habit = habits.find((h) => h.id === habitId);
+	const openDialog = useDialogStore((s) => s.open);
+	const closeDialog = useDialogStore((s) => s.close);
 
 	const colorVariants = getAppPalette()[habit ? habit.colorIndex : 0];
 	const { baseColor } = colorVariants;
@@ -63,6 +67,26 @@ function HabitStatisticsPage() {
 	document.querySelector('.App')?.append(tempDiv);
 	const computedColor = getComputedStyle(tempDiv).color;
 
+	const handleOpenYearCalendar = () => {
+		openDialog({
+			title: t('habits.stats.yearCalendarTitle', { year: selectedYear }),
+			children: (
+				<Calendar
+					startMonth={new Date(selectedYear, 0, 1)}
+					monthsCount={12}
+					columns={4}
+					highlightToday={true}
+					getCompletedDates={(days) => getCompletedDatesSet(completedDays, ...days)}
+				/>
+			),
+			actions: [{
+				label: t('common.close'),
+				variant: 'secondary',
+				onClick: closeDialog
+			}]
+		});
+	};
+
 	return (
 		<div
 			style={colorVariants.style}
@@ -73,6 +97,8 @@ function HabitStatisticsPage() {
 				min={earliestYear}
 				max={currYear}
 				onChange={setSelectedYear}
+				onYearClick={handleOpenYearCalendar}
+				yearButtonLabel={t('habits.stats.yearCalendarButton', { year: selectedYear })}
 			/>
 
 			<StreakOverview

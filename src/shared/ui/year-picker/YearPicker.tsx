@@ -1,5 +1,6 @@
 import styles from './YearPicker.module.css';
-import { FaMinus, FaPlus } from 'react-icons/fa';
+import clsx from 'clsx';
+import { FaCalendarAlt, FaMinus, FaPlus } from 'react-icons/fa';
 import { Button, Card } from '@shared/ui';
 
 interface YearPickerProps {
@@ -7,6 +8,8 @@ interface YearPickerProps {
 	min: number;
 	max: number;
 	onChange: (v: number) => void;
+	onYearClick?: () => void;
+	yearButtonLabel?: string;
 }
 
 /**
@@ -18,7 +21,9 @@ function YearPicker(props: YearPickerProps) {
 		value,
 		min,
 		max,
-		onChange
+		onChange,
+		onYearClick,
+		yearButtonLabel
 	} = props;
 
 	const handleDecrease = () => {
@@ -42,7 +47,19 @@ function YearPicker(props: YearPickerProps) {
 				<FaMinus onClick={handleDecrease} />
 			</Button>
 
-			<h2>{value}</h2>
+			<h2>
+				{onYearClick ? (
+					<Button
+						className={clsx(styles.button, styles.yearButton)}
+						variant='secondary'
+						aria-label={yearButtonLabel}
+						onClick={onYearClick}
+					>
+						{value}
+						<FaCalendarAlt aria-hidden />
+					</Button>
+				) : value}
+			</h2>
 
 			<Button
 				className={styles.button}

@@ -18,3 +18,16 @@
 	height: 48px;
 	border-radius: calc(var(--border-radius-secondary) - 6px);
 }
+
+/* year */
+.yearButton {
+	width: auto;
+	padding: 0 16px;
+	font-size: 1.4rem;
+	color: var(--color-primary);
+}
+
+.yearButton svg {
+	width: 1.2rem;
+	height: 1.2rem;
+}
