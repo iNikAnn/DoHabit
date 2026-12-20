@@ -211,7 +211,9 @@
 			"totalCompletedDesc": "今年完成次数",
 			"totalCompletedTitle": "总计完成",
 			"weekdayChartDesc": "各星期的完成次数分布",
-			"weekdayChartTitle": "按星期统计完成度"
+			"weekdayChartTitle": "按星期统计完成度",
+			"yearCalendarButton": "打开 {{year}} 年日历",
+			"yearCalendarTitle": "{{year}} 年日历"
 		}
 	},
 	"menu": {

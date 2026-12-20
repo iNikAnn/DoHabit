@@ -211,7 +211,9 @@
 			"totalCompletedDesc": "Times completed during this year",
 			"totalCompletedTitle": "Total completions",
 			"weekdayChartDesc": "Distribution of completions across days",
-			"weekdayChartTitle": "Completions by weekday"
+			"weekdayChartTitle": "Completions by weekday",
+			"yearCalendarButton": "Open calendar for {{year}}",
+			"yearCalendarTitle": "Calendar for {{year}}"
 		}
 	},
 	"menu": {

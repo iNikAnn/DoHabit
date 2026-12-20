@@ -211,7 +211,9 @@
 			"totalCompletedDesc": "За этот год",
 			"totalCompletedTitle": "Выполнено раз",
 			"weekdayChartDesc": "Распределение активности по дням",
-			"weekdayChartTitle": "Выполнения по дням недели"
+			"weekdayChartTitle": "Выполнения по дням недели",
+			"yearCalendarButton": "Открыть календарь за {{year}}",
+			"yearCalendarTitle": "Календарь за {{year}}"
 		}
 	},
 	"menu": {

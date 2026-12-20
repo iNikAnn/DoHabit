@@ -211,7 +211,9 @@
 			"totalCompletedDesc": "Veces cumplido durante este año",
 			"totalCompletedTitle": "Cumplimientos totales",
 			"weekdayChartDesc": "Distribución de cumplimientos por día",
-			"weekdayChartTitle": "Cumplimientos por día"
+			"weekdayChartTitle": "Cumplimientos por día",
+			"yearCalendarButton": "Abrir calendario de {{year}}",
+			"yearCalendarTitle": "Calendario de {{year}}"
 		}
 	},
 	"menu": {

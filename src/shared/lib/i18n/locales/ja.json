@@ -211,7 +211,9 @@
 			"totalCompletedDesc": "今年の合計完了回数",
 			"totalCompletedTitle": "総完了数",
 			"weekdayChartDesc": "曜日ごとの達成内訳",
-			"weekdayChartTitle": "曜日別達成数"
+			"weekdayChartTitle": "曜日別達成数",
+			"yearCalendarButton": "{{year}}年のカレンダーを開く",
+			"yearCalendarTitle": "{{year}}年のカレンダー"
 		}
 	},
 	"menu": {

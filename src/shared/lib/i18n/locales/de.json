@@ -206,7 +206,9 @@
 			"totalCompletedDesc": "",
 			"totalCompletedTitle": "",
 			"weekdayChartDesc": "",
-			"weekdayChartTitle": ""
+			"weekdayChartTitle": "",
+			"yearCalendarButton": "Kalender für {{year}} öffnen",
+			"yearCalendarTitle": "Kalender für {{year}}"
 		}
 	},
 	"menu": {
