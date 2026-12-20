@@ -74,6 +74,9 @@ function Month(props: Props) {
 		const logicalWidth = canvas.clientWidth;
 		const cellSize = (logicalWidth - GAP * (COLS - 1)) / COLS;
 		const logicalHeight = rows * (cellSize + GAP) - GAP;
+		const radius = Math.min(RADIUS, cellSize * 0.2);
+		const todayStroke = Math.max(1, Math.min(2, cellSize * 0.12));
+		const todayInset = todayStroke / 2;
 
 		canvas.width = logicalWidth * DPR;
 		canvas.height = logicalHeight * DPR;
@@ -139,14 +142,20 @@ function Month(props: Props) {
 			ctx.fillStyle = isCompleted ? baseColor : darkColor;
 
 			ctx.beginPath();
-			ctx.roundRect(x, y, cellSize, cellSize, RADIUS);
+			ctx.roundRect(x, y, cellSize, cellSize, radius);
 			ctx.fill();
 
 			if (isToday && highlightToday) {
 				ctx.strokeStyle = strokeColor;
-				ctx.lineWidth = 2;
+				ctx.lineWidth = todayStroke;
 				ctx.beginPath();
-				ctx.roundRect(x + 1, y + 1, cellSize - 2, cellSize - 2, RADIUS);
+				ctx.roundRect(
+					x + todayInset,
+					y + todayInset,
+					cellSize - todayStroke,
+					cellSize - todayStroke,
+					Math.max(0, radius - todayInset)
+				);
 				ctx.stroke();
 			}
 
