@@ -44,7 +44,6 @@ function DonationListTop() {
 		}))
 		: [];
 
-
 	return (
 		<DonationStatus
 			isPending={isPending}
