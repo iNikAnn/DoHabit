@@ -1,26 +1,47 @@
-import { get } from 'idb-keyval';
+import { useAchievementsStore } from '@entities/achievement';
+import { useHabitsStore } from '@entities/habit';
+import { useNotesStore } from '@entities/note';
+import { useUserStore } from '@entities/user';
 import { STORAGE_KEYS } from '@shared/const';
 import { encryptJsonWithPassword } from '@shared/lib/crypto';
 import { formatDate } from '@shared/lib/date-time';
+import { waitForStoresHydration } from '@shared/lib/zustand';
 
 /**
  * Downloads a JSON file containing app data,
  * optionally encrypted with a user-provided password.
  */
 async function exportAppData(password?: string) {
-	// Collect data from all storage keys
-	const [user, habits, notes, achievements] = await Promise.all([
-		get(STORAGE_KEYS.USER),
-		get(STORAGE_KEYS.HABITS),
-		get(STORAGE_KEYS.NOTES),
-		get(STORAGE_KEYS.ACHIEVEMENTS)
+	await waitForStoresHydration([
+		useUserStore,
+		useHabitsStore,
+		useNotesStore,
+		useAchievementsStore
 	]);
 
+	// Take a snapshot from store memory
+	const user = useUserStore.getState().user;
+	const habits = useHabitsStore.getState().habits;
+	const notes = useNotesStore.getState().notes;
+	const unlockedAt = useAchievementsStore.getState().unlockedAt;
+
 	const dataToExport = {
-		[STORAGE_KEYS.USER]: user,
-		[STORAGE_KEYS.HABITS]: habits,
-		[STORAGE_KEYS.NOTES]: notes,
-		[STORAGE_KEYS.ACHIEVEMENTS]: achievements
+		[STORAGE_KEYS.USER]: {
+			state: { user },
+			version: useUserStore.persist.getOptions().version ?? 0
+		},
+		[STORAGE_KEYS.HABITS]: {
+			state: { habits },
+			version: useHabitsStore.persist.getOptions().version ?? 0
+		},
+		[STORAGE_KEYS.NOTES]: {
+			state: { notes },
+			version: useNotesStore.persist.getOptions().version ?? 0
+		},
+		[STORAGE_KEYS.ACHIEVEMENTS]: {
+			state: { unlockedAt },
+			version: useAchievementsStore.persist.getOptions().version ?? 0
+		}
 	};
 
 	// Keep the plain JSON format when no password was provided
