@@ -1,8 +1,8 @@
 # DoHabit | Privacy-First Habit Tracker ⚡
 
-![Screens](https://github.com/iNikAnn/DoHabit/blob/main/public/assets/img/Repo-Card-Template.jpg)
+![DoHabit app preview](https://github.com/iNikAnn/DoHabit/blob/main/public/assets/img/Repo-Card-Template.jpg)
 
-**DoHabit** is a lightweight, local-first habit tracker designed to respect your privacy. No registration, no ads, no cloud tracking - just open it and start building your routine instantly.
+**DoHabit** is a lightweight, local-first habit tracker designed to respect your privacy. No registration, no ads, no cloud tracking — just open it and start building your routine instantly.
 
 [🎯 Launch App](https://dohabit.app/)
 
@@ -10,9 +10,9 @@
 
 Unlike bloated, subscription-based trackers, DoHabit focuses strictly on privacy and speed:
 
-*   **🔒 100% Private:** Built on a Local-First architecture. Your data never leaves your device.
+*   **🔒 100% Private:** Built on a local-first architecture. Your data never leaves your device.
 *   **⚡ Zero Friction:** No sign-ups, no emails, no passwords. Ready to use in exactly 1 second.
-*   **✈️ True Offline:** Works flawlessly without internet-perfect for flights or subways.
+*   **✈️ True Offline:** Works flawlessly without internet — perfect for flights or subways.
 *   **✨ Premium Feel:** A distraction-free minimalist interface powered by smooth animations.
 
 ## 🗃️ Core Features
@@ -24,22 +24,46 @@ Unlike bloated, subscription-based trackers, DoHabit focuses strictly on privacy
 
 ## 🛠️ Tech Stack
 
-*   **Core:** React + TypeScript 6 + Vite
-*   **State:** Zustand (Lightweight & reactive)
-*   **Animation:** Framer Motion (Smooth layout transitions)
-*   **Storage:** IndexedDB (Reliable local database)
-*   **PWA:** `vite-pwa-plugin`
+*   **Core:** React 19 + TypeScript 6 + Vite 8
+*   **State:** Zustand (lightweight and reactive)
+*   **Animation:** Framer Motion (smooth layout transitions)
+*   **Storage:** IndexedDB (reliable local database)
+*   **Localization:** react-i18next
+*   **PWA:** `vite-plugin-pwa`
 
-## 📲 Installation
+## 📲 Install as an App
 
 DoHabit is a Progressive Web App (PWA). Follow the instructions for your device:
 
-### Android / Desktop (Chrome Required)
+### Android / Desktop (Chrome required)
+
 1. Open [DoHabit](https://dohabit.app/) in **Google Chrome**.
-2. Tap the **"Install"** prompt in the address bar.
+2. Tap or click the **"Install"** icon in the address bar.
 3. *Alternative:* Open Chrome menu (three dots) → **"Save and share"** → **"Install app"**.
 
-### iOS / Apple (Safari Required)
+### iOS / iPadOS (Safari required)
+
 1. Open [DoHabit](https://dohabit.app/) in **Safari**.
 2. Tap the **"Share"** button at the bottom of the screen.
 3. Scroll down and select **"Add to Home Screen"**.
+
+## 💻 Local Development
+
+Tested with Node.js 24 and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+## 🗂️ Project Structure
+
+The source follows a [Feature-Sliced Design](https://fsd.how/) layout:
+
+*   `src/app` — application shell, providers, router, and global styles.
+*   `src/pages` — route-level pages.
+*   `src/widgets` — composite UI blocks.
+*   `src/features` — user actions and use cases.
+*   `src/entities` — domain models and their UI.
+*   `src/shared` — reusable UI, utilities, and constants.
+*   `public` — static assets and PWA files.
