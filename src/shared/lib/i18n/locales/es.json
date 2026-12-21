@@ -270,7 +270,7 @@
 					"dialogs": {
 						"exportConfirm": "¿Descargar el archivo de copia de seguridad en tu dispositivo?",
 						"passwordPrompt": {
-							"desc": "Opcional: usa clave para proteger datos. Sin clave, la copia no se cifrará.",
+							"desc": "Opcional: introduce una contraseña para mayor protección.",
 							"submitBtn": "Descargar copia",
 							"title": "Cifrar copia"
 						}
@@ -291,7 +291,10 @@
 					},
 					"notifications": {
 						"error": "Algo salió mal durante la importación.",
+						"corrupted": "El archivo de copia está dañado.",
+						"newerVersion": "Esta copia se creó con una versión más reciente de la aplicación. Actualiza la aplicación e inténtalo de nuevo.",
 						"success": "¡Datos importados correctamente! La aplicación se recargará ahora.",
+						"unsupportedFormat": "Formato de copia no compatible. Usa una copia exportada por DoHabit.",
 						"wrongPassword": "Error al descifrar. La contraseña puede ser incorrecta o el archivo está dañado."
 					},
 					"title": "Importar"

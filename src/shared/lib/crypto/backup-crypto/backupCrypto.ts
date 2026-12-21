@@ -13,6 +13,9 @@ const PBKDF2_ITERATIONS = 310_000;
 const SALT_LENGTH = 16;
 const IV_LENGTH = 12;
 
+/** Built-in passphrase used when the backup has no user password. */
+const BUILTIN_KEY_SEED = 'dohabit-builtin-backup-key';
+
 /**
  * Self-describing envelope for an encrypted backup.
  * Kept as plain JSON so the import file picker still accepts it.
@@ -80,12 +83,13 @@ async function deriveKey(password: string, salt: Uint8Array, iterations: number)
 
 /**
  * Encrypts a JSON string with a user password.
+ * Uses the built-in key when no password is provided.
  * Returns the encrypted backup envelope as a JSON string.
  */
-export async function encryptJsonWithPassword(json: string, password: string): Promise<string> {
+export async function encryptJsonWithPassword(json: string, password?: string): Promise<string> {
 	const salt = crypto.getRandomValues(new Uint8Array(SALT_LENGTH));
 	const iv = crypto.getRandomValues(new Uint8Array(IV_LENGTH));
-	const key = await deriveKey(password, salt, PBKDF2_ITERATIONS);
+	const key = await deriveKey(password || BUILTIN_KEY_SEED, salt, PBKDF2_ITERATIONS);
 
 	const ciphertext = await crypto.subtle.encrypt(
 		{ name: 'AES-GCM', iv: iv as BufferSource },
@@ -124,13 +128,14 @@ export function isEncryptedBackup(data: unknown): data is EncryptedBackupEnvelop
 
 /**
  * Decrypts an encrypted backup envelope back into the original JSON string.
+ * Uses the built-in key when no password is provided.
  * Throws when the password is wrong or the file is corrupted
  * (AES-GCM authentication fails).
  */
-export async function decryptJsonWithPassword(envelope: EncryptedBackupEnvelope, password: string): Promise<string> {
+export async function decryptJsonWithPassword(envelope: EncryptedBackupEnvelope, password?: string): Promise<string> {
 	const salt = fromBase64(envelope.salt);
 	const iv = fromBase64(envelope.iv);
-	const key = await deriveKey(password, salt, envelope.kdf.iterations);
+	const key = await deriveKey(password || BUILTIN_KEY_SEED, salt, envelope.kdf.iterations);
 
 	const plaintext = await crypto.subtle.decrypt(
 		{ name: 'AES-GCM', iv: iv as BufferSource },

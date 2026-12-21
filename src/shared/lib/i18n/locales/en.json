@@ -270,7 +270,7 @@
 					"dialogs": {
 						"exportConfirm": "Download backup file to your device?",
 						"passwordPrompt": {
-							"desc": "Optional: Enter a password to protect your data. If left empty, the backup file will remain unencrypted.",
+							"desc": "Optional: Enter a password for stronger protection.",
 							"submitBtn": "Download backup",
 							"title": "Encrypt Backup"
 						}
@@ -291,7 +291,10 @@
 					},
 					"notifications": {
 						"error": "Something went wrong during import.",
+						"corrupted": "The backup file is corrupted.",
+						"newerVersion": "This backup was created in a newer app version. Update the app and try again.",
 						"success": "Data imported successfully! The application will now reload.",
+						"unsupportedFormat": "Unsupported backup file format. Use a backup exported by DoHabit.",
 						"wrongPassword": "Decryption failed. The password may be incorrect or the file is corrupted."
 					},
 					"title": "Import"

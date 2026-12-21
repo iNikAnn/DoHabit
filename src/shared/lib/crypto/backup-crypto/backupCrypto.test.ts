@@ -14,11 +14,20 @@ describe('backupCrypto', () => {
 		expect(decrypted).toBe(sampleJson);
 	});
 
-	it('does not contain the plaintext in the envelope', async () => {
-		const envelopeStr = await encryptJsonWithPassword(sampleJson, 'secret');
+	it('round-trips JSON encrypted with the built-in key', async () => {
+		const envelope = JSON.parse(await encryptJsonWithPassword(sampleJson));
 
-		expect(envelopeStr).not.toContain('Read');
-		expect(envelopeStr).not.toContain('habits');
+		expect(isEncryptedBackup(envelope)).toBe(true);
+		expect(await decryptJsonWithPassword(envelope)).toBe(sampleJson);
+	});
+
+	it('does not contain the plaintext in the envelope', async () => {
+		for (const password of ['secret', undefined]) {
+			const envelopeStr = await encryptJsonWithPassword(sampleJson, password);
+
+			expect(envelopeStr).not.toContain('Read');
+			expect(envelopeStr).not.toContain('habits');
+		}
 	});
 
 	it('produces a different ciphertext each time (random salt/iv)', async () => {
@@ -32,6 +41,13 @@ describe('backupCrypto', () => {
 
 	it('rejects a wrong password', async () => {
 		const envelope = JSON.parse(await encryptJsonWithPassword(sampleJson, 'right'));
+
+		await expect(decryptJsonWithPassword(envelope, 'wrong')).rejects.toThrow();
+		await expect(decryptJsonWithPassword(envelope)).rejects.toThrow();
+	});
+
+	it('rejects a wrong password for a built-in encrypted backup', async () => {
+		const envelope = JSON.parse(await encryptJsonWithPassword(sampleJson));
 
 		await expect(decryptJsonWithPassword(envelope, 'wrong')).rejects.toThrow();
 	});

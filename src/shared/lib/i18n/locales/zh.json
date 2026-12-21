@@ -270,7 +270,7 @@
 					"dialogs": {
 						"exportConfirm": "下载备份文件？",
 						"passwordPrompt": {
-							"desc": "可选：输入密码加密数据。如留空，备份文件将不加密。",
+							"desc": "可选：输入密码以增强保护。",
 							"submitBtn": "下载备份",
 							"title": "加密备份"
 						}
@@ -291,7 +291,10 @@
 					},
 					"notifications": {
 						"error": "导入过程中出错。",
+						"corrupted": "备份文件已损坏。",
+						"newerVersion": "此备份来自更新版本的应用。请更新应用后重试。",
 						"success": "导入成功！应用即将重载。",
+						"unsupportedFormat": "不支持的备份文件格式。请使用 DoHabit 导出的备份。",
 						"wrongPassword": "解密失败。密码可能不正确，或文件已损坏。"
 					},
 					"title": "导入"
