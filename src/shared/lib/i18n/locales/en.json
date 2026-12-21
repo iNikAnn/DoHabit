@@ -275,6 +275,10 @@
 							"title": "Encrypt Backup"
 						}
 					},
+					"notifications": {
+						"error": "Failed to export backup data.",
+						"success": "Backup file download started."
+					},
 					"title": "Export"
 				},
 				"import": {

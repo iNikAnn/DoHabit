@@ -275,6 +275,10 @@
 							"title": "加密备份"
 						}
 					},
+					"notifications": {
+						"error": "导出备份数据失败。",
+						"success": "备份文件下载已开始。"
+					},
 					"title": "导出"
 				},
 				"import": {

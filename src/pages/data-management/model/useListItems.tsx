@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { FaDownload, FaUpload } from 'react-icons/fa6';
 import { ImFire } from 'react-icons/im';
 import { FaInfoCircle } from 'react-icons/fa';
+import { toast } from 'sonner';
 import { clearAppData } from '@features/data-management/clear-data';
 import { exportAppData } from '@features/data-management/export-data';
 import { importAppData } from '@features/data-management/import-data';
@@ -11,6 +12,16 @@ import { getNavigationTarget } from '@shared/lib/router';
 function useListItems() {
 	const { t } = useTranslation();
 	const openDialog = useDialogStore((s) => s.open);
+
+	const handleExport = async (password?: string) => {
+		try {
+			await exportAppData(password);
+			toast.info(t('menu.dataManagement.backup.export.notifications.success'));
+		} catch (error) {
+			console.error('Failed to export app data:', error);
+			toast.error(t('menu.dataManagement.backup.export.notifications.error'));
+		}
+	};
 
 	const infoItems: ListItemProps[] = [
 		{
@@ -39,7 +50,7 @@ function useListItems() {
 					<PasswordForm
 						required={false}
 						submitLabel={t('menu.dataManagement.backup.export.dialogs.passwordPrompt.submitBtn')}
-						onSubmit={exportAppData}
+						onSubmit={handleExport}
 					/>
 				)
 			})

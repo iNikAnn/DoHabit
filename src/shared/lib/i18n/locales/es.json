@@ -275,6 +275,10 @@
 							"title": "Cifrar copia"
 						}
 					},
+					"notifications": {
+						"error": "No se pudo exportar la copia de seguridad.",
+						"success": "Se inició la descarga del archivo de copia de seguridad."
+					},
 					"title": "Exportar"
 				},
 				"import": {
