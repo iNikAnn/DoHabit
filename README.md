@@ -56,6 +56,8 @@ npm install
 npm run dev
 ```
 
+Contributor guidelines and project conventions are documented in [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ## 🗂️ Project Structure
 
 The source follows a [Feature-Sliced Design](https://fsd.how/) layout:
