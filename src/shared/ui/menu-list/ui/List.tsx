@@ -10,6 +10,7 @@ import { SectionHeader } from '@shared/ui';
 function List(props: ListProps) {
 	const {
 		title,
+		description,
 		extra,
 		categoryStyle,
 		titleStyle,
@@ -27,6 +28,7 @@ function List(props: ListProps) {
 			{title && (
 				<SectionHeader
 					title={title}
+					description={description}
 					titleStyle={titleStyle}
 					extra={extra}
 				/>
