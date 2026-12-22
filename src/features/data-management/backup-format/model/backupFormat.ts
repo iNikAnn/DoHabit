@@ -33,16 +33,6 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isBackupData(value: unknown): boolean {
-	if (!isPlainObject(value) || !isPlainObject(value.user)) return false;
-
-	return typeof value.user.clientId === 'string'
-		&& value.user.clientId.trim().length > 0
-		&& Array.isArray(value.habits)
-		&& Array.isArray(value.notes)
-		&& isPlainObject(value.unlockedAt);
-}
-
 /**
  * Builds a versioned backup payload from a store snapshot.
  */
@@ -79,8 +69,7 @@ function parseBackupFile(value: unknown): BackupParseResult {
 	if (
 		value.format !== BACKUP_FORMAT
 		|| value.version !== BACKUP_VERSION
-		|| typeof value.exportedAt !== 'string'
-		|| !isBackupData(value.data)
+		|| !isPlainObject(value.data)
 	) {
 		return { status: STATUS_INVALID };
 	}

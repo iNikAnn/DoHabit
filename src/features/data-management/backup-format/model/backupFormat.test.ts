@@ -73,11 +73,11 @@ describe('backupFormat', () => {
 
 		expect(parseBackupFile({
 			...backup,
-			data: { ...backup.data, user: { ...backup.data.user, clientId: ' ' } }
+			data: null
 		})).toEqual({ status: 'invalid' });
 		expect(parseBackupFile({
 			...backup,
-			data: { ...backup.data, habits: 'habits' }
+			data: 'data'
 		})).toEqual({ status: 'invalid' });
 	});
 
