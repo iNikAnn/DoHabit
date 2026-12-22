@@ -1,6 +1,7 @@
 import { useAchievementsStore } from '@entities/achievement';
 import { useHabitsStore } from '@entities/habit';
 import { useNotesStore } from '@entities/note';
+import { settingsStore } from '@entities/settings';
 import { useUserStore } from '@entities/user';
 import { createBackupFile } from '@features/data-management/backup-format';
 import { encryptJsonWithPassword } from '@shared/lib/crypto';
@@ -44,6 +45,12 @@ async function exportAppData(password?: string) {
 
 	// Cleanup the memory-held URL object
 	URL.revokeObjectURL(url);
+
+	// Store export time for the last-backup label, only after download starts.
+	settingsStore.getState().settingsDispatch({
+		type: 'updateSettings',
+		payload: { lastBackupAt: Date.now() }
+	});
 }
 
 export { exportAppData };
