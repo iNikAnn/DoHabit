@@ -44,7 +44,8 @@ User data is critical and mostly stored offline. Treat persisted formats as a pu
 - Add new persisted keys to `STORAGE_KEYS` in `src/shared/const/storage.ts`; do not hardcode new keys outside it. Legacy fallback keys in existing migrations are exceptions.
 - Main data is persisted in IndexedDB through `idb-keyval` and Zustand `persist`; settings use a localStorage-backed persist storage. Keep the existing hydration flags (`_hasHydrated`) up to date and wait for hydration before exporting or acting on persisted data.
 - When changing a persisted state shape, bump the store `version` and add a migration in `model/migrations.ts`. Never silently discard or break existing user data.
-- Backup export/import lives in `src/features/data-management`. Keep `exportAppData.ts` and `importAppData.tsx` in sync when adding, renaming, or removing persisted data. Check that backups round-trip and preserve the existing data.
+- Backup export/import lives in `src/features/data-management`. The backup format is defined in `backup-format` and is independent of `STORAGE_KEYS` and Zustand persist internals. Update `backup-format`, `exportAppData.ts`, and `importAppData.tsx` together; bump `BACKUP_VERSION` when the backup schema changes.
+- Every backup is encrypted (user password or built-in key). Backups include user, habits, notes, and achievements; settings are excluded.
 - Add tests for migrations and pure data transformations where practical.
 
 ## TypeScript and code style

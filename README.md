@@ -21,6 +21,9 @@ Unlike bloated, subscription-based trackers, DoHabit focuses strictly on privacy
 *   **Contextual Journals:** Keep daily notes inside each habit.
 *   **Analytics:** Clean, readable progress charts without bloated tables.
 *   **Achievements:** Unlock unique badges for streaks, consistency, and hidden milestones.
+*   **Backup & Restore:** Export your data to an encrypted backup file and import it on another device.
+
+> **Important:** DoHabit stores data only on this device. Clearing browser storage, uninstalling the app, or losing your device will erase your progress unless you have a backup.
 
 ## 🛠️ Tech Stack
 
