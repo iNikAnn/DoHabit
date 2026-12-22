@@ -3,15 +3,12 @@ import { FaCalendarDay, FaCalendarDays, FaCalendarWeek, FaClock, FaDownload, FaU
 import { FaBell } from 'react-icons/fa';
 import { ImFire } from 'react-icons/im';
 import { FaInfoCircle } from 'react-icons/fa';
-import { toast } from 'sonner';
 import { useSettingsStore, type BackupReminderInterval } from '@entities/settings';
 import { clearAppData } from '@features/data-management/clear-data';
-import { exportAppData } from '@features/data-management/export-data';
+import { openExportBackupDialog } from '@features/data-management/export-data';
 import { importAppData } from '@features/data-management/import-data';
 import {
-	PasswordForm,
 	Switch,
-	useDialogStore,
 	useDrawerStore,
 	type DrawerAction,
 	type ListItemProps
@@ -23,20 +20,9 @@ const BACKUP_REMINDER_INTERVALS: BackupReminderInterval[] = ['daily', 'weekly', 
 
 function useListItems() {
 	const { t, i18n } = useTranslation();
-	const openDialog = useDialogStore((s) => s.open);
 	const openDrawer = useDrawerStore((s) => s.open);
 	const settings = useSettingsStore((s) => s.settings);
 	const settingsDispatch = useSettingsStore((s) => s.settingsDispatch);
-
-	const handleExport = async (password?: string) => {
-		try {
-			await exportAppData(password);
-			toast.info(t('menu.dataManagement.backup.export.notifications.success'));
-		} catch (error) {
-			console.error('Failed to export app data:', error);
-			toast.error(t('menu.dataManagement.backup.export.notifications.error'));
-		}
-	};
 
 	const infoItems: ListItemProps[] = [
 		{
@@ -58,17 +44,7 @@ function useListItems() {
 			iconProps: { color: '#4cbe57' },
 			title: t('menu.dataManagement.backup.export.title'),
 			description: t('menu.dataManagement.backup.export.desc'),
-			onClick: () => openDialog({
-				title: t('menu.dataManagement.backup.export.dialogs.passwordPrompt.title'),
-				subTitle: t('menu.dataManagement.backup.export.dialogs.passwordPrompt.desc'),
-				children: (
-					<PasswordForm
-						required={false}
-						submitLabel={t('menu.dataManagement.backup.export.dialogs.passwordPrompt.submitBtn')}
-						onSubmit={handleExport}
-					/>
-				)
-			})
+			onClick: openExportBackupDialog
 		},
 
 		// Import
