@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
  */
 function DataManagementPage() {
 	const { t } = useTranslation();
-	const { infoItems, backupItems, dangerItems } = useListItems();
+	const { infoItems, backupItems, backupDescription, reminderItems, dangerItems } = useListItems();
 
 	return (
 		<div className={styles.page}>
@@ -19,7 +19,13 @@ function DataManagementPage() {
 
 			<List
 				title={t('menu.dataManagement.backup.sectionTitle')}
+				description={backupDescription}
 				items={backupItems}
+			/>
+
+			<List
+				title={t('menu.dataManagement.reminder.sectionTitle')}
+				items={reminderItems}
 			/>
 
 			<List
