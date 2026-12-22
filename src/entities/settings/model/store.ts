@@ -80,3 +80,5 @@ export const useSettingsStore = create<SettingsState>()(
 		}
 	)
 );
+
+export const settingsStore = useSettingsStore;
