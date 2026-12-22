@@ -138,6 +138,7 @@ function useListItems() {
 			description: t('menu.dataManagement.reminder.interval.desc', {
 				interval: t(`menu.dataManagement.reminder.interval.options.${settings.backupReminderInterval}`)
 			}),
+			disabled: !settings.backupReminderEnabled,
 			onClick: () => openDrawer({
 				title: t('menu.dataManagement.reminder.interval.dialogs.selectTitle'),
 				actions: intervalActions
