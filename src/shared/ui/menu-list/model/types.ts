@@ -14,6 +14,7 @@ export interface ListItemProps extends ButtonProps {
 
 export interface ListProps {
 	title?: string;
+	description?: string;
 	extra?: ReactNode;
 	categoryStyle?: CSSProperties;
 	titleStyle?: CSSProperties;
