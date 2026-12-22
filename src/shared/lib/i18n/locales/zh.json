@@ -290,8 +290,8 @@
 						}
 					},
 					"notifications": {
-						"error": "导入过程中出错。",
 						"corrupted": "备份文件已损坏。",
+						"error": "导入过程中出错。",
 						"newerVersion": "此备份来自更新版本的应用。请更新应用后重试。",
 						"success": "导入成功！应用即将重载。",
 						"unsupportedFormat": "不支持的备份文件格式。请使用 DoHabit 导出的备份。",
@@ -299,6 +299,8 @@
 					},
 					"title": "导入"
 				},
+				"lastBackup": "上次备份：{{time}}",
+				"noBackup": "尚未备份",
 				"sectionTitle": "备份"
 			},
 			"danger": {
@@ -322,6 +324,28 @@
 					"description": "关于您的习惯数据保存在哪里",
 					"title": "数据存储"
 				}
+			},
+			"reminder": {
+				"enabled": {
+					"desc": "接收导出备份的提醒",
+					"title": "备份提醒"
+				},
+				"interval": {
+					"desc": "当前：{{interval}}",
+					"dialogs": {
+						"selectTitle": "选择提醒间隔"
+					},
+					"options": {
+						"daily": "每天",
+						"monthly": "每月",
+						"weekly": "每周"
+					},
+					"title": "提醒间隔"
+				},
+				"notifications": {
+					"message": "该备份数据了。请打开数据管理导出备份。"
+				},
+				"sectionTitle": "备份提醒"
 			},
 			"title": "数据管理"
 		},

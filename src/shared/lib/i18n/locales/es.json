@@ -290,8 +290,8 @@
 						}
 					},
 					"notifications": {
-						"error": "Algo salió mal durante la importación.",
 						"corrupted": "El archivo de copia está dañado.",
+						"error": "Algo salió mal durante la importación.",
 						"newerVersion": "Esta copia se creó con una versión más reciente de la aplicación. Actualiza la aplicación e inténtalo de nuevo.",
 						"success": "¡Datos importados correctamente! La aplicación se recargará ahora.",
 						"unsupportedFormat": "Formato de copia no compatible. Usa una copia exportada por DoHabit.",
@@ -299,6 +299,8 @@
 					},
 					"title": "Importar"
 				},
+				"lastBackup": "Última copia: {{time}}",
+				"noBackup": "Aún no hay copias de seguridad",
 				"sectionTitle": "Copia de seguridad"
 			},
 			"danger": {
@@ -322,6 +324,28 @@
 					"description": "Cómo y dónde se guardan tus datos",
 					"title": "Almacenamiento"
 				}
+			},
+			"reminder": {
+				"enabled": {
+					"desc": "Recibir un recordatorio para exportar una copia de seguridad",
+					"title": "Recordatorio de copia de seguridad"
+				},
+				"interval": {
+					"desc": "Actual: {{interval}}",
+					"dialogs": {
+						"selectTitle": "Seleccionar intervalo del recordatorio"
+					},
+					"options": {
+						"daily": "Cada día",
+						"monthly": "Cada mes",
+						"weekly": "Cada semana"
+					},
+					"title": "Intervalo del recordatorio"
+				},
+				"notifications": {
+					"message": "Es hora de hacer una copia de seguridad de tus datos. Abre Gestión de datos para exportarla."
+				},
+				"sectionTitle": "Recordatorio de copia de seguridad"
 			},
 			"title": "Gestión de datos"
 		},

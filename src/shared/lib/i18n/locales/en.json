@@ -290,8 +290,8 @@
 						}
 					},
 					"notifications": {
-						"error": "Something went wrong during import.",
 						"corrupted": "The backup file is corrupted.",
+						"error": "Something went wrong during import.",
 						"newerVersion": "This backup was created in a newer app version. Update the app and try again.",
 						"success": "Data imported successfully! The application will now reload.",
 						"unsupportedFormat": "Unsupported backup file format. Use a backup exported by DoHabit.",
@@ -299,6 +299,8 @@
 					},
 					"title": "Import"
 				},
+				"lastBackup": "Last backup: {{time}}",
+				"noBackup": "No backups yet",
 				"sectionTitle": "Backup"
 			},
 			"danger": {
@@ -322,6 +324,28 @@
 					"description": "How and where your habit data is stored",
 					"title": "Data Storage"
 				}
+			},
+			"reminder": {
+				"enabled": {
+					"desc": "Get a reminder to export a backup",
+					"title": "Backup reminder"
+				},
+				"interval": {
+					"desc": "Current: {{interval}}",
+					"dialogs": {
+						"selectTitle": "Select reminder interval"
+					},
+					"options": {
+						"daily": "Every day",
+						"monthly": "Every month",
+						"weekly": "Every week"
+					},
+					"title": "Reminder interval"
+				},
+				"notifications": {
+					"message": "It's time to back up your data. Open Data Management to export a backup."
+				},
+				"sectionTitle": "Backup reminder"
 			},
 			"title": "Data Management"
 		},

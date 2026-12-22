@@ -111,7 +111,6 @@
 		}
 	},
 	"common": {
-		"loading": "読み込み中...",
 		"all": "全て",
 		"anonymous": "匿名",
 		"app": "アプリ",
@@ -124,6 +123,7 @@
 		"habits": "習慣",
 		"icon": "アイコン",
 		"info": "情報",
+		"loading": "読み込み中...",
 		"logo": "ロゴ",
 		"ok": "OK",
 		"password": "パスワード",
@@ -290,8 +290,8 @@
 						}
 					},
 					"notifications": {
-						"error": "データの読み込みに失敗しました。",
 						"corrupted": "バックアップファイルが破損しています。",
+						"error": "データの読み込みに失敗しました。",
 						"newerVersion": "このバックアップはより新しいバージョンのアプリで作成されました。アプリを更新して再試行してください。",
 						"success": "データの読み込みに成功しました。リロードを開始します。",
 						"unsupportedFormat": "サポートされていないバックアップ形式です。DoHabit でエクスポートしたファイルを使用してください。",
@@ -299,6 +299,8 @@
 					},
 					"title": "インポート"
 				},
+				"lastBackup": "最後のバックアップ: {{time}}",
+				"noBackup": "バックアップはまだありません",
 				"sectionTitle": "バックアップ"
 			},
 			"danger": {
@@ -322,6 +324,28 @@
 					"description": "習慣データの保存場所と方法",
 					"title": "データストレージ"
 				}
+			},
+			"reminder": {
+				"enabled": {
+					"desc": "バックアップのエクスポートを通知する",
+					"title": "バックアップのリマインダー"
+				},
+				"interval": {
+					"desc": "現在: {{interval}}",
+					"dialogs": {
+						"selectTitle": "リマインダー間隔を選択"
+					},
+					"options": {
+						"daily": "毎日",
+						"monthly": "毎月",
+						"weekly": "毎週"
+					},
+					"title": "リマインダー間隔"
+				},
+				"notifications": {
+					"message": "データをバックアップする時間です。データ管理を開いてエクスポートしてください。"
+				},
+				"sectionTitle": "バックアップのリマインダー"
 			},
 			"title": "データ管理"
 		},
