@@ -2,6 +2,7 @@ export { countDaysBetween } from './count-days-between/countDaysBetween';
 export { countMonths } from './count-months/countMonths';
 export { extractYearsFromTimeline } from './extract-years-from-timeline/extractYearsFromTimeline';
 export { formatDate } from './format-date/formatDate';
+export { formatRelativeTime } from './format-relative-time/formatRelativeTime';
 export { getDatesRange } from './get-dates-range/getDatesRange';
 export { getDaysInMonth } from './get-days-in-month/getDaysInMonth';
 export { getMonthLabels } from './get-month-labels/getMonthLabels';
