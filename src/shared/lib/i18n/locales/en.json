@@ -343,7 +343,12 @@
 					"title": "Reminder interval"
 				},
 				"notifications": {
-					"message": "It's time to back up your data. Open Data Management to export a backup."
+					"actions": {
+						"backup": "Backup now",
+						"later": "Later"
+					},
+					"message": "It's time to back up your data. Export a backup file to keep it safe.",
+					"title": "Backup reminder"
 				},
 				"sectionTitle": "Backup reminder"
 			},

@@ -343,7 +343,12 @@
 					"title": "提醒间隔"
 				},
 				"notifications": {
-					"message": "该备份数据了。请打开数据管理导出备份。"
+					"actions": {
+						"backup": "立即备份",
+						"later": "稍后"
+					},
+					"message": "该备份数据了。请导出备份文件以保护数据。",
+					"title": "备份提醒"
 				},
 				"sectionTitle": "备份提醒"
 			},

@@ -343,7 +343,12 @@
 					"title": "Intervalo del recordatorio"
 				},
 				"notifications": {
-					"message": "Es hora de hacer una copia de seguridad de tus datos. Abre Gestión de datos para exportarla."
+					"actions": {
+						"backup": "Hacer copia ahora",
+						"later": "Más tarde"
+					},
+					"message": "Es hora de hacer una copia de seguridad de tus datos. Exporta un archivo para mantenerlos a salvo.",
+					"title": "Recordatorio de copia de seguridad"
 				},
 				"sectionTitle": "Recordatorio de copia de seguridad"
 			},

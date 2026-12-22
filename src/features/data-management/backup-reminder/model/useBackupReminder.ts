@@ -1,17 +1,19 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettingsStore } from '@entities/settings';
+import { openExportBackupDialog } from '@features/data-management/export-data';
+import { useDialogStore } from '@shared/ui';
 import { isBackupReminderDue } from '../lib/isBackupReminderDue';
 
 /**
- * Shows a backup reminder on app start when the interval has elapsed.
+ * Shows a backup reminder dialog on app start when the interval has elapsed.
  */
 function useBackupReminder() {
 	const { t } = useTranslation();
 	const settings = useSettingsStore((s) => s.settings);
 	const settingsDispatch = useSettingsStore((s) => s.settingsDispatch);
-
-	// Run the check once per app launch
+	const openDialog = useDialogStore((s) => s.open);
+	const closeDialog = useDialogStore((s) => s.close);
 	const isInitialCheck = useRef(true);
 
 	useEffect(() => {
@@ -41,14 +43,36 @@ function useBackupReminder() {
 
 		if (!isDue) return;
 
+		// Close explicitly before opening the shared export dialog
+		const handleBackup = () => {
+			closeDialog();
+			openExportBackupDialog();
+		};
+
 		// Restart the interval when the reminder is shown
 		settingsDispatch({
 			type: 'updateSettings',
 			payload: { lastReminderShownAt: now }
 		});
 
-		window.alert(t('menu.dataManagement.reminder.notifications.message'));
+		openDialog({
+			title: t('menu.dataManagement.reminder.notifications.title'),
+			text: t('menu.dataManagement.reminder.notifications.message'),
+			actions: [
+				{
+					label: t('menu.dataManagement.reminder.notifications.actions.later'),
+					variant: 'secondary',
+					onClick: closeDialog
+				},
+				{
+					label: t('menu.dataManagement.reminder.notifications.actions.backup'),
+					onClick: handleBackup
+				}
+			]
+		});
 	}, [
+		closeDialog,
+		openDialog,
 		settings.backupReminderEnabled,
 		settings.backupReminderInterval,
 		settings.hasSeenWelcome,
