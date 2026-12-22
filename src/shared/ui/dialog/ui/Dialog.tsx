@@ -58,11 +58,8 @@ function Dialog() {
 								{content.children}
 
 								{content.actions && (
-									<ul
-										className={styles.actions}
-										onClick={closeDialog}
-									>
-										{content.actions.map(({ label, indicator, ...rest }) => (
+									<ul className={styles.actions}>
+										{content.actions.map(({ label, indicator, onClick, ...rest }) => (
 											<li key={label}>
 												<Button
 													className={styles.actionButton}
@@ -71,6 +68,11 @@ function Dialog() {
 														style: { color: 'var(--color-secondary)', ...indicator?.style }
 													}}
 													{...rest}
+													onClick={(event) => {
+														// Close before the action so it can open another dialog
+														closeDialog();
+														onClick?.(event);
+													}}
 												>
 													{label}
 												</Button>
