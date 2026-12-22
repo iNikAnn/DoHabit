@@ -1,9 +1,10 @@
 import './styles/App.css';
 import { MotionConfig } from 'framer-motion';
-import { Toaster } from 'sonner'
+import { Toaster } from 'sonner';
 import { AppRouter } from './providers';
 import PWABadge from '../PWABadge';
 import { useCheckAchievements } from '@features/check-achievements';
+import { useBackupReminder } from '@features/data-management/backup-reminder';
 import { useSettingsStore, useTheme } from '@entities/settings';
 import { useSystemMotion } from '@shared/lib/react';
 import { Dialog, Drawer } from '@shared/ui';
@@ -13,6 +14,7 @@ function App() {
 	const hasReducedMotion = useSystemMotion();
 	const theme = useTheme();
 	useCheckAchievements();
+	useBackupReminder();
 
 	return (
 		<MotionConfig skipAnimations={!settings.isAnimationsEnabled || hasReducedMotion}>
