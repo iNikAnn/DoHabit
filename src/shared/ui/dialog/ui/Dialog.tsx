@@ -1,4 +1,5 @@
 import styles from './Dialog.module.css';
+import { Fragment } from 'react';
 import clsx from 'clsx';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -12,18 +13,19 @@ import { Button, Overlay } from '@shared/ui';
  */
 function Dialog() {
 	const content = useDialogStore((s) => s.content);
+	const dialogId = useDialogStore((s) => s.dialogId);
 	const closeDialog = useDialogStore((s) => s.close);
 	useNativeBackClose(Boolean(content), closeDialog);
 
 	return (
 		<AnimatePresence>
 			{content && (
-				<>
+				<Fragment key={dialogId}>
 					<Overlay key='dialog-overlay' onClick={closeDialog} />
 
 					{createPortal(
 						<motion.div
-							key='dialog'
+							key={dialogId}
 							className={clsx('bg-surface-bordered', styles.dialog)}
 							variants={variants}
 							initial='initial'
@@ -84,7 +86,7 @@ function Dialog() {
 						</motion.div>,
 						document.body
 					)}
-				</>
+				</Fragment>
 			)}
 		</AnimatePresence >
 	);

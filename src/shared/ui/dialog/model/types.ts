@@ -16,6 +16,7 @@ export interface DialogContent {
 
 export interface DialogState {
 	content?: DialogContent | null;
+	dialogId: number;
 	open: (content: DialogContent) => void;
 	close: () => void;
 }
