@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { ButtonProps } from '@shared/ui';
 
 export interface DialogAction extends ButtonProps {
 	label: string;
+	flex?: CSSProperties['flex'];
 }
 
 export interface DialogContent {

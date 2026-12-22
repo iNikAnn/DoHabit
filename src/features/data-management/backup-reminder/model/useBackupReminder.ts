@@ -66,6 +66,7 @@ function useBackupReminder() {
 				},
 				{
 					label: t('menu.dataManagement.reminder.notifications.actions.backup'),
+					flex: 2,
 					onClick: handleBackup
 				}
 			]

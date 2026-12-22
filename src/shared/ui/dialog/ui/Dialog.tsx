@@ -61,8 +61,11 @@ function Dialog() {
 
 								{content.actions && (
 									<ul className={styles.actions}>
-										{content.actions.map(({ label, indicator, onClick, ...rest }) => (
-											<li key={label}>
+										{content.actions.map(({ label, indicator, onClick, flex, ...rest }) => (
+											<li
+												key={label}
+												style={{ flex }}
+											>
 												<Button
 													className={styles.actionButton}
 													indicator={{
