@@ -4,6 +4,8 @@ import type { SettingsState } from './types';
 import { settingsReducer } from './reducer';
 import { STORAGE_KEYS } from '@shared/const';
 
+const DEFAULT_BACKUP_REMINDER_INTERVAL = 'weekly' as const;
+
 const customStorage = {
 	getItem: (key: string) => {
 		// Fallback to old 'settings' key if the new one doesn't exist yet
@@ -49,7 +51,9 @@ export const useSettingsStore = create<SettingsState>()(
 				isAnimationsEnabled: true,
 				calendarHighlightToday: true,
 				calendarShowDayNames: true,
-				calendarShowDayNumbers: true
+				calendarShowDayNumbers: true,
+				backupReminderEnabled: true,
+				backupReminderInterval: DEFAULT_BACKUP_REMINDER_INTERVAL
 			},
 
 			settingsDispatch: (action) => set(
@@ -58,7 +62,21 @@ export const useSettingsStore = create<SettingsState>()(
 		}),
 		{
 			name: STORAGE_KEYS.SETTINGS,
-			storage: createJSONStorage(() => customStorage)
+			storage: createJSONStorage(() => customStorage),
+
+			// Keep new setting defaults: default persist merge replaces settings entirely.
+			merge: (persistedState, currentState) => {
+				const state = (persistedState ?? {}) as Partial<SettingsState>;
+
+				return {
+					...currentState,
+					...state,
+					settings: {
+						...currentState.settings,
+						...(state.settings ?? {})
+					}
+				};
+			}
 		}
 	)
 );
