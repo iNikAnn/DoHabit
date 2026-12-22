@@ -19,12 +19,19 @@ function ErrorFallback({ error }: ErrorFallbackProps) {
 		window.location.href = import.meta.env.BASE_URL;
 	};
 
-	const handleBackupAndReset = () => {
-		if (window.confirm(t('app.errorBoundary.dialogs.resetConfirm'))) {
-			exportAppData();
-			clearLocalStorage();
-			handleReload();
+	const handleBackupAndReset = async () => {
+		if (!window.confirm(t('app.errorBoundary.dialogs.resetConfirm'))) return;
+
+		try {
+			await exportAppData();
+		} catch (error) {
+			console.error('Failed to export app data:', error);
+			window.alert(t('menu.dataManagement.backup.export.notifications.error'));
+			return;
 		}
+
+		clearLocalStorage();
+		handleReload();
 	};
 
 	return (
