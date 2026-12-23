@@ -43,12 +43,6 @@ function useBackupReminder() {
 
 		if (!isDue) return;
 
-		// Close explicitly before opening the shared export dialog
-		const handleBackup = () => {
-			closeDialog();
-			openExportBackupDialog();
-		};
-
 		// Restart the interval when the reminder is shown
 		settingsDispatch({
 			type: 'updateSettings',
@@ -67,7 +61,7 @@ function useBackupReminder() {
 				{
 					label: t('menu.dataManagement.reminder.notifications.actions.backup'),
 					flex: 2,
-					onClick: handleBackup
+					onClick: openExportBackupDialog
 				}
 			]
 		});
