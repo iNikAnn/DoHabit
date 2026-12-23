@@ -15,9 +15,14 @@ export interface DialogContent {
 	actions?: DialogAction[];
 }
 
+export interface OpenDialogOptions {
+	replace?: boolean;
+}
+
 export interface DialogState {
 	content?: DialogContent | null;
 	dialogId: number;
-	open: (content: DialogContent) => void;
+	queue: DialogContent[];
+	open: (content: DialogContent, options?: OpenDialogOptions) => void;
 	close: () => void;
 }
