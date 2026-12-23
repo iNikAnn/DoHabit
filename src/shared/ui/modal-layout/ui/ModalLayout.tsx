@@ -2,18 +2,35 @@ import styles from './ModalLayout.module.css';
 import { useContext } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import ModalHeader from './ModalHeader';
 import { modalMotionProps } from '../model/modal.animations';
-import { DirectionContext, useInitialRouteState } from '@shared/lib/router';
+import {
+	DirectionContext,
+	ROUTES,
+	getRouteKeyByPathname,
+	useInitialRouteState
+} from '@shared/lib/router';
 
 /**
  * Shared layout for all modal routes.
  */
 function ModalLayout() {
-	const navigate = useNavigate();
+	// Localization
+	const { t } = useTranslation();
+
+	// Router navigation
 	const location = useLocation();
+	const navigate = useNavigate();
+	const routeKey = getRouteKeyByPathname(location.pathname);
+
+	// Transition direction
 	const direction = useContext(DirectionContext);
+
+	// Navigation state title overrides the route default
 	const { modalTitle } = useInitialRouteState();
+	const defaultTitle = routeKey ? t(ROUTES[routeKey].titleKey) : undefined;
+	const title = modalTitle ?? defaultTitle ?? 'DoHabit'; // eslint-disable-line
 
 	// Navigate one level up to close the modal view
 	const handleClose = () => {
@@ -33,7 +50,7 @@ function ModalLayout() {
 			{...modalMotionProps}
 		>
 			<ModalHeader
-				title={modalTitle ?? 'DoHabit'} // eslint-disable-line
+				title={title}
 				onClose={handleClose}
 			/>
 

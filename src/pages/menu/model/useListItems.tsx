@@ -31,9 +31,7 @@ function useListItems() {
 			iconProps: { color: '#f0d05d' },
 			title: t('achievements.title'),
 			description: t('achievements.desc'),
-			...getNavigationTarget('ACHIEVEMENTS', {
-				modalTitle: t('achievements.title')
-			}),
+			...getNavigationTarget('ACHIEVEMENTS', {}),
 			indicator: { type: 'arrow' }
 		},
 		{
@@ -41,9 +39,7 @@ function useListItems() {
 			iconProps: { color: '#7b68ee' },
 			title: t('menu.archive.title'),
 			description: t('menu.archive.desc'),
-			...getNavigationTarget('ARCHIVE', {
-				modalTitle: t('menu.archive.title')
-			}),
+			...getNavigationTarget('ARCHIVE', {}),
 			indicator: { type: 'arrow' }
 		},
 	];
@@ -54,9 +50,7 @@ function useListItems() {
 			iconProps: { color: '#ffa420' },
 			title: t('menu.appearance.title'),
 			description: t('menu.appearance.desc'),
-			...getNavigationTarget('APPEARANCE', {
-				modalTitle: t('menu.appearance.title')
-			}),
+			...getNavigationTarget('APPEARANCE', {}),
 			indicator: { type: 'arrow' }
 		},
 		{
@@ -64,9 +58,7 @@ function useListItems() {
 			iconProps: { color: '#77dd77' },
 			title: t('menu.dataManagement.title'),
 			description: t('menu.dataManagement.desc'),
-			...getNavigationTarget('DATA_MANAGEMENT', {
-				modalTitle: t('menu.dataManagement.title')
-			}),
+			...getNavigationTarget('DATA_MANAGEMENT', {}),
 			indicator: { type: 'arrow' }
 		}
 	];
@@ -77,9 +69,7 @@ function useListItems() {
 			iconProps: { color: '#e14f96' },
 			title: t('menu.shared.support.title'),
 			description: t('menu.shared.support.desc'),
-			...getNavigationTarget('SUPPORT', {
-				modalTitle: t('menu.shared.support.title')
-			}),
+			...getNavigationTarget('SUPPORT', {}),
 			indicator: { type: 'arrow' }
 		},
 		{

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { getModalPath, getNavigationTarget } from './helpers';
+import { getModalPath, getNavigationTarget, getRouteKeyByPathname } from './helpers';
 
 describe('router helpers', () => {
 	describe('getModalPath', () => {
@@ -13,10 +13,22 @@ describe('router helpers', () => {
 		});
 	});
 
+	describe('getRouteKeyByPathname', () => {
+		test('should resolve route key from modal pathname', () => {
+			expect(getRouteKeyByPathname('/modal/menu')).toBe('MENU');
+			expect(getRouteKeyByPathname('/modal/habit-statistics')).toBe('STATISTICS');
+			expect(getRouteKeyByPathname('/modal/menu/data-management/storage-info')).toBe('STORAGE_INFO');
+		});
+
+		test('should return undefined for non-modal pathnames', () => {
+			expect(getRouteKeyByPathname('/')).toBeUndefined();
+			expect(getRouteKeyByPathname('/modal/unknown')).toBeUndefined();
+		});
+	});
+
 	describe('getNavigationTarget', () => {
 		test('should return navigation path and state', () => {
 			const state = {
-				modalTitle: 'Diary',
 				habitId: 'habit-1'
 			};
 

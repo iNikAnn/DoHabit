@@ -28,5 +28,5 @@ export type RouteStateMap = {
 };
 
 export type PageState<T extends AppRouteKey> = {
-	modalTitle: string;
+	modalTitle?: string;
 } & RouteStateMap[T];
