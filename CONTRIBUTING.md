@@ -25,6 +25,8 @@ Imports must only point downward through the layers. Use the path aliases from `
 
 Each slice exposes its public API through its `index.ts`. Do not import another slice's internal files directly. Existing deep imports are legacy; do not introduce new ones. Nested feature areas such as `src/features/data-management` expose each sub-feature through its own `index.ts`.
 
+Routes and navigation are described in [docs/navigation.md](./docs/navigation.md).
+
 ## State and domain logic
 
 Stores live in `src/entities/<entity>/model/store.ts` and use Zustand with `persist`. Entity state changes follow the existing reducer pattern:

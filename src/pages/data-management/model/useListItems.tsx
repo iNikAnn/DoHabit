@@ -30,9 +30,7 @@ function useListItems() {
 			iconProps: { color: '#2ca5e1' },
 			title: t('menu.dataManagement.info.storage.title'),
 			description: t('menu.dataManagement.info.storage.description'),
-			...getNavigationTarget('STORAGE_INFO', {
-				modalTitle: t('menu.dataManagement.info.storage.title')
-			}),
+			...getNavigationTarget('STORAGE_INFO', {}),
 			indicator: { type: 'arrow' }
 		}
 	];

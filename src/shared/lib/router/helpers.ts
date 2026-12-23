@@ -1,38 +1,39 @@
-import { ROUTES } from './paths';
+import { ROUTES } from './routes';
 import type { AppRouteKey, PageState } from './types';
 
-/**
- * Extracts history state for a specific route.
- */
-export const getInitialRouteState = <T extends AppRouteKey>(): PageState<T> | undefined => {
-	const rawState = window.history.state;
-	if (!rawState) return;
-
-	// Fallback to native state if router wrapper object is missing
-	const pageState = rawState?.usr ?? rawState;
-
-	return pageState as PageState<T>;
-};
+const ROUTE_KEY_BY_PATHNAME = new Map<string, AppRouteKey>(
+	Object.entries(ROUTES).map(([key, route]) => [
+		`/modal/${route.path}`,
+		key as AppRouteKey
+	])
+);
 
 /**
  * Returns the absolute application path for a specific modal route.
  */
-export const getModalPath = (key: AppRouteKey): string => {
-	const path = ROUTES[key];
-	if (!path) {
-		console.error(`Missing route mapping for key: ${key}`);
+export const getModalPath = (routeKey: AppRouteKey): string => {
+	const route = ROUTES[routeKey];
+	if (!route) {
+		console.error(`Missing route mapping for key: ${routeKey}`);
 		return '/';
 	}
 
-	return `/modal/${ROUTES[key]}`;
+	return `/modal/${route.path}`;
+};
+
+/**
+ * Resolves a modal route key from the current pathname.
+ */
+export const getRouteKeyByPathname = (pathname: string): AppRouteKey | undefined => {
+	return ROUTE_KEY_BY_PATHNAME.get(pathname);
 };
 
 /**
  * Generates a typed route configuration object for navigation.
  */
-export const getNavigationTarget = <T extends AppRouteKey>(route: T, state: PageState<T>) => {
+export const getNavigationTarget = <T extends AppRouteKey>(routeKey: T, state: PageState<T>) => {
 	return {
-		to: getModalPath(route),
+		to: getModalPath(routeKey),
 		state
 	};
 };

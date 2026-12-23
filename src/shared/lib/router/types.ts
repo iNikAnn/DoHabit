@@ -1,12 +1,12 @@
-import type { ROUTES } from './paths';
+import type { ROUTES } from './routes';
 
 export type Direction = 'forward' | 'backward';
 
 export type AppRouteKey = keyof typeof ROUTES;
 
-export type StrictStates<T extends { [K in keyof T]: K extends AppRouteKey ? unknown : never }> = T;
+export type KnownRouteStates<T extends { [K in keyof T]: K extends AppRouteKey ? unknown : never }> = T;
 
-export type ExplicitRouteStates = StrictStates<{
+export type ExplicitRouteStates = KnownRouteStates<{
 	DIARY: {
 		habitId?: string;
 		currentStreak?: number;
@@ -28,5 +28,5 @@ export type RouteStateMap = {
 };
 
 export type PageState<T extends AppRouteKey> = {
-	modalTitle: string;
+	modalTitle?: string;
 } & RouteStateMap[T];

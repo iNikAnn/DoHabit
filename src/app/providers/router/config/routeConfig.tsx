@@ -18,43 +18,43 @@ import { SupportPage } from '@pages/support';
  */
 export const modalChildRoutes: Record<AppRouteKey, RouteObject> = {
 	ACHIEVEMENTS: {
-		path: ROUTES.ACHIEVEMENTS,
+		path: ROUTES.ACHIEVEMENTS.path,
 		element: <AchievementsPage />
 	},
 	APPEARANCE: {
-		path: ROUTES.APPEARANCE,
+		path: ROUTES.APPEARANCE.path,
 		element: <AppearancePage />
 	},
 	ARCHIVE: {
-		path: ROUTES.ARCHIVE,
+		path: ROUTES.ARCHIVE.path,
 		element: <ArchivePage />
 	},
 	DATA_MANAGEMENT: {
-		path: ROUTES.DATA_MANAGEMENT,
+		path: ROUTES.DATA_MANAGEMENT.path,
 		element: <DataManagementPage />
 	},
 	DIARY: {
-		path: ROUTES.DIARY,
+		path: ROUTES.DIARY.path,
 		element: <DiaryPage />
 	},
 	HABIT_EDITOR: {
-		path: ROUTES.HABIT_EDITOR,
+		path: ROUTES.HABIT_EDITOR.path,
 		element: <HabitEditorPage />
 	},
 	MENU: {
-		path: ROUTES.MENU,
+		path: ROUTES.MENU.path,
 		element: <MenuPage />
 	},
 	STATISTICS: {
-		path: ROUTES.STATISTICS,
+		path: ROUTES.STATISTICS.path,
 		element: <HabitStatisticsPage />
 	},
 	STORAGE_INFO: {
-		path: ROUTES.STORAGE_INFO,
+		path: ROUTES.STORAGE_INFO.path,
 		element: <StorageInfoPage />
 	},
 	SUPPORT: {
-		path: ROUTES.SUPPORT,
+		path: ROUTES.SUPPORT.path,
 		element: <SupportPage />
 	}
 };

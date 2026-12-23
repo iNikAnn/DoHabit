@@ -11,11 +11,11 @@ import { WeekdayChart } from '@widgets/habit-stats/weekday-chart';
 import { getCompletedDatesSet, getStreaks, useHabitsStore } from '@entities/habit';
 import { getPaletteStyle } from '@shared/lib/theme';
 import { Calendar, useDialogStore, YearPicker } from '@shared/ui';
-import { useInitialRouteState } from '@shared/lib/router';
+import { useRouteState } from '@shared/lib/router';
 
 function HabitStatisticsPage() {
 	const { t } = useTranslation();
-	const { habitId } = useInitialRouteState<'STATISTICS'>();
+	const { habitId } = useRouteState<'STATISTICS'>();
 	const habits = useHabitsStore((s) => s.habits);
 	const habit = habits.find((h) => h.id === habitId);
 	const openDialog = useDialogStore((s) => s.open);
