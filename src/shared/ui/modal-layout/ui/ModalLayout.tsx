@@ -1,6 +1,6 @@
 import styles from './ModalLayout.module.css';
 import { useContext } from 'react';
-import { Outlet, useNavigate } from 'react-router';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 import { motion } from 'framer-motion';
 import ModalHeader from './ModalHeader';
 import { modalMotionProps } from '../model/modal.animations';
@@ -11,11 +11,20 @@ import { DirectionContext, useInitialRouteState } from '@shared/lib/router';
  */
 function ModalLayout() {
 	const navigate = useNavigate();
+	const location = useLocation();
 	const direction = useContext(DirectionContext);
 	const { modalTitle } = useInitialRouteState();
 
 	// Navigate one level up to close the modal view
-	const handleClose = () => navigate(-1);
+	const handleClose = () => {
+		// Direct URL opens have no previous in-app screen, so fall back to home
+		if (location.key === 'default') {
+			navigate('/', { replace: true });
+			return;
+		}
+
+		navigate(-1);
+	};
 
 	return (
 		<motion.div
