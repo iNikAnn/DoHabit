@@ -13,6 +13,7 @@ import { useSettingsStore } from '@entities/settings';
 function useCheckAchievements() {
 	const { t } = useTranslation();
 	const openDialog = useDialogStore((s) => s.open);
+	const closeDialog = useDialogStore((s) => s.close);
 
 	const settings = useSettingsStore((s) => s.settings);
 
@@ -40,9 +41,14 @@ function useCheckAchievements() {
 		openDialog({
 			title: t('achievements.notification.title'),
 			imgSrc: ach.icon,
-			text: `"${title}"\n${description}`
+			text: `"${title}"\n${description}`,
+			actions: [{
+				label: t('common.close'),
+				variant: 'secondary',
+				onClick: closeDialog
+			}]
 		});
-	}, [openDialog, t]);
+	}, [closeDialog, openDialog, t]);
 
 	// Track state changes and evaluate locked achievements
 	useEffect(() => {
@@ -74,13 +80,18 @@ function useCheckAchievements() {
 			if (hasBulkUnlock) {
 				openDialog({
 					title: t('achievements.notification.title'),
-					text: t('achievements.notification.desc')
+					text: t('achievements.notification.desc'),
+					actions: [{
+						label: t('common.close'),
+						variant: 'secondary',
+						onClick: closeDialog
+					}]
 				});
 			}
 
 			isInitialCheck.current = false;
 		}
-	}, [habits, isReady, notes, notifyUnlock, openDialog, settings, t, unlock, unlockedAt]);
+	}, [closeDialog, habits, isReady, notes, notifyUnlock, openDialog, settings, t, unlock, unlockedAt]);
 }
 
 export { useCheckAchievements };

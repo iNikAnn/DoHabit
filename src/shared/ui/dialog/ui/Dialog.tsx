@@ -74,9 +74,14 @@ function Dialog() {
 													}}
 													{...rest}
 													onClick={(event) => {
-														// Close before the action so it can open another dialog
-														closeDialog();
+														const previousDialogId = useDialogStore.getState().dialogId;
+
 														onClick?.(event);
+
+														// Close only if the action did not close or replace the dialog
+														if (useDialogStore.getState().dialogId === previousDialogId) {
+															closeDialog();
+														}
 													}}
 												>
 													{label}
