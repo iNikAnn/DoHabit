@@ -71,4 +71,5 @@ The source follows a [Feature-Sliced Design](https://fsd.how/) layout:
 *   `src/features` — user actions and use cases.
 *   `src/entities` — domain models and their UI.
 *   `src/shared` — reusable UI, utilities, and constants.
+*   `docs` — contributor guides.
 *   `public` — static assets and PWA files.
