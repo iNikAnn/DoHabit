@@ -1,13 +1,10 @@
-import { useState } from 'react';
-import { getInitialRouteState } from '../helpers';
+import { useLocation } from 'react-router';
 import type { AppRouteKey, PageState } from '../types';
 
 function useInitialRouteState<T extends AppRouteKey>() {
-	const [pageState] = useState<Partial<PageState<T>>>(
-		() => getInitialRouteState<T>() ?? {}
-	);
+	const { state } = useLocation();
 
-	return pageState;
+	return (state ?? {}) as Partial<PageState<T>>;
 }
 
 export { useInitialRouteState };
