@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useDialogStore } from '@shared/ui';
@@ -9,6 +10,7 @@ function PWABadge() {
 
 	const { t } = useTranslation();
 	const openDialog = useDialogStore((s) => s.open);
+	const hasShownUpdateDialog = useRef(false);
 
 	const {
 		needRefresh: [needRefresh, setNeedRefresh],
@@ -31,27 +33,33 @@ function PWABadge() {
 		}
 	});
 
-	function handleClose() {
-		setNeedRefresh(false);
-	}
+	useEffect(() => {
+		if (!needRefresh) {
+			hasShownUpdateDialog.current = false;
+			return;
+		}
 
-	if (needRefresh) {
+		// Open once per detected update instead of on every render
+		if (hasShownUpdateDialog.current) return;
+		hasShownUpdateDialog.current = true;
+
 		openDialog({
 			title: t('app.update.title'),
 			text: t('app.update.text'),
 			actions: [
 				{
-					label: t('common.reload'),
-					onClick: () => updateServiceWorker(true)
+					label: t('common.close'),
+					onClick: () => setNeedRefresh(false),
+					style: { backgroundColor: 'var(--bg-color-tertiary)' }
 				},
 				{
-					label: t('common.close'),
-					onClick: () => handleClose(),
-					style: { backgroundColor: 'var(--bg-color-tertiary)' }
+					label: t('common.reload'),
+					flex: 2,
+					onClick: () => updateServiceWorker(true)
 				}
 			]
 		});
-	}
+	}, [needRefresh, openDialog, setNeedRefresh, t, updateServiceWorker]);
 
 	return null;
 }
