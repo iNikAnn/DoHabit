@@ -9,7 +9,7 @@ import {
 	DirectionContext,
 	ROUTES,
 	getRouteKeyByPathname,
-	useInitialRouteState
+	useRouteState
 } from '@shared/lib/router';
 
 /**
@@ -28,7 +28,7 @@ function ModalLayout() {
 	const direction = useContext(DirectionContext);
 
 	// Navigation state title overrides the route default
-	const { modalTitle } = useInitialRouteState();
+	const { modalTitle } = useRouteState();
 	const defaultTitle = routeKey ? t(ROUTES[routeKey].titleKey) : undefined;
 	const title = modalTitle ?? defaultTitle ?? 'DoHabit'; // eslint-disable-line
 

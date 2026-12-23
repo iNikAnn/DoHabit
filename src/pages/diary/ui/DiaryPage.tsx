@@ -5,7 +5,7 @@ import DiaryToolbar from './diary-toolbar/DiaryToolbar';
 import { NoteForm } from '@widgets/note-form';
 import { NoteList } from '@widgets/note-list';
 import { scrollToTop } from '@shared/lib/dom';
-import { useInitialRouteState } from '@shared/lib/router';
+import { useRouteState } from '@shared/lib/router';
 
 const SCROLL_CONTAINER_ID = 'modalChildrenWrapper';
 const SCROLL_THRESHOLD = 600;
@@ -15,7 +15,7 @@ const SCROLLING_UP_ATTR = 'data-scrolling-up';
  * Main diary page component.
  */
 function DiaryPage() {
-	const { habitId, currentStreak } = useInitialRouteState<'DIARY'>();
+	const { habitId, currentStreak } = useRouteState<'DIARY'>();
 	const [showScrollTop, setShowScrollTop] = useState(false);
 
 	/**
