@@ -24,6 +24,15 @@ export interface Habit {
 	createdAt: number;
 }
 
+export type SharedHabitDate = Habit['completedDays'][number]['date'];
+
+export type SharedHabitSnapshotV1 = Pick<Habit,
+	'title' | 'iconTitle' | 'colorIndex'
+> & {
+	schemaVersion: 1;
+	completedDays: SharedHabitDate[];
+};
+
 export interface HabitData {
 	title: string;
 	frequency: string;
