@@ -11,6 +11,16 @@
 	height: 48px;
 }
 
+.shareCode {
+	padding: 12px;
+	overflow-wrap: anywhere;
+	font-family: monospace;
+	text-align: center;
+	background-color: var(--bg-color-secondary);
+	border: 1px solid var(--bg-color-tertiary);
+	border-radius: var(--border-radius-tertiary);
+}
+
 /* animation */
 .spinner {
 	animation: spin 1s linear infinite;

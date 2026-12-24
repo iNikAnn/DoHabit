@@ -200,11 +200,14 @@
 			"title": "Share"
 		},
 		"shareProgress": {
+			"copy": "Copy code",
 			"create": "Create code",
 			"description": "Create a code to share your habit progress. Anyone with the code can see your completed days. They cannot mark days or change your habit.",
 			"error": "Could not create the code. Try again.",
 			"prepared": "Share code:",
-			"preparing": "Creating code..."
+			"preparing": "Creating code...",
+			"readyDescription": "Share this code with anyone you want.",
+			"readyTitle": "Your code is ready"
 		},
 		"stats": {
 			"chartCompletions": "Completions",

@@ -1,11 +1,14 @@
+import styles from './ShareProgressDialogContent.module.css';
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { FaSpinner } from 'react-icons/fa';
 import { useHabitsStore } from '@entities/habit';
 import type { Habit } from '@entities/habit/model/types';
 import { Button, useDialogStore } from '@shared/ui';
+import { createSharedHabit } from '../api/createSharedHabit';
 import { createShareCode, prepareSharedHabit } from '../model/prepareSharedHabit';
-import styles from './ShareProgressDialogContent.module.css';
+import { copyToClipboard } from '@shared/lib/dom';
 
 interface ShareProgressDialogContentProps {
 	habit: Habit;
@@ -22,6 +25,16 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 	const closeDialog = useDialogStore((s) => s.close);
 	const [isCreating, setIsCreating] = useState(false);
 
+	const handleCopy = async (text: string) => {
+		const success = await copyToClipboard({ text });
+
+		if (success) {
+			toast.success(t('support.notifications.copySuccess'));
+		} else {
+			toast.error(t('support.notifications.copyError'));
+		}
+	};
+
 	const createShare = async () => {
 		setIsCreating(true);
 
@@ -33,6 +46,11 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				code = createShareCode(share.shareId, share.shareKey);
 			} else {
 				const prepared = await prepareSharedHabit(habit);
+
+				await createSharedHabit({
+					shareId: prepared.shareId,
+					encryptedSnapshot: prepared.encryptedSnapshot
+				}, prepared.ownerSecret);
 
 				habitsDispatch({
 					type: 'setHabitShare',
@@ -50,12 +68,19 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 			}
 
 			openIfCurrent(dialogId, {
-				title: t('habits.actions.shareProgress'),
-				text: `${t('habits.shareProgress.prepared')}\n${code}`,
+				title: t('habits.shareProgress.readyTitle'),
+				subTitle: t('habits.shareProgress.readyDescription'),
+				children: <code className={styles.shareCode}>{code}</code>,
 				actions: [
 					{
 						label: t('common.close'),
+						variant: 'secondary',
 						onClick: () => { }
+					},
+					{
+						label: t('habits.shareProgress.copy'),
+						flex: 2,
+						onClick: () => handleCopy(code)
 					}
 				]
 			}, { replace: true });
@@ -68,6 +93,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				actions: [
 					{
 						label: t('common.close'),
+						variant: 'secondary',
 						onClick: () => { }
 					}
 				]
