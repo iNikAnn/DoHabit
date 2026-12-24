@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaSpinner } from 'react-icons/fa';
+import { useHabitsStore } from '@entities/habit';
 import type { Habit } from '@entities/habit/model/types';
-import { useUserStore } from '@entities/user';
-import { Button, dialogStore } from '@shared/ui';
-import { prepareSharedHabit } from '../model/prepareSharedHabit';
+import { Button, useDialogStore } from '@shared/ui';
+import { createShareCode, prepareSharedHabit } from '../model/prepareSharedHabit';
 import styles from './ShareProgressDialogContent.module.css';
 
 interface ShareProgressDialogContentProps {
@@ -16,21 +16,50 @@ interface ShareProgressDialogContentProps {
  */
 function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) {
 	const { t } = useTranslation();
+	const habitsDispatch = useHabitsStore((s) => s.habitsDispatch);
+	const dialogId = useDialogStore((s) => s.dialogId);
+	const openDialog = useDialogStore((s) => s.open);
+	const closeDialog = useDialogStore((s) => s.close);
+	const dialogIdRef = useRef(dialogId);
 	const [isCreating, setIsCreating] = useState(false);
-	const clientId = useUserStore((s) => s.user.clientId);
+
+	useEffect(() => {
+		dialogIdRef.current = dialogId;
+	}, [dialogId]);
 
 	const createShare = async () => {
 		setIsCreating(true);
-		const dialogId = dialogStore.getState().dialogId;
+		const currentDialogId = dialogIdRef.current;
 
 		try {
-			const prepared = await prepareSharedHabit(habit, clientId);
+			const share = habit.share;
+			let code: string;
 
-			if (dialogStore.getState().dialogId !== dialogId) return;
+			if (share) {
+				code = createShareCode(share.shareId, share.shareKey);
+			} else {
+				const prepared = await prepareSharedHabit(habit);
 
-			dialogStore.getState().open({
+				habitsDispatch({
+					type: 'setHabitShare',
+					payload: {
+						habitId: habit.id,
+						share: {
+							shareId: prepared.shareId,
+							shareKey: prepared.shareKey,
+							ownerSecret: prepared.ownerSecret
+						}
+					}
+				});
+
+				code = prepared.code;
+			}
+
+			if (dialogIdRef.current !== currentDialogId) return;
+
+			openDialog({
 				title: t('habits.actions.shareProgress'),
-				text: `${t('habits.shareProgress.prepared')}\n${prepared.code}`,
+				text: `${t('habits.shareProgress.prepared')}\n${code}`,
 				actions: [
 					{
 						label: t('common.close'),
@@ -41,9 +70,9 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 		} catch (error) {
 			console.error('Failed to prepare shared habit:', error);
 
-			if (dialogStore.getState().dialogId !== dialogId) return;
+			if (dialogIdRef.current !== currentDialogId) return;
 
-			dialogStore.getState().open({
+			openDialog({
 				title: t('habits.actions.shareProgress'),
 				text: t('habits.shareProgress.error'),
 				actions: [
@@ -62,7 +91,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				variant='secondary'
 				className={styles.actionButton}
 				disabled={isCreating}
-				onClick={() => dialogStore.getState().close()}
+				onClick={closeDialog}
 			>
 				{t('common.cancel')}
 			</Button>
