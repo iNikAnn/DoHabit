@@ -11,6 +11,13 @@ interface PreparedSharedHabit {
 }
 
 /**
+ * Builds a share code from its credentials.
+ */
+function createShareCode(shareId: string, shareKey: string): string {
+	return `DH1.${shareId}.${shareKey}`;
+}
+
+/**
  * Prepares share credentials and the encrypted snapshot before upload.
  */
 async function prepareSharedHabit(
@@ -27,8 +34,8 @@ async function prepareSharedHabit(
 		shareKey,
 		ownerSecret,
 		encryptedSnapshot,
-		code: `DH1.${shareId}.${shareKey}`
+		code: createShareCode(shareId, shareKey)
 	};
 }
 
-export { prepareSharedHabit };
+export { createShareCode, prepareSharedHabit };
