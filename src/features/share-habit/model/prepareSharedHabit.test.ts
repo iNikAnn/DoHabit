@@ -1,0 +1,55 @@
+import type { Habit } from '@entities/habit/model/types';
+import { decryptJsonWithPassword, isEncryptedBackup } from '@shared/lib/crypto';
+import { describe, expect, test } from 'vitest';
+import { prepareSharedHabit } from './prepareSharedHabit';
+
+const habit: Habit = {
+	id: 'habit-1',
+	title: 'Quit smoking',
+	colorIndex: 2,
+	iconTitle: 'smokingBan',
+	frequency: 1,
+	currentProgress: 0,
+	lastActivityDate: '2026-08-03',
+	completedDays: [
+		{ date: '2026-08-03' },
+		{ date: '2026-08-02', isCompYdayBtnUsed: true }
+	],
+	createdAt: 1
+};
+
+const clientId = 'client-1';
+
+describe('prepareSharedHabit', () => {
+	test('encrypts the shared snapshot with the existing backup crypto', async () => {
+		const prepared = await prepareSharedHabit(habit, clientId);
+		const envelope = JSON.parse(prepared.encryptedSnapshot);
+
+		expect(isEncryptedBackup(envelope)).toBe(true);
+		expect(prepared.encryptedSnapshot).not.toContain('Quit smoking');
+		expect(prepared.clientId).toBe(clientId);
+		expect(JSON.parse(await decryptJsonWithPassword(envelope, prepared.shareKey))).toEqual({
+			schemaVersion: 1,
+			title: 'Quit smoking',
+			iconTitle: 'smokingBan',
+			colorIndex: 2,
+			completedDays: ['2026-08-03', '2026-08-02']
+		});
+	});
+
+	test('builds a semantic share code with both credentials', async () => {
+		const prepared = await prepareSharedHabit(habit, clientId);
+
+		expect(prepared.code).toBe(`DH1.${prepared.shareId}.${prepared.shareKey}`);
+	});
+
+	test('creates distinct shares', async () => {
+		const first = await prepareSharedHabit(habit, clientId);
+		const second = await prepareSharedHabit(habit, clientId);
+
+		expect(first.shareId).not.toBe(second.shareId);
+		expect(first.shareKey).not.toBe(second.shareKey);
+		expect(first.code).not.toBe(second.code);
+		expect(first.encryptedSnapshot).not.toBe(second.encryptedSnapshot);
+	});
+});
