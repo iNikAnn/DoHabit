@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaSpinner } from 'react-icons/fa';
 import { useHabitsStore } from '@entities/habit';
@@ -18,18 +18,12 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 	const { t } = useTranslation();
 	const habitsDispatch = useHabitsStore((s) => s.habitsDispatch);
 	const dialogId = useDialogStore((s) => s.dialogId);
-	const openDialog = useDialogStore((s) => s.open);
+	const openIfCurrent = useDialogStore((s) => s.openIfCurrent);
 	const closeDialog = useDialogStore((s) => s.close);
-	const dialogIdRef = useRef(dialogId);
 	const [isCreating, setIsCreating] = useState(false);
-
-	useEffect(() => {
-		dialogIdRef.current = dialogId;
-	}, [dialogId]);
 
 	const createShare = async () => {
 		setIsCreating(true);
-		const currentDialogId = dialogIdRef.current;
 
 		try {
 			const share = habit.share;
@@ -55,9 +49,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				code = prepared.code;
 			}
 
-			if (dialogIdRef.current !== currentDialogId) return;
-
-			openDialog({
+			openIfCurrent(dialogId, {
 				title: t('habits.actions.shareProgress'),
 				text: `${t('habits.shareProgress.prepared')}\n${code}`,
 				actions: [
@@ -70,9 +62,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 		} catch (error) {
 			console.error('Failed to prepare shared habit:', error);
 
-			if (dialogIdRef.current !== currentDialogId) return;
-
-			openDialog({
+			openIfCurrent(dialogId, {
 				title: t('habits.actions.shareProgress'),
 				text: t('habits.shareProgress.error'),
 				actions: [
