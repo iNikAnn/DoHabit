@@ -5,7 +5,7 @@ import { encryptJsonWithPassword } from '@shared/lib/crypto';
 interface PreparedSharedHabit {
 	shareId: string;
 	shareKey: string;
-	clientId: string;
+	ownerSecret: string;
 	encryptedSnapshot: string;
 	code: string;
 }
@@ -14,18 +14,18 @@ interface PreparedSharedHabit {
  * Prepares share credentials and the encrypted snapshot before upload.
  */
 async function prepareSharedHabit(
-	habit: Habit,
-	clientId: string
+	habit: Habit
 ): Promise<PreparedSharedHabit> {
 	const shareId = crypto.randomUUID();
 	const shareKey = crypto.randomUUID();
+	const ownerSecret = crypto.randomUUID();
 	const snapshot = mapHabitToSharedSnapshot(habit);
 	const encryptedSnapshot = await encryptJsonWithPassword(JSON.stringify(snapshot), shareKey);
 
 	return {
 		shareId,
 		shareKey,
-		clientId,
+		ownerSecret,
 		encryptedSnapshot,
 		code: `DH1.${shareId}.${shareKey}`
 	};
