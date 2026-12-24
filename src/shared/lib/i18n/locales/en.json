@@ -152,7 +152,8 @@
 			"doneYesterday": "Done Y'day",
 			"edit": "Edit habit",
 			"notes": "Notes",
-			"share": "Share habit",
+			"share": "Share image",
+			"shareProgress": "Share progress",
 			"undoYesterday": "Undo Y'day",
 			"update": "Save changes"
 		},
@@ -197,6 +198,9 @@
 			"error": "Failed to generate image.",
 			"notSupported": "Sharing is not supported.",
 			"title": "Share"
+		},
+		"shareProgress": {
+			"notReady": "Link sharing is coming next."
 		},
 		"stats": {
 			"chartCompletions": "Completions",

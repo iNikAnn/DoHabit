@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { FaCalendarCheck, FaCalendarTimes, FaPencilAlt, FaShareAlt } from 'react-icons/fa';
+import { FaCalendarCheck, FaCalendarTimes, FaLink, FaPencilAlt, FaShareAlt } from 'react-icons/fa';
 import { FaChartSimple } from 'react-icons/fa6';
 import { MdLibraryBooks } from 'react-icons/md';
+import { openShareProgressDialog } from '@features/share-habit';
 import { type Habit, useHabitsStore } from '@entities/habit';
 import { takeScreenshot } from '@shared/lib/dom';
 import { getNavigationTarget } from '@shared/lib/router';
@@ -77,7 +78,16 @@ function useHabitActions() {
 				className: 'paletteItem'
 			},
 
-			// Share habit
+			// Share habit progress
+			{
+				icon: FaLink,
+				label: t('habits.actions.shareProgress'),
+				onClick: openShareProgressDialog,
+				style: buttonStyle,
+				className: 'paletteItem'
+			},
+
+			// Share habit image
 			{
 				icon: FaShareAlt,
 				label: t('habits.actions.share'),
