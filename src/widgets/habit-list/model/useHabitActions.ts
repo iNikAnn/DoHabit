@@ -82,7 +82,7 @@ function useHabitActions() {
 			{
 				icon: FaLink,
 				label: t('habits.actions.shareProgress'),
-				onClick: openShareProgressDialog,
+				onClick: () => openShareProgressDialog(habit),
 				style: buttonStyle,
 				className: 'paletteItem'
 			},
