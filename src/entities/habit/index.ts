@@ -1,5 +1,6 @@
 export type {
 	Habit,
+	HabitShare,
 	HabitData,
 	HabitAction,
 	CompletedDay,

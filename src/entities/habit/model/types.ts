@@ -5,6 +5,12 @@ export interface CompletedDay {
 	isCompYdayBtnUsed?: boolean;
 }
 
+export interface HabitShare {
+	shareId: string;
+	shareKey: string;
+	ownerSecret: string;
+}
+
 export interface Habit {
 	id: string;
 	title: string;
@@ -19,6 +25,8 @@ export interface Habit {
 	completedDays: CompletedDay[];
 
 	isArchived?: boolean;
+
+	share?: HabitShare;
 
 	/** Creation time as a Unix timestamp (ms). */
 	createdAt: number;
@@ -72,6 +80,14 @@ export interface SetHabitArchiveStatus {
 	};
 }
 
+export interface SetHabitShare {
+	type: 'setHabitShare';
+	payload: {
+		habitId: string;
+		share: HabitShare;
+	};
+}
+
 export interface UpdateProgress {
 	type: 'updateProgress';
 	payload: {
@@ -94,6 +110,7 @@ export type HabitAction =
 	| EditHabit
 	| DeleteHabit
 	| SetHabitArchiveStatus
+	| SetHabitShare
 	| UpdateProgress
 	| ToggleYesterdayStatus;
 
