@@ -45,13 +45,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
 		await env.DB.prepare(`--sql
 			INSERT INTO shared_habits (
-				id,
-				owner_token_hash,
-				encrypted_snapshot,
-				revision
+				   id,
+				   owner_token_hash,
+				   encrypted_snapshot,
+				   revision
 			)
 			VALUES (?, ?, ?, 1)
-			ON CONFLICT(id) DO NOTHING
+			    ON CONFLICT(id) DO NOTHING
 		`)
 			.bind(
 				shareId,

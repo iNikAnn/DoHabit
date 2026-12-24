@@ -12,6 +12,11 @@ export interface CreateSharedHabitRequest {
 	encryptedSnapshot: string;
 }
 
+export interface UpdateSharedHabitRequest {
+	shareId: string;
+	encryptedSnapshot: string;
+}
+
 export interface SharedHabitMutationResponse {
 	shareId: string;
 	revision: number;
