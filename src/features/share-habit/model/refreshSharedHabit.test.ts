@@ -21,12 +21,7 @@ function createSharedHabit(shareId: string, shareKey: string): SharedHabit {
 	return {
 		shareId,
 		shareKey,
-		revision: 1,
-		snapshot: initialSnapshot,
-		title: 'Read',
-		iconTitle: 'book',
-		colorIndex: 1,
-		addedAt: 100
+		snapshot: initialSnapshot
 	};
 }
 
@@ -48,7 +43,7 @@ describe('refreshSharedHabit', () => {
 		vi.unstubAllGlobals();
 	});
 
-	test('updates the shared habit snapshot and revision', async () => {
+	test('updates the shared habit snapshot', async () => {
 		const shareId = 'refresh-success';
 		const shareKey = 'share-key';
 		const sharedHabit = createSharedHabit(shareId, shareKey);
@@ -73,7 +68,6 @@ describe('refreshSharedHabit', () => {
 			status: 'ok',
 			shareId,
 			shareKey,
-			revision: 2,
 			snapshot: updatedSnapshot
 		});
 		expect(fetchMock).toHaveBeenCalledWith(
@@ -90,12 +84,7 @@ describe('refreshSharedHabit', () => {
 				sharedHabit: {
 					shareId,
 					shareKey,
-					revision: 2,
-					snapshot: updatedSnapshot,
-					title: updatedSnapshot.title,
-					iconTitle: updatedSnapshot.iconTitle,
-					colorIndex: updatedSnapshot.colorIndex,
-					addedAt: sharedHabit.addedAt
+					snapshot: updatedSnapshot
 				}
 			}
 		});

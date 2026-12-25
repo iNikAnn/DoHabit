@@ -90,7 +90,6 @@ async function loadSharedHabit(code: string): Promise<SharedHabitLoadResult> {
 		status: 'ok',
 		shareId,
 		shareKey,
-		revision: record.revision,
 		snapshot
 	};
 }

@@ -20,13 +20,12 @@ function addSharedHabit(params: Params): SharedHabit[] {
 		return [...sharedHabits, sharedHabit];
 	}
 
-	// Keep local display values and added time for existing subscriptions
+	// Keep the local label for existing subscriptions
 	return sharedHabits.map((h) => (
 		h.shareId === sharedHabit.shareId
 			? {
 				...h,
 				shareKey: sharedHabit.shareKey,
-				revision: sharedHabit.revision,
 				snapshot: sharedHabit.snapshot
 			}
 			: h

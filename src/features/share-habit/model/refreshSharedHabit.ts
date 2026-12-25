@@ -32,12 +32,7 @@ async function executeRefresh(params: RefreshSharedHabitParams): Promise<SharedH
 					sharedHabit: {
 						shareId: res.shareId,
 						shareKey: res.shareKey,
-						revision: res.revision,
-						snapshot: res.snapshot,
-						title: res.snapshot.title,
-						iconTitle: res.snapshot.iconTitle,
-						colorIndex: res.snapshot.colorIndex,
-						addedAt: sharedHabit.addedAt
+						snapshot: res.snapshot
 					}
 				}
 			});

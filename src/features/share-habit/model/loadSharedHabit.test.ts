@@ -17,8 +17,7 @@ const snapshot: SharedHabitSnapshotV1 = {
 
 async function mockEncryptedSnapshot(
 	value: unknown,
-	password = shareKey,
-	revision = 2
+	password = shareKey
 ) {
 	const encryptedSnapshot = await encryptJsonWithPassword(
 		JSON.stringify(value),
@@ -28,7 +27,7 @@ async function mockEncryptedSnapshot(
 	const fetchMock = vi.fn().mockResolvedValue({
 		ok: true,
 		status: 200,
-		json: () => Promise.resolve({ shareId, encryptedSnapshot, revision })
+		json: () => Promise.resolve({ shareId, encryptedSnapshot, revision: 2 })
 	});
 
 	vi.stubGlobal('fetch', fetchMock);
@@ -42,13 +41,12 @@ describe('loadSharedHabit', () => {
 	});
 
 	test('loads, decrypts, and validates a shared habit', async () => {
-		const fetchMock = await mockEncryptedSnapshot(snapshot, shareKey, 3);
+		const fetchMock = await mockEncryptedSnapshot(snapshot);
 
 		await expect(loadSharedHabit(code)).resolves.toEqual({
 			status: 'ok',
 			shareId,
 			shareKey,
-			revision: 3,
 			snapshot
 		});
 		expect(fetchMock).toHaveBeenCalledWith(`/api/shared-habits/get?shareId=${shareId}`);

@@ -5,18 +5,13 @@ import addSharedHabit from './addSharedHabit';
 const sharedHabit: SharedHabit = {
 	shareId: 'share-1',
 	shareKey: 'key-1',
-	revision: 1,
 	snapshot: {
 		schemaVersion: 1,
 		title: 'Read',
 		iconTitle: 'book',
 		colorIndex: 1,
 		completedDays: ['2026-01-01']
-	},
-	title: 'Read',
-	iconTitle: 'book',
-	colorIndex: 1,
-	addedAt: 100
+	}
 };
 
 describe('addSharedHabit', () => {
@@ -27,16 +22,14 @@ describe('addSharedHabit', () => {
 		})).toEqual([sharedHabit]);
 	});
 
-	test('updates the snapshot and preserves local values when already present', () => {
+	test('updates the snapshot and preserves the local label when already present', () => {
 		const existing: SharedHabit = {
 			...sharedHabit,
-			title: 'My local title',
-			addedAt: 50
+			by: 'Alice'
 		};
 		const updated: SharedHabit = {
 			...sharedHabit,
 			shareKey: 'key-2',
-			revision: 2,
 			snapshot: {
 				...sharedHabit.snapshot,
 				title: 'Updated',
@@ -50,7 +43,6 @@ describe('addSharedHabit', () => {
 		})).toEqual([{
 			...existing,
 			shareKey: 'key-2',
-			revision: 2,
 			snapshot: updated.snapshot
 		}]);
 	});

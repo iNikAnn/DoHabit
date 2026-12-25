@@ -41,7 +41,6 @@ export type SharedHabitLoadResult =
 		status: 'ok';
 		shareId: string;
 		shareKey: string;
-		revision: number;
 		snapshot: SharedHabitSnapshotV1;
 	}
 	| { status: 'invalid-code' }
