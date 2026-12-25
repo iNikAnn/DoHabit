@@ -15,3 +15,7 @@
 	padding-bottom: var(--app-bottom-padding);
 	overflow-y: auto;
 }
+
+.tabs {
+	margin-bottom: 16px;
+}
