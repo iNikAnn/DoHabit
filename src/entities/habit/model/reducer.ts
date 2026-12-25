@@ -4,6 +4,7 @@ import editHabit from './handlers/editHabit';
 import deleteHabit from './handlers/deleteHabit';
 import setHabitArchiveStatus from './handlers/setHabitArchiveStatus';
 import setHabitShare from './handlers/setHabitShare';
+import clearHabitShare from './handlers/clearHabitShare';
 import updateHabitProgress from './handlers/updateHabitProgress';
 import toggleYesterdayStatus from './handlers/toggleYesterdayStatus';
 
@@ -27,6 +28,9 @@ function habitsReducer(habits: Habit[], { type, payload }: HabitAction): Habit[]
 
 		case 'setHabitShare':
 			return setHabitShare({ habits, payload });
+
+		case 'clearHabitShare':
+			return clearHabitShare({ habits, payload });
 
 		case 'updateProgress':
 			return updateHabitProgress({ habits, payload });

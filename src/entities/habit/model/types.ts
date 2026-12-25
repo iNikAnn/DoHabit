@@ -90,6 +90,13 @@ export interface SetHabitShare {
 	};
 }
 
+export interface ClearHabitShare {
+	type: 'clearHabitShare';
+	payload: {
+		habitId: string;
+	};
+}
+
 export interface UpdateProgress {
 	type: 'updateProgress';
 	payload: {
@@ -113,6 +120,7 @@ export type HabitAction =
 	| DeleteHabit
 	| SetHabitArchiveStatus
 	| SetHabitShare
+	| ClearHabitShare
 	| UpdateProgress
 	| ToggleYesterdayStatus;
 
