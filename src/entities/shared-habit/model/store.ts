@@ -31,6 +31,19 @@ export const useSharedHabitsStore = create<SharedHabitState>()(
 				(s) => ({ sharedHabits: sharedHabitsReducer(s.sharedHabits, action) })
 			),
 
+			refreshingShareIds: {},
+			setSharedHabitRefreshing: (shareId, isRefreshing) => set((s) => {
+				const refreshingShareIds = { ...s.refreshingShareIds };
+
+				if (isRefreshing) {
+					refreshingShareIds[shareId] = true;
+				} else {
+					delete refreshingShareIds[shareId];
+				}
+
+				return { refreshingShareIds };
+			}),
+
 			_hasHydrated: false,
 			setHasHydrated: (state) => set(() => ({ _hasHydrated: state }))
 		}),
@@ -39,6 +52,7 @@ export const useSharedHabitsStore = create<SharedHabitState>()(
 			storage: idbStorage,
 			version: CURRENT_VERSION,
 
+			// Refresh statuses are runtime-only and must not be persisted
 			partialize: (s) => ({
 				sharedHabits: s.sharedHabits
 			}),

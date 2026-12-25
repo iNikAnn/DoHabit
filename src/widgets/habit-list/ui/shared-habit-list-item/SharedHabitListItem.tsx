@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +11,7 @@ import {
 } from '@entities/habit';
 import { type SharedHabit, useSharedHabitsStore } from '@entities/shared-habit';
 import { useSettingsStore } from '@entities/settings';
-import { createShareCode, loadSharedHabit } from '@features/share-habit';
+import { useRefreshSharedHabit } from '@features/share-habit';
 import { type PaletteStyle } from '@shared/lib/theme';
 import { Calendar, CompactCalendar } from '@shared/ui';
 
@@ -33,13 +33,13 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 
 	// Stores
 	const settings = useSettingsStore((s) => s.settings);
-	const sharedHabitsDispatch = useSharedHabitsStore((s) => s.sharedHabitsDispatch);
+	const isRefreshing = useSharedHabitsStore(
+		(s) => s.refreshingShareIds[sharedHabit.shareId] ?? false
+	);
 
-	// Shared menu
+	// Shared menu and refresh
 	const { openSharedHabitMenu } = useSharedHabitActions();
-
-	// Refresh state
-	const [isRefreshing, setIsRefreshing] = useState(false);
+	const refreshSharedHabit = useRefreshSharedHabit();
 
 	// Snapshot dates as habit completed days
 	const completedDays = useMemo(
@@ -52,38 +52,11 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 		[completedDays]
 	);
 
-	const refreshSharedHabit = async () => {
-		if (isRefreshing) return;
+	const handleRefresh = async () => {
+		const res = await refreshSharedHabit(sharedHabit);
 
-		setIsRefreshing(true);
-
-		try {
-			const res = await loadSharedHabit(
-				createShareCode(sharedHabit.shareId, sharedHabit.shareKey)
-			);
-
-			if (res.status !== 'ok') {
-				toast.error(t('habits.shared.refreshError'));
-				return;
-			}
-
-			sharedHabitsDispatch({
-				type: 'addSharedHabit',
-				payload: {
-					sharedHabit: {
-						shareId: res.shareId,
-						shareKey: res.shareKey,
-						revision: res.revision,
-						snapshot: res.snapshot,
-						title: res.snapshot.title,
-						iconTitle: res.snapshot.iconTitle,
-						colorIndex: res.snapshot.colorIndex,
-						addedAt: sharedHabit.addedAt
-					}
-				}
-			});
-		} finally {
-			setIsRefreshing(false);
+		if (res.status !== 'ok') {
+			toast.error(t('habits.shared.refreshError'));
 		}
 	};
 
@@ -121,7 +94,7 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 				onClick={() => openSharedHabitMenu({
 					sharedHabit,
 					paletteStyle,
-					onRefresh: () => void refreshSharedHabit()
+					onRefresh: () => void handleRefresh()
 				})}
 			/>
 		</motion.li>

@@ -32,6 +32,9 @@ export interface SharedHabitState {
 
 	sharedHabitsDispatch: (action: SharedHabitAction) => void;
 
+	refreshingShareIds: Record<string, boolean>;
+	setSharedHabitRefreshing: (shareId: string, isRefreshing: boolean) => void;
+
 	_hasHydrated: boolean;
 	setHasHydrated: (state: boolean) => void;
 }
