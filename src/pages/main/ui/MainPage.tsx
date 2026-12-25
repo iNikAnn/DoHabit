@@ -49,7 +49,7 @@ function MainPage() {
 				)}
 
 				{currentTab === 'my' && <HabitList />}
-				{/* Shared habit cards are not implemented yet */}
+				{currentTab === 'shared' && <HabitList isShared />}
 			</div>
 		</motion.div>
 	);

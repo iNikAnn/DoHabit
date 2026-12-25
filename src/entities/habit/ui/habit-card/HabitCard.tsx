@@ -7,11 +7,12 @@ import { type PaletteStyle } from '@shared/lib/theme';
 import { Card } from '@shared/ui';
 
 interface HabitCardProps {
-	habit: Habit;
+	habit: Pick<Habit, 'title' | 'iconTitle' | 'share'>;
 	headerAction?: ReactNode;
 	paletteStyle: PaletteStyle;
 	currentStreak?: number;
 	syncStatus?: SharedHabitSyncStatus;
+	isShared?: boolean;
 	content?: ReactNode;
 	onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
@@ -23,6 +24,7 @@ function HabitCard(props: HabitCardProps) {
 		paletteStyle,
 		currentStreak,
 		syncStatus,
+		isShared,
 		content,
 		onClick
 	} = props;
@@ -43,6 +45,7 @@ function HabitCard(props: HabitCardProps) {
 				action={headerAction}
 				currentStreak={currentStreak}
 				syncStatus={syncStatus}
+				isShared={isShared}
 			/>
 
 			{content && (

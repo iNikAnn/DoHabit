@@ -4,10 +4,11 @@ import { FaExclamationCircle, FaFire, FaLink, FaSpinner } from 'react-icons/fa';
 import { type Habit, type SharedHabitSyncStatus, HABIT_ICONS_MAP } from '@entities/habit';
 
 interface HabitHeaderProps {
-	habit: Habit;
+	habit: Pick<Habit, 'title' | 'iconTitle' | 'share'>;
 	action?: ReactNode;
 	currentStreak?: number;
 	syncStatus?: SharedHabitSyncStatus;
+	isShared?: boolean;
 }
 
 function HabitHeader(props: HabitHeaderProps) {
@@ -16,6 +17,7 @@ function HabitHeader(props: HabitHeaderProps) {
 		action,
 		currentStreak,
 		syncStatus = 'idle',
+		isShared = false,
 	} = props;
 
 	// Get icon by title or use default fallback
@@ -23,7 +25,7 @@ function HabitHeader(props: HabitHeaderProps) {
 		?? HABIT_ICONS_MAP['default']?.icon;
 
 	const isSyncing = syncStatus === 'pending' || syncStatus === 'syncing';
-	const hasShareStatus = Boolean(habit.share) || syncStatus !== 'idle';
+	const hasShareStatus = isShared || Boolean(habit.share) || syncStatus !== 'idle';
 
 	return (
 		<div className={styles.header}>
@@ -67,13 +69,15 @@ function HabitHeader(props: HabitHeaderProps) {
 				)}
 			</div>
 
-			<div
-				className={styles.actionWrapper}
-				onClick={(e) => e.stopPropagation()}
-				onPointerDownCapture={((e) => e.stopPropagation())}
-			>
-				{action}
-			</div>
+			{action && (
+				<div
+					className={styles.actionWrapper}
+					onClick={(e) => e.stopPropagation()}
+					onPointerDownCapture={((e) => e.stopPropagation())}
+				>
+					{action}
+				</div>
+			)}
 		</div>
 	);
 }

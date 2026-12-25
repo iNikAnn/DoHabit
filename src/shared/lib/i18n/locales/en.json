@@ -222,6 +222,10 @@
 			"notSupported": "Sharing is not supported.",
 			"title": "Share"
 		},
+		"shared": {
+			"refresh": "Refresh",
+			"refreshError": "Could not refresh the shared habit. Try again."
+		},
 		"shareProgress": {
 			"copy": "Copy code",
 			"create": "Create code",
