@@ -153,8 +153,32 @@
 			"edit": "编辑",
 			"notes": "笔记",
 			"share": "分享习惯",
+			"shareProgress": "分享进度",
 			"undoYesterday": "撤销补签",
 			"update": "保存修改"
+		},
+		"addByCode": {
+			"description": "输入从习惯创建者处获得的分享码。",
+			"errors": {
+				"alreadyAdded": "此共享习惯已添加。",
+				"decrypt": "无法解密此共享习惯。",
+				"invalidCode": "分享码无效，请检查后重试。",
+				"invalidSnapshot": "共享习惯数据无效。",
+				"network": "无法加载共享习惯，请检查网络。",
+				"notFound": "未找到分享码或分享已失效。",
+				"ownShare": "不能添加自己的共享习惯。"
+			},
+			"load": "加载",
+			"loading": "加载中...",
+			"placeholder": "分享码",
+			"successDescription": "现可在共享习惯列表中查看。",
+			"successTitle": "已添加共享习惯",
+			"title": "通过分享码添加"
+		},
+		"addMenu": {
+			"byCode": "通过分享码",
+			"new": "新建习惯",
+			"title": "添加习惯"
 		},
 		"dialogs": {
 			"archiveConfirm": "确定归档此习惯吗？",
@@ -203,10 +227,28 @@
 			"byDescription": "显示在共享习惯卡片上的可选标签。",
 			"byPlaceholder": "例如：小明",
 			"byTitle": "作者标签",
-			"delete": "删除共享习惯",
+			"delete": "删除",
 			"deleteConfirm": "从列表中移除这个共享习惯？作者的分享将继续有效。",
 			"editBy": "修改标签",
+			"refresh": "刷新",
+			"refreshError": "无法刷新共享习惯，请重试。",
 			"save": "保存"
+		},
+		"shareProgress": {
+			"copy": "复制",
+			"create": "创建",
+			"description": "创建分享码以分享习惯进度。持有码者可查看完成日期，但不能修改习惯。",
+			"error": "无法创建分享码，请重试。",
+			"prepared": "分享码：",
+			"preparing": "正在创建...",
+			"readyDescription": "可将此分享码发送给他人。",
+			"readyTitle": "分享码已准备好",
+			"revoke": "撤销",
+			"revokeConfirm": "撤销分享码？持有码者将失去访问权限。",
+			"revokedDescription": "分享码已失效。",
+			"revokedTitle": "已撤销分享",
+			"revokeError": "无法撤销分享，请重试。",
+			"revoking": "正在撤销..."
 		},
 		"stats": {
 			"chartCompletions": "完成数",
@@ -224,6 +266,10 @@
 			"weekdayChartTitle": "按星期统计完成度",
 			"yearCalendarButton": "打开 {{year}} 年日历",
 			"yearCalendarTitle": "{{year}} 年日历"
+		},
+		"tabs": {
+			"my": "我",
+			"shared": "共享习惯"
 		}
 	},
 	"menu": {

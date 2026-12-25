@@ -227,7 +227,7 @@
 			"byDescription": "Optional label shown on the shared habit card.",
 			"byPlaceholder": "e.g. Alice",
 			"byTitle": "Author label",
-			"delete": "Delete shared habit",
+			"delete": "Delete",
 			"deleteConfirm": "Remove this shared habit from your list? The owner's share will stay active.",
 			"editBy": "Change label",
 			"refresh": "Refresh",
