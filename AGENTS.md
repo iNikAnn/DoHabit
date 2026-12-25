@@ -10,3 +10,4 @@ Agent-specific notes:
 - `functions/` is outside the root `type-check`, `lint`, and `lint:css` scope; validate it separately if changed.
 - Do not remove existing legacy fallback or `TODO`/`FIXME` branches without a dedicated task.
 - Keep changes scoped to the request; do not reformat or refactor unrelated code.
+- Commit messages: Conventional Commits, subject up to 50 characters; put extra details in the commit body.
