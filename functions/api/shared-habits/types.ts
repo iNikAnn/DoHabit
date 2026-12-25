@@ -25,3 +25,9 @@ export interface SharedHabitMutationResponse {
 	shareId: string;
 	revision: number;
 }
+
+export interface GetSharedHabitResponse {
+	shareId: string;
+	encryptedSnapshot: string;
+	revision: number;
+}
