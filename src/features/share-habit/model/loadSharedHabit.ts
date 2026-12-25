@@ -2,21 +2,8 @@
 
 import type { SharedHabitSnapshotV1 } from '@entities/habit';
 import { decryptJsonWithPassword, isEncryptedBackup } from '@shared/lib/crypto';
-import { getSharedHabit, type SharedHabitRecord } from '../api/getSharedHabit';
-
-type SharedHabitLoadResult =
-	| {
-		status: 'ok';
-		shareId: string;
-		shareKey: string;
-		revision: number;
-		snapshot: SharedHabitSnapshotV1;
-	}
-	| { status: 'invalid-code' }
-	| { status: 'not-found' }
-	| { status: 'network-error' }
-	| { status: 'decrypt-error' }
-	| { status: 'invalid-snapshot' };
+import { getSharedHabit } from '../api/getSharedHabit';
+import type { SharedHabitLoadResult, SharedHabitRecord } from './types';
 
 function parseShareCode(code: string): { shareId: string; shareKey: string } | null {
 	const parts = code.trim().split('.');
@@ -109,4 +96,3 @@ async function loadSharedHabit(code: string): Promise<SharedHabitLoadResult> {
 }
 
 export { loadSharedHabit };
-export type { SharedHabitLoadResult };

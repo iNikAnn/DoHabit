@@ -1,12 +1,7 @@
-interface UpdateSharedHabitPayload {
-	shareId: string;
-	encryptedSnapshot: string;
-}
-
-interface UpdateSharedHabitResponse {
-	shareId: string;
-	revision: number;
-}
+import type {
+	UpdateSharedHabitPayload,
+	UpdateSharedHabitResponse
+} from '../model/types';
 
 /**
  * Updates an existing shared habit snapshot on the backend.

@@ -1,14 +1,7 @@
 import { mapHabitToSharedSnapshot } from '@entities/habit/lib/mapHabitToSharedSnapshot';
 import type { Habit } from '@entities/habit/model/types';
+import type { PreparedSharedHabit } from './types';
 import { encryptJsonWithPassword } from '@shared/lib/crypto';
-
-interface PreparedSharedHabit {
-	shareId: string;
-	shareKey: string;
-	ownerSecret: string;
-	encryptedSnapshot: string;
-	code: string;
-}
 
 /**
  * Builds a share code from its credentials.

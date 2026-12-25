@@ -1,8 +1,4 @@
-interface SharedHabitRecord {
-	shareId: string;
-	encryptedSnapshot: string;
-	revision: number;
-}
+import type { SharedHabitRecord } from '../model/types';
 
 /**
  * Loads an encrypted shared habit snapshot from the backend.
@@ -23,4 +19,3 @@ async function getSharedHabit(shareId: string): Promise<SharedHabitRecord | null
 }
 
 export { getSharedHabit };
-export type { SharedHabitRecord };
