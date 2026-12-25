@@ -157,6 +157,27 @@
 			"undoYesterday": "Undo Y'day",
 			"update": "Save changes"
 		},
+		"addByCode": {
+			"description": "Enter the share code you received from the habit owner.",
+			"errors": {
+				"decrypt": "Could not decrypt this shared habit.",
+				"invalidCode": "Invalid share code. Check the code and try again.",
+				"invalidSnapshot": "The shared habit data is invalid.",
+				"network": "Could not load the shared habit. Check your connection and try again.",
+				"notFound": "This share code was not found or is no longer active."
+			},
+			"load": "Load",
+			"loading": "Loading...",
+			"placeholder": "Share code",
+			"successDescription": "You can now find it in the Shared habits list.",
+			"successTitle": "Shared habit added",
+			"title": "Add by code"
+		},
+		"addMenu": {
+			"byCode": "Add by code",
+			"new": "New habit",
+			"title": "Add habit"
+		},
 		"dialogs": {
 			"archiveConfirm": "Are you sure you want to archive this habit?",
 			"deleteConfirm": "Are you sure you want to delete this habit? Deleted data cannot be recovered.",
