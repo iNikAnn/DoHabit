@@ -223,8 +223,14 @@
 			"title": "Share"
 		},
 		"shared": {
+			"by": "by {{name}}",
+			"byDescription": "Optional label shown on the shared habit card.",
+			"byPlaceholder": "e.g. Alice",
+			"byTitle": "Author label",
+			"editBy": "Change label",
 			"refresh": "Refresh",
-			"refreshError": "Could not refresh the shared habit. Try again."
+			"refreshError": "Could not refresh the shared habit. Try again.",
+			"save": "Save"
 		},
 		"shareProgress": {
 			"copy": "Copy code",

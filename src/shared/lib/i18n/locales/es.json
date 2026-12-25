@@ -198,6 +198,14 @@
 			"notSupported": "Compartir no es compatible.",
 			"title": "Compartir"
 		},
+		"shared": {
+			"by": "por {{name}}",
+			"byDescription": "Etiqueta opcional que se muestra en la tarjeta del hábito compartido.",
+			"byPlaceholder": "p. ej., Ana",
+			"byTitle": "Etiqueta del autor",
+			"editBy": "Cambiar etiqueta",
+			"save": "Guardar"
+		},
 		"stats": {
 			"chartCompletions": "Cumplimientos",
 			"currentStreak": "Actual",

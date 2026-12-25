@@ -198,6 +198,14 @@
 			"notSupported": "不支持分享。",
 			"title": "分享"
 		},
+		"shared": {
+			"by": "由 {{name}} 分享",
+			"byDescription": "显示在共享习惯卡片上的可选标签。",
+			"byPlaceholder": "例如：小明",
+			"byTitle": "作者标签",
+			"editBy": "修改标签",
+			"save": "保存"
+		},
 		"stats": {
 			"chartCompletions": "完成数",
 			"currentStreak": "当前",
