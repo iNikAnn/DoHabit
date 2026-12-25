@@ -207,7 +207,13 @@
 			"prepared": "Share code:",
 			"preparing": "Creating code...",
 			"readyDescription": "Share this code with anyone you want.",
-			"readyTitle": "Your code is ready"
+			"readyTitle": "Your code is ready",
+			"revoke": "Revoke sharing",
+			"revokeConfirm": "Revoke the share code? Anyone with the old code will lose access.",
+			"revokedDescription": "The share code no longer works.",
+			"revokedTitle": "Sharing revoked",
+			"revokeError": "Could not revoke sharing. Try again.",
+			"revoking": "Revoking..."
 		},
 		"stats": {
 			"chartCompletions": "Completions",

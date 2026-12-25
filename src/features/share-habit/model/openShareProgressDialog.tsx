@@ -7,9 +7,18 @@ import { ShareProgressDialogContent } from '../ui/ShareProgressDialogContent';
  * Opens the share progress description dialog.
  */
 function openShareProgressDialog(habit: Habit) {
+	const share = habit.share;
+
 	dialogStore.getState().open({
-		title: t('habits.actions.shareProgress'),
-		text: t('habits.shareProgress.description'),
+		title: share
+			? t('habits.shareProgress.readyTitle')
+			: t('habits.actions.shareProgress'),
+		subTitle: share
+			? t('habits.shareProgress.readyDescription')
+			: undefined,
+		text: share
+			? undefined
+			: t('habits.shareProgress.description'),
 		children: <ShareProgressDialogContent habit={habit} />
 	});
 }
