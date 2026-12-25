@@ -34,7 +34,10 @@ function isSharedHabitSnapshot(value: unknown): value is SharedHabitSnapshotV1 {
 /**
  * Loads, decrypts, and validates a shared habit by its share code.
  */
-async function loadSharedHabit(code: string): Promise<SharedHabitLoadResult> {
+async function loadSharedHabit(
+	code: string,
+	signal?: AbortSignal
+): Promise<SharedHabitLoadResult> {
 	const credentials = parseShareCode(code);
 
 	if (!credentials) {
@@ -47,9 +50,12 @@ async function loadSharedHabit(code: string): Promise<SharedHabitLoadResult> {
 	let record: SharedHabitRecord | null;
 
 	try {
-		record = await getSharedHabit(shareId);
+		record = await getSharedHabit(shareId, signal);
 	} catch (error) {
-		console.error('Failed to load shared habit:', error);
+		if (!signal?.aborted) {
+			console.error('Failed to load shared habit:', error);
+		}
+
 		return { status: 'network-error' };
 	}
 

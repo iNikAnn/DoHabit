@@ -4,10 +4,12 @@ import type { SharedHabitRecord } from '../model/types';
  * Loads an encrypted shared habit snapshot from the backend.
  * Returns null when the share does not exist or was revoked.
  */
-async function getSharedHabit(shareId: string): Promise<SharedHabitRecord | null> {
-	const res = await fetch(
-		`/api/shared-habits/get?shareId=${encodeURIComponent(shareId)}`
-	);
+async function getSharedHabit(
+	shareId: string,
+	signal?: AbortSignal
+): Promise<SharedHabitRecord | null> {
+	const url = `/api/shared-habits/get?shareId=${encodeURIComponent(shareId)}`;
+	const res = await fetch(url, { signal });
 
 	if (res.status === 404) return null;
 

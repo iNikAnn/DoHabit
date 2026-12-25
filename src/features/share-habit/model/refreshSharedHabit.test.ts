@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { SharedHabitSnapshotV1 } from '@entities/habit';
 import type { SharedHabit, SharedHabitState } from '@entities/shared-habit';
 import { encryptJsonWithPassword } from '@shared/lib/crypto';
-import { refreshSharedHabit } from './refreshSharedHabit';
+import { cancelSharedHabitRefresh, refreshSharedHabit } from './refreshSharedHabit';
 
 const initialSnapshot: SharedHabitSnapshotV1 = {
 	schemaVersion: 1,
@@ -71,7 +71,8 @@ describe('refreshSharedHabit', () => {
 			snapshot: updatedSnapshot
 		});
 		expect(fetchMock).toHaveBeenCalledWith(
-			`/api/shared-habits/get?shareId=${shareId}`
+			`/api/shared-habits/get?shareId=${shareId}`,
+			{ signal: expect.any(AbortSignal) }
 		);
 		expect(setRefreshing.mock.calls).toEqual([
 			[shareId, true],
@@ -105,6 +106,33 @@ describe('refreshSharedHabit', () => {
 		});
 
 		expect(result).toEqual({ status: 'network-error' });
+		expect(dispatch).not.toHaveBeenCalled();
+		expect(setRefreshing.mock.calls).toEqual([
+			[shareId, true],
+			[shareId, false]
+		]);
+	});
+
+
+	test('aborts an active refresh and resolves without updating the store', async () => {
+		const shareId = 'refresh-cancel';
+		const sharedHabit = createSharedHabit(shareId, 'share-key');
+		const fetchMock = vi.fn(
+			(_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
+				init?.signal?.addEventListener('abort', () => {
+					reject(new DOMException('Aborted', 'AbortError'));
+				});
+			})
+		);
+		vi.stubGlobal('fetch', fetchMock);
+
+		const dispatch = vi.fn<SharedHabitState['sharedHabitsDispatch']>();
+		const setRefreshing = vi.fn<SharedHabitState['setSharedHabitRefreshing']>();
+
+		const promise = refreshSharedHabit({ sharedHabit, dispatch, setRefreshing });
+		cancelSharedHabitRefresh(shareId);
+
+		await expect(promise).resolves.toBeNull();
 		expect(dispatch).not.toHaveBeenCalled();
 		expect(setRefreshing.mock.calls).toEqual([
 			[shareId, true],
