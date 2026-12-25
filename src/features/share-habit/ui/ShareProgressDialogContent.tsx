@@ -138,10 +138,12 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 					</Button>
 
 					<Button
-						variant='secondary'
 						className={styles.actionButton}
 						disabled={isLoading}
-						onClick={() => void handleCopy(code)}
+						onClick={() => {
+							void handleCopy(code);
+							closeDialog();
+						}}
 					>
 						{t('habits.shareProgress.copy')}
 					</Button>
@@ -162,7 +164,6 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 			</Button>
 
 			<Button
-				variant='primary'
 				className={styles.actionButton}
 				style={{ flex: 2 }}
 				disabled={isLoading}
