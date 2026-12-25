@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { FaSyncAlt } from 'react-icons/fa';
+import { FaSyncAlt, FaTag } from 'react-icons/fa';
+import { openEditSharedHabitByDialog } from '@features/share-habit';
 import type { SharedHabit } from '@entities/shared-habit';
 import type { PaletteStyle } from '@shared/lib/theme';
 import { type DrawerAction, useDrawerStore } from '@shared/ui';
@@ -20,6 +21,7 @@ function useSharedHabitActions() {
 
 	const getActions = (params: OpenSharedHabitMenuParams): DrawerAction[] => {
 		const {
+			sharedHabit,
 			paletteStyle,
 			onRefresh
 		} = params;
@@ -30,6 +32,15 @@ function useSharedHabitActions() {
 		};
 
 		return [
+			// Change the optional local author label
+			{
+				icon: FaTag,
+				label: t('habits.shared.editBy'),
+				onClick: () => openEditSharedHabitByDialog(sharedHabit),
+				style: buttonStyle,
+				className: 'paletteItem'
+			},
+
 			// Refresh snapshot from the owner
 			{
 				icon: FaSyncAlt,
@@ -44,7 +55,7 @@ function useSharedHabitActions() {
 	return {
 		openSharedHabitMenu: (params: OpenSharedHabitMenuParams) => {
 			openDrawer({
-				title: params.sharedHabit.title,
+				title: params.sharedHabit.snapshot.title,
 				actions: getActions(params)
 			});
 		}

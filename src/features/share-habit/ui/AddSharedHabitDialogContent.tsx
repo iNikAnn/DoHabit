@@ -70,12 +70,7 @@ function AddSharedHabitDialogContent() {
 					sharedHabit: {
 						shareId: res.shareId,
 						shareKey: res.shareKey,
-						revision: res.revision,
-						snapshot: res.snapshot,
-						title: res.snapshot.title,
-						iconTitle: res.snapshot.iconTitle,
-						colorIndex: res.snapshot.colorIndex,
-						addedAt: Date.now()
+						snapshot: res.snapshot
 					}
 				}
 			});
