@@ -5,6 +5,8 @@ export interface CompletedDay {
 	isCompYdayBtnUsed?: boolean;
 }
 
+export type SharedHabitSyncStatus = 'idle' | 'pending' | 'syncing' | 'error';
+
 export interface HabitShare {
 	shareId: string;
 	shareKey: string;
