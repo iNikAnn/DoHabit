@@ -95,4 +95,4 @@ async function loadSharedHabit(code: string): Promise<SharedHabitLoadResult> {
 	};
 }
 
-export { loadSharedHabit };
+export { loadSharedHabit, parseShareCode };

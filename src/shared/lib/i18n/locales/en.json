@@ -160,11 +160,13 @@
 		"addByCode": {
 			"description": "Enter the share code you received from the habit owner.",
 			"errors": {
+				"alreadyAdded": "This shared habit is already added.",
 				"decrypt": "Could not decrypt this shared habit.",
 				"invalidCode": "Invalid share code. Check the code and try again.",
 				"invalidSnapshot": "The shared habit data is invalid.",
 				"network": "Could not load the shared habit. Check your connection and try again.",
-				"notFound": "This share code was not found or is no longer active."
+				"notFound": "This share code was not found or is no longer active.",
+				"ownShare": "You cannot add your own shared habit."
 			},
 			"load": "Load",
 			"loading": "Loading...",
@@ -252,6 +254,10 @@
 			"weekdayChartTitle": "Completions by weekday",
 			"yearCalendarButton": "Open calendar for {{year}}",
 			"yearCalendarTitle": "Calendar for {{year}}"
+		},
+		"tabs": {
+			"my": "My",
+			"shared": "Shared"
 		}
 	},
 	"menu": {
