@@ -4,4 +4,5 @@ export const STORAGE_KEYS = {
 	NOTES: 'dohabit-notes-storage',
 	ACHIEVEMENTS: 'dohabit-achievements-storage',
 	SETTINGS: 'dohabit-settings-storage',
+	SHARED_HABITS: 'dohabit-shared-habits-storage'
 } as const;

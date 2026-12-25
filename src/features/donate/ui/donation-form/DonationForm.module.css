@@ -128,17 +128,3 @@ label:has(input:disabled) {
 	width: 40px !important;
 	height: 40px !important;
 }
-
-.spinner {
-	animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}

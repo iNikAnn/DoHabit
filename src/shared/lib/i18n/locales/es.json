@@ -153,8 +153,32 @@
 			"edit": "Editar hábito",
 			"notes": "Notas",
 			"share": "Compartir hábito",
+			"shareProgress": "Compartir",
 			"undoYesterday": "Deshacer ayer",
 			"update": "Guardar cambios"
+		},
+		"addByCode": {
+			"description": "Introduce el código recibido del creador.",
+			"errors": {
+				"alreadyAdded": "Ya está añadido.",
+				"decrypt": "No se pudo descifrar.",
+				"invalidCode": "Código inválido. Revísalo y reintenta.",
+				"invalidSnapshot": "Datos compartidos inválidos.",
+				"network": "No se pudo cargar el hábito compartido. Revisa la conexión.",
+				"notFound": "El código no existe o ya no está activo.",
+				"ownShare": "No puedes añadir tu propio hábito."
+			},
+			"load": "Leer",
+			"loading": "Cargando",
+			"placeholder": "Código",
+			"successDescription": "Ya está en Hábitos compartidos.",
+			"successTitle": "Hábito añadido",
+			"title": "Por código"
+		},
+		"addMenu": {
+			"byCode": "Por código",
+			"new": "Nuevo",
+			"title": "Añadir"
 		},
 		"dialogs": {
 			"archiveConfirm": "¿Seguro que quieres archivar este hábito?",
@@ -198,6 +222,34 @@
 			"notSupported": "Compartir no es compatible.",
 			"title": "Compartir"
 		},
+		"shared": {
+			"by": "por {{name}}",
+			"byDescription": "Etiqueta opcional que se muestra en la tarjeta del hábito compartido.",
+			"byPlaceholder": "p. ej., Ana",
+			"byTitle": "Etiqueta del autor",
+			"delete": "Quitar",
+			"deleteConfirm": "¿Quitar este hábito compartido? El autor seguirá compartiéndolo.",
+			"editBy": "Cambiar etiqueta",
+			"refresh": "Cargar",
+			"refreshError": "No se pudo actualizar. Inténtalo de nuevo.",
+			"save": "Guardar"
+		},
+		"shareProgress": {
+			"copy": "Copiar",
+			"create": "Crear",
+			"description": "Crea un código para compartir el progreso de tu hábito. Otros podrán ver los días completados, pero no cambiar el hábito.",
+			"error": "No se pudo crear el código.",
+			"prepared": "Código:",
+			"preparing": "Creando...",
+			"readyDescription": "Compártelo con quien quieras.",
+			"readyTitle": "Código listo",
+			"revoke": "Revocar",
+			"revokeConfirm": "¿Revocar el código? Quien lo tenga perderá el acceso.",
+			"revokedDescription": "El código ya no funciona.",
+			"revokedTitle": "Revocado",
+			"revokeError": "No se pudo revocar.",
+			"revoking": "Revocando"
+		},
 		"stats": {
 			"chartCompletions": "Cumplimientos",
 			"currentStreak": "Actual",
@@ -214,6 +266,10 @@
 			"weekdayChartTitle": "Cumplimientos por día",
 			"yearCalendarButton": "Abrir calendario de {{year}}",
 			"yearCalendarTitle": "Calendario de {{year}}"
+		},
+		"tabs": {
+			"my": "Yo",
+			"shared": "Otros"
 		}
 	},
 	"menu": {

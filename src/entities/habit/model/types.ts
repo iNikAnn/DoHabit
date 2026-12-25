@@ -5,6 +5,14 @@ export interface CompletedDay {
 	isCompYdayBtnUsed?: boolean;
 }
 
+export type SharedHabitSyncStatus = 'idle' | 'pending' | 'syncing' | 'error';
+
+export interface HabitShare {
+	shareId: string;
+	shareKey: string;
+	ownerSecret: string;
+}
+
 export interface Habit {
 	id: string;
 	title: string;
@@ -20,9 +28,20 @@ export interface Habit {
 
 	isArchived?: boolean;
 
+	share?: HabitShare;
+
 	/** Creation time as a Unix timestamp (ms). */
 	createdAt: number;
 }
+
+export type SharedHabitDate = Habit['completedDays'][number]['date'];
+
+export type SharedHabitSnapshotV1 = Pick<Habit,
+	'title' | 'iconTitle' | 'colorIndex'
+> & {
+	schemaVersion: 1;
+	completedDays: SharedHabitDate[];
+};
 
 export interface HabitData {
 	title: string;
@@ -63,6 +82,21 @@ export interface SetHabitArchiveStatus {
 	};
 }
 
+export interface SetHabitShare {
+	type: 'setHabitShare';
+	payload: {
+		habitId: string;
+		share: HabitShare;
+	};
+}
+
+export interface ClearHabitShare {
+	type: 'clearHabitShare';
+	payload: {
+		habitId: string;
+	};
+}
+
 export interface UpdateProgress {
 	type: 'updateProgress';
 	payload: {
@@ -85,6 +119,8 @@ export type HabitAction =
 	| EditHabit
 	| DeleteHabit
 	| SetHabitArchiveStatus
+	| SetHabitShare
+	| ClearHabitShare
 	| UpdateProgress
 	| ToggleYesterdayStatus;
 

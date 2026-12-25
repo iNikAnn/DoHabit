@@ -9,3 +9,12 @@ CREATE TABLE IF NOT EXISTS donations (
 	status TEXT NOT NULL DEFAULT 'waiting',
     created_at INTEGER NOT NULL DEFAULT (unixepoch()) -- Unix timestamp in seconds
 );
+
+CREATE TABLE IF NOT EXISTS shared_habits (
+    id TEXT PRIMARY KEY,
+    owner_token_hash TEXT NOT NULL,
+    encrypted_snapshot TEXT NOT NULL,
+    revision INTEGER NOT NULL DEFAULT 1,
+    created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+    updated_at INTEGER NOT NULL DEFAULT (unixepoch())
+);

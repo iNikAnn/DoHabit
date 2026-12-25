@@ -6,6 +6,7 @@ import { getHabitStats } from '@widgets/habit-list/lib/getHabitStats';
 import { RestoreHabit } from '@features/restore-habit';
 import { UpdateHabitProgress } from '@features/update-habit-progress';
 import { getCompletedDatesSet, HabitCard, type Habit } from '@entities/habit';
+import { useSyncSharedHabitProgress } from '@features/share-habit';
 import { useSettingsStore } from '@entities/settings';
 import { type PaletteStyle } from '@shared/lib/theme';
 import { Calendar, CompactCalendar } from '@shared/ui';
@@ -28,6 +29,7 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 	const settings = useSettingsStore((s) => s.settings);
 	const habitStats = useMemo(() => getHabitStats(habit), [habit]);
 	const { openHabitMenu } = useHabitActions();
+	const syncStatus = useSyncSharedHabitProgress(habit);
 
 	const headerAction = isArchive
 		? <RestoreHabit habitId={habit.id} />
@@ -64,6 +66,7 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 				headerAction={headerAction}
 				paletteStyle={paletteStyle}
 				currentStreak={isArchive ? undefined : habitStats.currentStreak}
+				syncStatus={syncStatus}
 				content={calendar}
 				onClick={(e) => !isArchive && openHabitMenu({
 					habit,

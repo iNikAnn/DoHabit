@@ -153,8 +153,32 @@
 			"edit": "編集",
 			"notes": "ノート",
 			"share": "共有する",
+			"shareProgress": "進捗を共有",
 			"undoYesterday": "昨日の分を元に戻す",
 			"update": "変更を保存する。"
+		},
+		"addByCode": {
+			"description": "習慣の作成者から受け取った共有コードを入力してください。",
+			"errors": {
+				"alreadyAdded": "この共有習慣は追加済みです。",
+				"decrypt": "共有習慣を復号できませんでした。",
+				"invalidCode": "コードが無効です。確認して再試行してください。",
+				"invalidSnapshot": "共有習慣のデータが無効です。",
+				"network": "共有習慣を読み込めませんでした。接続を確認してください。",
+				"notFound": "このコードは見つからないか、無効になっています。",
+				"ownShare": "自分の共有習慣は追加できません。"
+			},
+			"load": "読み込む",
+			"loading": "読み込み中...",
+			"placeholder": "共有コード",
+			"successDescription": "共有習慣の一覧から確認できます。",
+			"successTitle": "習慣を追加しました",
+			"title": "コードで追加"
+		},
+		"addMenu": {
+			"byCode": "コードで追加",
+			"new": "新しい習慣",
+			"title": "習慣を追加"
 		},
 		"dialogs": {
 			"archiveConfirm": "この習慣をアーカイブしても大丈夫ですか？",
@@ -198,6 +222,34 @@
 			"notSupported": "共有はサポートされていません。",
 			"title": "共有"
 		},
+		"shared": {
+			"by": "{{name}} さん",
+			"byDescription": "共有習慣のカードに表示される任意のラベルです。",
+			"byPlaceholder": "例：田中",
+			"byTitle": "作成者のラベル",
+			"delete": "削除",
+			"deleteConfirm": "この共有習慣をリストから削除しますか？作成者の共有はそのまま残ります。",
+			"editBy": "ラベルを変更",
+			"refresh": "更新",
+			"refreshError": "更新できませんでした。再試行してください。",
+			"save": "保存"
+		},
+		"shareProgress": {
+			"copy": "コピー",
+			"create": "コードを作成",
+			"description": "習慣の進捗を共有するコードを作成します。コードを持つ人は達成日を確認できますが、変更はできません。",
+			"error": "コードを作成できませんでした。",
+			"prepared": "共有コード:",
+			"preparing": "作成中...",
+			"readyDescription": "このコードを共有しましょう。",
+			"readyTitle": "コードの準備完了",
+			"revoke": "共有を停止",
+			"revokeConfirm": "共有を停止しますか？古いコードは無効になります。",
+			"revokedDescription": "この共有コードは無効です。",
+			"revokedTitle": "共有を停止しました",
+			"revokeError": "共有を停止できませんでした。",
+			"revoking": "停止中..."
+		},
 		"stats": {
 			"chartCompletions": "完了数",
 			"currentStreak": "現在",
@@ -214,6 +266,10 @@
 			"weekdayChartTitle": "曜日別達成数",
 			"yearCalendarButton": "{{year}}年のカレンダーを開く",
 			"yearCalendarTitle": "{{year}}年のカレンダー"
+		},
+		"tabs": {
+			"my": "私",
+			"shared": "共有習慣"
 		}
 	},
 	"menu": {

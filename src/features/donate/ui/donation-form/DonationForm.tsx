@@ -102,7 +102,7 @@ function DonationForm() {
 		return (
 			<Placeholder
 				content={{
-					image: <FaSpinner className={clsx(styles.placeholderImage, styles.spinner)} />,
+					image: <FaSpinner className={clsx(styles.placeholderImage, 'spinner')} />,
 					title: t('common.loading')
 				}}
 				variant='inline'

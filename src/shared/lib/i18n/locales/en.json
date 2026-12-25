@@ -152,9 +152,33 @@
 			"doneYesterday": "Done Y'day",
 			"edit": "Edit habit",
 			"notes": "Notes",
-			"share": "Share habit",
+			"share": "Share image",
+			"shareProgress": "Share progress",
 			"undoYesterday": "Undo Y'day",
 			"update": "Save changes"
+		},
+		"addByCode": {
+			"description": "Enter the share code you received from the habit owner.",
+			"errors": {
+				"alreadyAdded": "This shared habit is already added.",
+				"decrypt": "Could not decrypt this shared habit.",
+				"invalidCode": "Invalid share code. Check the code and try again.",
+				"invalidSnapshot": "The shared habit data is invalid.",
+				"network": "Could not load the shared habit. Check your connection and try again.",
+				"notFound": "This share code was not found or is no longer active.",
+				"ownShare": "You cannot add your own shared habit."
+			},
+			"load": "Load",
+			"loading": "Loading...",
+			"placeholder": "Share code",
+			"successDescription": "You can now find it in the Shared habits list.",
+			"successTitle": "Shared habit added",
+			"title": "Add by code"
+		},
+		"addMenu": {
+			"byCode": "Add by code",
+			"new": "New habit",
+			"title": "Add habit"
 		},
 		"dialogs": {
 			"archiveConfirm": "Are you sure you want to archive this habit?",
@@ -198,6 +222,34 @@
 			"notSupported": "Sharing is not supported.",
 			"title": "Share"
 		},
+		"shared": {
+			"by": "by {{name}}",
+			"byDescription": "Optional label shown on the shared habit card.",
+			"byPlaceholder": "e.g. Alice",
+			"byTitle": "Author label",
+			"delete": "Delete",
+			"deleteConfirm": "Remove this shared habit from your list? The owner's share will stay active.",
+			"editBy": "Change label",
+			"refresh": "Refresh",
+			"refreshError": "Could not refresh the shared habit. Try again.",
+			"save": "Save"
+		},
+		"shareProgress": {
+			"copy": "Copy code",
+			"create": "Create code",
+			"description": "Create a code to share your habit progress. Anyone with the code can see your completed days. They cannot mark days or change your habit.",
+			"error": "Could not create the code. Try again.",
+			"prepared": "Share code:",
+			"preparing": "Creating code...",
+			"readyDescription": "Share this code with anyone you want.",
+			"readyTitle": "Your code is ready",
+			"revoke": "Revoke sharing",
+			"revokeConfirm": "Revoke the share code? Anyone with the old code will lose access.",
+			"revokedDescription": "The share code no longer works.",
+			"revokedTitle": "Sharing revoked",
+			"revokeError": "Could not revoke sharing. Try again.",
+			"revoking": "Revoking..."
+		},
 		"stats": {
 			"chartCompletions": "Completions",
 			"currentStreak": "Current",
@@ -214,6 +266,10 @@
 			"weekdayChartTitle": "Completions by weekday",
 			"yearCalendarButton": "Open calendar for {{year}}",
 			"yearCalendarTitle": "Calendar for {{year}}"
+		},
+		"tabs": {
+			"my": "My",
+			"shared": "Shared"
 		}
 	},
 	"menu": {

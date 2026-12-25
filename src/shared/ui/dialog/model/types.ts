@@ -23,6 +23,14 @@ export interface DialogState {
 	content?: DialogContent | null;
 	dialogId: number;
 	queue: DialogContent[];
-	open: (content: DialogContent, options?: OpenDialogOptions) => void;
+	open: (
+		content: DialogContent,
+		options?: OpenDialogOptions
+	) => void;
+	openIfCurrent: (
+		dialogId: number,
+		content: DialogContent,
+		options?: OpenDialogOptions
+	) => void;
 	close: () => void;
 }
