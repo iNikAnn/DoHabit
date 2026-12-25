@@ -1,7 +1,7 @@
 import styles from './HabitCard.module.css';
 import { type CSSProperties, type ReactNode } from 'react';
 import clsx from 'clsx';
-import type { Habit } from '../../model/types';
+import type { Habit, SharedHabitSyncStatus } from '../../model/types';
 import HabitHeader from '../habit-header/HabitHeader';
 import { type PaletteStyle } from '@shared/lib/theme';
 import { Card } from '@shared/ui';
@@ -11,6 +11,7 @@ interface HabitCardProps {
 	headerAction?: ReactNode;
 	paletteStyle: PaletteStyle;
 	currentStreak?: number;
+	syncStatus?: SharedHabitSyncStatus;
 	content?: ReactNode;
 	onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
@@ -21,6 +22,7 @@ function HabitCard(props: HabitCardProps) {
 		headerAction,
 		paletteStyle,
 		currentStreak,
+		syncStatus,
 		content,
 		onClick
 	} = props;
@@ -40,6 +42,7 @@ function HabitCard(props: HabitCardProps) {
 				habit={habit}
 				action={headerAction}
 				currentStreak={currentStreak}
+				syncStatus={syncStatus}
 			/>
 
 			{content && (

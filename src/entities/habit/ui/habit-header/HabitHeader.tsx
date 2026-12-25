@@ -1,12 +1,13 @@
 import styles from './HabitHeader.module.css';
 import { type ReactNode } from 'react';
-import { FaFire } from 'react-icons/fa';
-import { type Habit, HABIT_ICONS_MAP } from '@entities/habit';
+import { FaExclamationCircle, FaFire, FaSpinner } from 'react-icons/fa';
+import { type Habit, type SharedHabitSyncStatus, HABIT_ICONS_MAP } from '@entities/habit';
 
 interface HabitHeaderProps {
 	habit: Habit;
 	action?: ReactNode;
 	currentStreak?: number;
+	syncStatus?: SharedHabitSyncStatus;
 }
 
 function HabitHeader(props: HabitHeaderProps) {
@@ -14,6 +15,7 @@ function HabitHeader(props: HabitHeaderProps) {
 		habit,
 		action,
 		currentStreak,
+		syncStatus = 'idle',
 	} = props;
 
 	// Get icon by title or use default fallback
@@ -31,21 +33,31 @@ function HabitHeader(props: HabitHeaderProps) {
 					{habit.title}
 				</h4>
 
-				{currentStreak !== undefined && (
+				{(currentStreak !== undefined || syncStatus !== 'idle') && (
 					<div className={styles.description}>
-						<div
-							style={{
-								backgroundColor: 'var(--darkened-color)',
-								color: 'var(--base-color)'
-							}}
-							className={styles.badge}
-						>
-							<FaFire size={14} />
+						{currentStreak !== undefined && (
+							<div
+								style={{
+									backgroundColor: 'var(--darkened-color)',
+									color: 'var(--base-color)'
+								}}
+								className={styles.badge}
+							>
+								<FaFire size={14} />
 
-							<small>
-								{currentStreak}
-							</small>
-						</div>
+								<small>
+									{currentStreak}
+								</small>
+							</div>
+						)}
+
+						{syncStatus !== 'idle' && (
+							<span className={styles.syncStatus}>
+								{syncStatus === 'error'
+									? <FaExclamationCircle size={14} />
+									: <FaSpinner size={14} className='spinner' />}
+							</span>
+						)}
 					</div>
 				)}
 			</div>

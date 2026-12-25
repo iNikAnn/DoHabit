@@ -29,7 +29,7 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 	const settings = useSettingsStore((s) => s.settings);
 	const habitStats = useMemo(() => getHabitStats(habit), [habit]);
 	const { openHabitMenu } = useHabitActions();
-	useSyncSharedHabitProgress(habit);
+	const syncStatus = useSyncSharedHabitProgress(habit);
 
 	const headerAction = isArchive
 		? <RestoreHabit habitId={habit.id} />
@@ -66,6 +66,7 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 				headerAction={headerAction}
 				paletteStyle={paletteStyle}
 				currentStreak={isArchive ? undefined : habitStats.currentStreak}
+				syncStatus={syncStatus}
 				content={calendar}
 				onClick={(e) => !isArchive && openHabitMenu({
 					habit,
