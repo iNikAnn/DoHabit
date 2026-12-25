@@ -1,6 +1,6 @@
 import styles from './HabitHeader.module.css';
 import { type ReactNode } from 'react';
-import { FaExclamationCircle, FaFire, FaSpinner } from 'react-icons/fa';
+import { FaExclamationCircle, FaFire, FaLink, FaSpinner } from 'react-icons/fa';
 import { type Habit, type SharedHabitSyncStatus, HABIT_ICONS_MAP } from '@entities/habit';
 
 interface HabitHeaderProps {
@@ -22,6 +22,9 @@ function HabitHeader(props: HabitHeaderProps) {
 	const Icon = HABIT_ICONS_MAP[habit.iconTitle]?.icon
 		?? HABIT_ICONS_MAP['default']?.icon;
 
+	const isSyncing = syncStatus === 'pending' || syncStatus === 'syncing';
+	const hasShareStatus = Boolean(habit.share) || syncStatus !== 'idle';
+
 	return (
 		<div className={styles.header}>
 			<div className={styles.iconWrapper}>
@@ -33,7 +36,7 @@ function HabitHeader(props: HabitHeaderProps) {
 					{habit.title}
 				</h4>
 
-				{(currentStreak !== undefined || syncStatus !== 'idle') && (
+				{(currentStreak !== undefined || hasShareStatus) && (
 					<div className={styles.description}>
 						{currentStreak !== undefined && (
 							<div
@@ -51,11 +54,13 @@ function HabitHeader(props: HabitHeaderProps) {
 							</div>
 						)}
 
-						{syncStatus !== 'idle' && (
-							<span className={styles.syncStatus}>
+						{hasShareStatus && (
+							<span className={styles.statusIcon}>
 								{syncStatus === 'error'
 									? <FaExclamationCircle size={14} />
-									: <FaSpinner size={14} className='spinner' />}
+									: isSyncing
+										? <FaSpinner size={14} className='spinner' />
+										: <FaLink size={14} />}
 							</span>
 						)}
 					</div>

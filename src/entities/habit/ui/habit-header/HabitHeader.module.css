@@ -67,8 +67,8 @@
 	border-radius: var(--border-radius-tertiary);
 }
 
-.syncStatus {
+.statusIcon {
 	display: flex;
 	align-items: center;
-	color: darkorange;
+	color: var(--base-color);
 }
