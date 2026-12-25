@@ -1,6 +1,7 @@
 import type { SharedHabit, SharedHabitAction } from './types';
 import addSharedHabit from './handlers/addSharedHabit';
 import setSharedHabitBy from './handlers/setSharedHabitBy';
+import deleteSharedHabit from './handlers/deleteSharedHabit';
 
 /**
  * Main shared habit reducer.
@@ -16,6 +17,9 @@ function sharedHabitsReducer(
 
 		case 'setSharedHabitBy':
 			return setSharedHabitBy({ sharedHabits, payload });
+
+		case 'deleteSharedHabit':
+			return deleteSharedHabit({ sharedHabits, payload });
 
 		default: {
 			const _exhaustiveCheck: never = type;

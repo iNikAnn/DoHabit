@@ -27,9 +27,17 @@ export interface SetSharedHabitBy {
 	};
 }
 
+export interface DeleteSharedHabit {
+	type: 'deleteSharedHabit';
+	payload: {
+		shareId: string;
+	};
+}
+
 export type SharedHabitAction =
 	| AddSharedHabit
-	| SetSharedHabitBy;
+	| SetSharedHabitBy
+	| DeleteSharedHabit;
 
 export interface SharedHabitState {
 	sharedHabits: SharedHabit[];
