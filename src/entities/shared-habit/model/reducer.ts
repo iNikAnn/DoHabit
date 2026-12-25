@@ -1,5 +1,6 @@
 import type { SharedHabit, SharedHabitAction } from './types';
 import addSharedHabit from './handlers/addSharedHabit';
+import setSharedHabitBy from './handlers/setSharedHabitBy';
 
 /**
  * Main shared habit reducer.
@@ -12,6 +13,9 @@ function sharedHabitsReducer(
 	switch (type) {
 		case 'addSharedHabit':
 			return addSharedHabit({ sharedHabits, payload });
+
+		case 'setSharedHabitBy':
+			return setSharedHabitBy({ sharedHabits, payload });
 
 		default: {
 			const _exhaustiveCheck: never = type;

@@ -3,17 +3,12 @@ import type { SharedHabitSnapshotV1 } from '@entities/habit';
 export interface SharedHabit {
 	shareId: string;
 	shareKey: string;
-	revision: number;
 
 	// Last decrypted owner snapshot
 	snapshot: SharedHabitSnapshotV1;
 
-	// Local display values initialized from the snapshot
-	title: string;
-	iconTitle: string;
-	colorIndex: number;
-
-	addedAt: number;
+	// Optional local label shown next to the shared icon
+	by?: string;
 }
 
 // actions
@@ -24,8 +19,17 @@ export interface AddSharedHabit {
 	};
 }
 
+export interface SetSharedHabitBy {
+	type: 'setSharedHabitBy';
+	payload: {
+		shareId: string;
+		by?: string;
+	};
+}
+
 export type SharedHabitAction =
-	| AddSharedHabit;
+	| AddSharedHabit
+	| SetSharedHabitBy;
 
 export interface SharedHabitState {
 	sharedHabits: SharedHabit[];
