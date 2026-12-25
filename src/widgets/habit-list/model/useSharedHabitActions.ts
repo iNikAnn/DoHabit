@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { FaSyncAlt, FaTag } from 'react-icons/fa';
-import { openEditSharedHabitByDialog } from '@features/share-habit';
+import { FaSyncAlt, FaTag, FaTrash } from 'react-icons/fa';
+import { openEditSharedHabitByDialog, removeSharedHabit } from '@features/share-habit';
 import type { SharedHabit } from '@entities/shared-habit';
 import type { PaletteStyle } from '@shared/lib/theme';
 import { type DrawerAction, useDrawerStore } from '@shared/ui';
@@ -32,6 +32,14 @@ function useSharedHabitActions() {
 		};
 
 		return [
+			// Remove shared habit from the local list
+			{
+				icon: FaTrash,
+				label: t('habits.shared.delete'),
+				variant: 'danger',
+				onClick: () => removeSharedHabit(sharedHabit.shareId)
+			},
+
 			// Change the optional local author label
 			{
 				icon: FaTag,

@@ -64,7 +64,7 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 	const handleRefresh = async () => {
 		const res = await refreshSharedHabit(sharedHabit);
 
-		if (res.status !== 'ok') {
+		if (res && res.status !== 'ok') {
 			toast.error(t('habits.shared.refreshError'));
 		}
 	};
