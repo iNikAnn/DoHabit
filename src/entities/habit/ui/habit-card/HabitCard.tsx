@@ -13,6 +13,7 @@ interface HabitCardProps {
 	currentStreak?: number;
 	syncStatus?: SharedHabitSyncStatus;
 	isShared?: boolean;
+	by?: string;
 	content?: ReactNode;
 	onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
@@ -25,6 +26,7 @@ function HabitCard(props: HabitCardProps) {
 		currentStreak,
 		syncStatus,
 		isShared,
+		by,
 		content,
 		onClick
 	} = props;
@@ -46,6 +48,7 @@ function HabitCard(props: HabitCardProps) {
 				currentStreak={currentStreak}
 				syncStatus={syncStatus}
 				isShared={isShared}
+				by={by}
 			/>
 
 			{content && (

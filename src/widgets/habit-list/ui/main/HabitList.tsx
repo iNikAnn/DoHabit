@@ -48,7 +48,7 @@ function HabitList(props: HabitListProps) {
 							key={sharedHabit.shareId}
 							sharedHabit={sharedHabit}
 							index={index}
-							paletteStyle={getPaletteStyle(sharedHabit.colorIndex)}
+							paletteStyle={getPaletteStyle(sharedHabit.snapshot.colorIndex)}
 						/>
 					))}
 				</AnimatePresence>

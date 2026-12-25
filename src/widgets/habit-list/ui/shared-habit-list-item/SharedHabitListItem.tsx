@@ -41,6 +41,15 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 	const { openSharedHabitMenu } = useSharedHabitActions();
 	const refreshSharedHabit = useRefreshSharedHabit();
 
+	// Snapshot fields exposed to the shared habit card
+	const habit = useMemo(
+		() => ({
+			title: sharedHabit.snapshot.title,
+			iconTitle: sharedHabit.snapshot.iconTitle
+		}),
+		[sharedHabit.snapshot.iconTitle, sharedHabit.snapshot.title]
+	);
+
 	// Snapshot dates as habit completed days
 	const completedDays = useMemo(
 		() => sharedHabit.snapshot.completedDays.map((date) => ({ date })),
@@ -85,7 +94,8 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 			{...getCardMotionProps(index)}
 		>
 			<HabitCard
-				habit={sharedHabit}
+				habit={habit}
+				by={sharedHabit.by}
 				paletteStyle={paletteStyle}
 				currentStreak={currentStreak}
 				syncStatus={isRefreshing ? 'syncing' : 'idle'}

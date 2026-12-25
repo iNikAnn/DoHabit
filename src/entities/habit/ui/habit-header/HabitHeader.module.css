@@ -62,13 +62,15 @@
 	display: flex;
 	gap: 4px;
 	align-items: center;
+	max-width: 100%;
 	padding: 4px 8px;
 	font-weight: 900;
 	border-radius: var(--border-radius-tertiary);
 }
 
-.statusIcon {
-	display: flex;
-	align-items: center;
-	color: var(--base-color);
+.badge small {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
