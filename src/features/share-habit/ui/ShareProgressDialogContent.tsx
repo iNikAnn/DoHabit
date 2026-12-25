@@ -117,7 +117,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				className={styles.actionButton}
 				style={{ flex: 2 }}
 				disabled={isCreating}
-				icon={isCreating ? <FaSpinner className={styles.spinner} /> : undefined}
+				icon={isCreating ? <FaSpinner className='spinner' /> : undefined}
 				onClick={() => void createShare()}
 			>
 				{isCreating
