@@ -49,7 +49,9 @@ describe('loadSharedHabit', () => {
 			shareKey,
 			snapshot
 		});
-		expect(fetchMock).toHaveBeenCalledWith(`/api/shared-habits/get?shareId=${shareId}`);
+		expect(fetchMock).toHaveBeenCalledWith(`/api/shared-habits/get?shareId=${shareId}`, {
+			signal: undefined
+		});
 	});
 
 	test('trims the code before parsing', async () => {

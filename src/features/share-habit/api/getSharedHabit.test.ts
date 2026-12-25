@@ -20,7 +20,9 @@ describe('getSharedHabit', () => {
 		vi.stubGlobal('fetch', fetchMock);
 
 		await expect(getSharedHabit('share 1')).resolves.toEqual(record);
-		expect(fetchMock).toHaveBeenCalledWith('/api/shared-habits/get?shareId=share%201');
+		expect(fetchMock).toHaveBeenCalledWith('/api/shared-habits/get?shareId=share%201', {
+			signal: undefined
+		});
 	});
 
 	test('returns null when the share is not found', async () => {
