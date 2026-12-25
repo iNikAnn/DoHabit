@@ -203,6 +203,8 @@
 			"byDescription": "Etiqueta opcional que se muestra en la tarjeta del hábito compartido.",
 			"byPlaceholder": "p. ej., Ana",
 			"byTitle": "Etiqueta del autor",
+			"delete": "Eliminar hábito compartido",
+			"deleteConfirm": "¿Quitar este hábito compartido de tu lista? El hábito del autor seguirá compartido.",
 			"editBy": "Cambiar etiqueta",
 			"save": "Guardar"
 		},

@@ -203,6 +203,8 @@
 			"byDescription": "显示在共享习惯卡片上的可选标签。",
 			"byPlaceholder": "例如：小明",
 			"byTitle": "作者标签",
+			"delete": "删除共享习惯",
+			"deleteConfirm": "从列表中移除这个共享习惯？作者的分享将继续有效。",
 			"editBy": "修改标签",
 			"save": "保存"
 		},
