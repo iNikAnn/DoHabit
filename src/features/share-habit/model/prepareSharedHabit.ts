@@ -18,16 +18,22 @@ function createShareCode(shareId: string, shareKey: string): string {
 }
 
 /**
+ * Encrypts the current shared snapshot with an existing share key.
+ */
+async function prepareSharedSnapshot(habit: Habit, shareKey: string): Promise<string> {
+	const snapshot = mapHabitToSharedSnapshot(habit);
+
+	return await encryptJsonWithPassword(JSON.stringify(snapshot), shareKey);
+}
+
+/**
  * Prepares share credentials and the encrypted snapshot before upload.
  */
-async function prepareSharedHabit(
-	habit: Habit
-): Promise<PreparedSharedHabit> {
+async function prepareSharedHabit(habit: Habit): Promise<PreparedSharedHabit> {
 	const shareId = crypto.randomUUID();
 	const shareKey = crypto.randomUUID();
 	const ownerSecret = crypto.randomUUID();
-	const snapshot = mapHabitToSharedSnapshot(habit);
-	const encryptedSnapshot = await encryptJsonWithPassword(JSON.stringify(snapshot), shareKey);
+	const encryptedSnapshot = await prepareSharedSnapshot(habit, shareKey);
 
 	return {
 		shareId,
@@ -38,4 +44,4 @@ async function prepareSharedHabit(
 	};
 }
 
-export { createShareCode, prepareSharedHabit };
+export { createShareCode, prepareSharedHabit, prepareSharedSnapshot };
