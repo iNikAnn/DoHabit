@@ -13,6 +13,7 @@ export interface DialogContent {
 	text?: string;
 	children?: ReactNode;
 	actions?: DialogAction[];
+	hideCloseAction?: boolean;
 }
 
 export interface OpenDialogOptions {

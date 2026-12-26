@@ -19,7 +19,8 @@ function openShareProgressDialog(habit: Habit) {
 		text: share
 			? undefined
 			: t('habits.shareProgress.description'),
-		children: <ShareProgressDialogContent habit={habit} />
+		children: <ShareProgressDialogContent habit={habit} />,
+		hideCloseAction: !share
 	});
 }
 

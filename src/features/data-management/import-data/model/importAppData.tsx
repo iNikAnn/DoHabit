@@ -43,7 +43,8 @@ async function importAppData() {
 						onSubmit={(pwd) => resolve(pwd || null)}
 						onClose={() => resolve(null)}
 					/>
-				)
+				),
+				hideCloseAction: true
 			});
 		});
 

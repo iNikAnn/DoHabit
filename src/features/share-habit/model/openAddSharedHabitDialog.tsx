@@ -9,7 +9,8 @@ function openAddSharedHabitDialog() {
 	dialogStore.getState().open({
 		title: t('habits.addByCode.title'),
 		subTitle: t('habits.addByCode.description'),
-		children: <AddSharedHabitDialogContent />
+		children: <AddSharedHabitDialogContent />,
+		hideCloseAction: true
 	});
 }
 

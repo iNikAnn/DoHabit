@@ -19,7 +19,8 @@ function SupportPage() {
 	const handleOpenDonateModal = () => {
 		openDialog({
 			title: t('support.form.title'),
-			children: <DonationForm />
+			children: <DonationForm />,
+			hideCloseAction: true
 		});
 	};
 
