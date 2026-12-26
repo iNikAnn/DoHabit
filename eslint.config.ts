@@ -162,7 +162,15 @@ export default defineConfig([
 
 	// Disable literal string linting for test files
 	{
-		files: ['src/**/*.test.{ts,tsx}'],
+		files: ['**/*.test.{ts,tsx}'],
+		rules: {
+			'i18next/no-literal-string': 'off'
+		}
+	},
+
+	// API routes return machine-readable JSON, not translated UI strings
+	{
+		files: ['functions/**/*.ts'],
 		rules: {
 			'i18next/no-literal-string': 'off'
 		}

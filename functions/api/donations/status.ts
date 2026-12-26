@@ -1,5 +1,3 @@
-/* eslint-disable i18next/no-literal-string */
-
 /**
  * Get donation payment status by order_id.
  */

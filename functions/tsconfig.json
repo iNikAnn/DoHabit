@@ -7,6 +7,8 @@
 		],
 		"types": [
 			"./types.d.ts"
-		]
+		],
+		"skipLibCheck": true,
+		"noEmit": true
 	}
 }

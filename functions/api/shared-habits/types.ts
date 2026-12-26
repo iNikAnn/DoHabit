@@ -7,23 +7,13 @@ export interface SharedHabitRow {
 	updated_at: number;
 }
 
-export interface CreateSharedHabitRequest {
-	shareId: string;
-	encryptedSnapshot: string;
-}
-
-export interface UpdateSharedHabitRequest {
+export interface SharedHabitSnapshotRequest {
 	shareId: string;
 	encryptedSnapshot: string;
 }
 
 export interface RevokeSharedHabitRequest {
 	shareId: string;
-}
-
-export interface SharedHabitMutationResponse {
-	shareId: string;
-	revision: number;
 }
 
 export interface GetSharedHabitResponse {
