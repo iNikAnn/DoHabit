@@ -71,14 +71,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 
 			openIfCurrent(dialogId, {
 				title: t('habits.actions.shareProgress'),
-				text: t('habits.shareProgress.error'),
-				actions: [
-					{
-						label: t('common.close'),
-						variant: 'secondary',
-						onClick: () => { }
-					}
-				]
+				text: t('habits.shareProgress.error')
 			}, { replace: true });
 		}
 	};
@@ -101,14 +94,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 
 			openIfCurrent(dialogId, {
 				title: t('habits.shareProgress.revokedTitle'),
-				text: t('habits.shareProgress.revokedDescription'),
-				actions: [
-					{
-						label: t('common.close'),
-						variant: 'secondary',
-						onClick: () => { }
-					}
-				]
+				text: t('habits.shareProgress.revokedDescription')
 			}, { replace: true });
 		} catch (error) {
 			console.error('Failed to revoke shared habit:', error);

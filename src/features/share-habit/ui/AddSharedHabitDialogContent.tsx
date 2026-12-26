@@ -77,13 +77,7 @@ function AddSharedHabitDialogContent() {
 
 			openIfCurrent(dialogId, {
 				title: t('habits.addByCode.successTitle'),
-				text: t('habits.addByCode.successDescription'),
-				actions: [
-					{
-						label: t('common.close'),
-						variant: 'secondary'
-					}
-				]
+				text: t('habits.addByCode.successDescription')
 			}, { replace: true });
 
 			return;

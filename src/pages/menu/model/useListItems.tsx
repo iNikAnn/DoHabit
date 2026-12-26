@@ -20,7 +20,8 @@ function useListItems() {
 			onClick: () => openDialog({
 				title: t('user.editProfile'),
 				subTitle: `Client ID: ${user.clientId}`,
-				children: <UserProfileForm />
+				children: <UserProfileForm />,
+				hideCloseAction: true
 			})
 		}
 	];

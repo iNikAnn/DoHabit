@@ -19,7 +19,6 @@ function HabitStatisticsPage() {
 	const habits = useHabitsStore((s) => s.habits);
 	const habit = habits.find((h) => h.id === habitId);
 	const openDialog = useDialogStore((s) => s.open);
-	const closeDialog = useDialogStore((s) => s.close);
 
 	const paletteStyle = getPaletteStyle(habit?.colorIndex ?? 0);
 
@@ -80,12 +79,7 @@ function HabitStatisticsPage() {
 					showMonthNames={true}
 					getCompletedDates={(days) => getCompletedDatesSet(completedDays, ...days)}
 				/>
-			),
-			actions: [{
-				label: t('common.close'),
-				variant: 'secondary',
-				onClick: closeDialog
-			}]
+			)
 		});
 	};
 

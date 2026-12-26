@@ -13,7 +13,6 @@ function useBackupReminder() {
 	const settings = useSettingsStore((s) => s.settings);
 	const settingsDispatch = useSettingsStore((s) => s.settingsDispatch);
 	const openDialog = useDialogStore((s) => s.open);
-	const closeDialog = useDialogStore((s) => s.close);
 	const isInitialCheck = useRef(true);
 
 	useEffect(() => {
@@ -54,11 +53,6 @@ function useBackupReminder() {
 			text: t('menu.dataManagement.reminder.notifications.message'),
 			actions: [
 				{
-					label: t('menu.dataManagement.reminder.notifications.actions.later'),
-					variant: 'secondary',
-					onClick: closeDialog
-				},
-				{
 					label: t('menu.dataManagement.reminder.notifications.actions.backup'),
 					flex: 2,
 					onClick: openExportBackupDialog
@@ -66,7 +60,6 @@ function useBackupReminder() {
 			]
 		});
 	}, [
-		closeDialog,
 		openDialog,
 		settings.backupReminderEnabled,
 		settings.backupReminderInterval,

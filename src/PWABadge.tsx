@@ -46,11 +46,12 @@ function PWABadge() {
 		openDialog({
 			title: t('app.update.title'),
 			text: t('app.update.text'),
+			hideCloseAction: true,
 			actions: [
 				{
 					label: t('common.close'),
+					variant: 'secondary',
 					onClick: () => setNeedRefresh(false),
-					style: { backgroundColor: 'var(--bg-color-tertiary)' }
 				},
 				{
 					label: t('common.reload'),

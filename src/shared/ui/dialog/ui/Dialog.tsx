@@ -3,8 +3,10 @@ import { Fragment } from 'react';
 import clsx from 'clsx';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { useDialogStore } from '../model/store';
 import { variants } from '../model/animations';
+import type { DialogAction } from '../model/types';
 import { useNativeBackClose } from '@shared/lib/dom';
 import { Button, Overlay } from '@shared/ui';
 
@@ -12,10 +14,22 @@ import { Button, Overlay } from '@shared/ui';
  * Dialog component controlled via global state.
  */
 function Dialog() {
+	const { t } = useTranslation();
 	const content = useDialogStore((s) => s.content);
 	const dialogId = useDialogStore((s) => s.dialogId);
 	const closeDialog = useDialogStore((s) => s.close);
 	useNativeBackClose(Boolean(content), closeDialog);
+
+	const closeAction: DialogAction = {
+		label: t('common.close'),
+		variant: 'secondary',
+		onClick: closeDialog
+	};
+
+	// Always show a close action unless explicitly hidden
+	const actions: DialogAction[] = content
+		? [...(content.hideCloseAction ? [] : [closeAction]), ...(content.actions ?? [])]
+		: [];
 
 	return (
 		<AnimatePresence>
@@ -59,9 +73,9 @@ function Dialog() {
 
 								{content.children}
 
-								{content.actions && (
+								{actions.length > 0 && (
 									<ul className={styles.actions}>
-										{content.actions.map(({ label, indicator, onClick, flex, ...rest }) => (
+										{actions.map(({ label, indicator, onClick, flex, ...rest }) => (
 											<li
 												key={label}
 												style={{ flex }}

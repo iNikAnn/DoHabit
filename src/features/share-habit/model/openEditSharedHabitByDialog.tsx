@@ -15,7 +15,8 @@ function openEditSharedHabitByDialog(sharedHabit: SharedHabit) {
 				shareId={sharedHabit.shareId}
 				by={sharedHabit.by}
 			/>
-		)
+		),
+		hideCloseAction: true
 	});
 }
 

@@ -26,7 +26,8 @@ function openExportBackupDialog() {
 				submitLabel={t('menu.dataManagement.backup.export.dialogs.passwordPrompt.submitBtn')}
 				onSubmit={handleExport}
 			/>
-		)
+		),
+		hideCloseAction: true
 	});
 }
 
