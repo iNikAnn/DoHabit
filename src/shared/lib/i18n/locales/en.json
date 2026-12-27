@@ -232,7 +232,7 @@
 			"byPlaceholder": "e.g. Alice",
 			"byTitle": "Author label",
 			"delete": "Delete",
-			"deleteDescription": "It will be removed from your list. The owner's share stays active.",
+			"deleteDescription": "It will be removed from your list.",
 			"deleteTitle": "Remove shared habit?",
 			"editBy": "Change label",
 			"refresh": "Refresh",

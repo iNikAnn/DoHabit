@@ -232,7 +232,7 @@
 			"byPlaceholder": "例：田中",
 			"byTitle": "作成者のラベル",
 			"delete": "削除",
-			"deleteDescription": "リストから削除されます。作成者の共有はそのまま残ります。",
+			"deleteDescription": "リストから削除されます。",
 			"deleteTitle": "共有習慣を削除しますか？",
 			"editBy": "ラベルを変更",
 			"refresh": "更新",

@@ -232,7 +232,7 @@
 			"byPlaceholder": "例如：小明",
 			"byTitle": "作者标签",
 			"delete": "删除",
-			"deleteDescription": "它将从你的列表中移除。作者的分享仍会保留。",
+			"deleteDescription": "它将从你的列表中移除。",
 			"deleteTitle": "移除共享习惯？",
 			"editBy": "修改标签",
 			"refresh": "刷新",

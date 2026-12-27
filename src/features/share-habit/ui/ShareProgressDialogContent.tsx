@@ -86,7 +86,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				status: 'error',
 				align: 'center',
 				title: t('habits.shareProgress.createErrorTitle'),
-				text: t('habits.shareProgress.createErrorDescription')
+				subTitle: t('habits.shareProgress.createErrorDescription')
 			}, { replace: true });
 		}
 	};
@@ -136,7 +136,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				status: 'success',
 				align: 'center',
 				title: t('habits.shareProgress.revokedTitle'),
-				text: t('habits.shareProgress.revokedDescription')
+				subTitle: t('habits.shareProgress.revokedDescription')
 			}, { replace: true });
 		} catch (error) {
 			console.error('Failed to revoke shared habit:', error);
@@ -145,7 +145,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				status: 'error',
 				align: 'center',
 				title: t('habits.shareProgress.revokeErrorTitle'),
-				text: t('habits.shareProgress.revokeErrorDescription')
+				subTitle: t('habits.shareProgress.revokeErrorDescription')
 			}, { replace: true });
 		}
 	};

@@ -232,7 +232,7 @@
 			"byPlaceholder": "p. ej., Ana",
 			"byTitle": "Etiqueta del autor",
 			"delete": "Quitar",
-			"deleteDescription": "Se quitará de tu lista. El autor seguirá compartiéndolo.",
+			"deleteDescription": "Se quitará de tu lista.",
 			"deleteTitle": "¿Quitar hábito compartido?",
 			"editBy": "Cambiar etiqueta",
 			"refresh": "Cargar",
