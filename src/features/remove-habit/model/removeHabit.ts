@@ -1,19 +1,27 @@
-import i18n from 'i18next';
+import { t } from 'i18next';
 import { habitsStore } from '@entities/habit';
 import { notesStore } from '@entities/note';
+import { confirmDialog } from '@shared/ui';
 
 /**
  * Deletes a habit and all associated notes.
-*
-* Triggers confirmation before performing the deletion.
-*/
-function removeHabit(habitId: string, onSuccess?: () => void) {
-	const msg = i18n.t('habits.dialogs.deleteConfirm')
-
+ *
+ * Triggers confirmation before performing the deletion.
+ */
+async function removeHabit(habitId: string, onSuccess?: () => void) {
 	const habitsDispatch = habitsStore.getState().habitsDispatch;
 	const notesDispatch = notesStore.getState().notesDispatch;
 
-	if (window.confirm(msg)) {
+	const confirmed = await confirmDialog({
+		status: 'warning',
+		align: 'center',
+		title: t('habits.dialogs.deleteTitle'),
+		subTitle: t('habits.dialogs.deleteDescription'),
+		confirmLabel: t('common.confirm'),
+		confirmVariant: 'danger'
+	});
+
+	if (confirmed) {
 		const payload = { habitId };
 
 		habitsDispatch({ type: 'deleteHabit', payload });

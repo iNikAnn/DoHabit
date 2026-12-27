@@ -182,10 +182,13 @@
 			"title": "Añadir"
 		},
 		"dialogs": {
-			"archiveConfirm": "¿Seguro que quieres archivar este hábito?",
-			"deleteConfirm": "¿Seguro que quieres eliminar este hábito? Los datos eliminados no se pueden recuperar.",
+			"archiveDescription": "Puedes restaurarlo más tarde desde el archivo.",
+			"archiveTitle": "¿Archivar hábito?",
+			"deleteDescription": "Los datos eliminados no se pueden recuperar.",
+			"deleteTitle": "¿Eliminar hábito?",
 			"manageTitle": "Gestionar hábito",
-			"restoreConfirm": "¿Seguro que quieres restaurar este hábito?"
+			"restoreDescription": "Volverá a tus hábitos activos.",
+			"restoreTitle": "¿Restaurar hábito?"
 		},
 		"form": {
 			"colorDesc": "Los puntos marcan colores en uso. Puedes reutilizarlos.",

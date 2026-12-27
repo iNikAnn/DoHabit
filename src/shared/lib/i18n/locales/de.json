@@ -153,10 +153,13 @@
 			"update": ""
 		},
 		"dialogs": {
-			"archiveConfirm": "",
-			"deleteConfirm": "",
+			"archiveDescription": "Er kann später aus dem Archiv wiederhergestellt werden.",
+			"archiveTitle": "Habit archivieren?",
+			"deleteDescription": "Gelöschte Daten können nicht wiederhergestellt werden.",
+			"deleteTitle": "Habit löschen?",
 			"manageTitle": "",
-			"restoreConfirm": ""
+			"restoreDescription": "Er kehrt zu den aktiven Habits zurück.",
+			"restoreTitle": "Habit wiederherstellen?"
 		},
 		"form": {
 			"colorDesc": "",

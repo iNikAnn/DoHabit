@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { MdOutlineSettingsBackupRestore } from 'react-icons/md';
 import { useHabitsStore } from '@entities/habit';
-import { Button } from '@shared/ui';
+import { Button, confirmDialog } from '@shared/ui';
 
 interface RestoreHabitProps {
 	habitId: string;
@@ -9,15 +9,22 @@ interface RestoreHabitProps {
 
 /**
  * Restores a habit from the archive.
- * Includes a native confirmation dialog before dispatching.
+ * Includes a confirmation dialog before dispatching.
  */
 function RestoreHabit({ habitId }: RestoreHabitProps) {
 	const { t } = useTranslation();
 	const habitsDispatch = useHabitsStore((s) => s.habitsDispatch);
 
-	const handleRestoreHabit = () => {
-		// Simple confirmation to prevent accidental restores
-		if (window.confirm(t('habits.dialogs.restoreConfirm'))) {
+	const handleRestoreHabit = async () => {
+		const confirmed = await confirmDialog({
+			status: 'info',
+			align: 'center',
+			title: t('habits.dialogs.restoreTitle'),
+			subTitle: t('habits.dialogs.restoreDescription'),
+			confirmLabel: t('common.confirm')
+		});
+
+		if (confirmed) {
 			habitsDispatch({
 				type: 'setHabitArchiveStatus',
 				payload: {
@@ -29,7 +36,7 @@ function RestoreHabit({ habitId }: RestoreHabitProps) {
 	};
 
 	return (
-		<Button onClick={handleRestoreHabit}>
+		<Button onClick={() => void handleRestoreHabit()}>
 			<MdOutlineSettingsBackupRestore />
 		</Button>
 	);

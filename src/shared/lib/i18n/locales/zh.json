@@ -182,10 +182,13 @@
 			"title": "添加习惯"
 		},
 		"dialogs": {
-			"archiveConfirm": "确定归档此习惯吗？",
-			"deleteConfirm": "确定删除此习惯？数据删除后无法恢复。",
+			"archiveDescription": "之后可以从归档中恢复。",
+			"archiveTitle": "归档习惯？",
+			"deleteDescription": "删除的数据无法恢复。",
+			"deleteTitle": "删除习惯？",
 			"manageTitle": "管理习惯",
-			"restoreConfirm": "确定恢复此习惯吗？"
+			"restoreDescription": "它将回到活动习惯列表。",
+			"restoreTitle": "恢复习惯？"
 		},
 		"form": {
 			"colorDesc": "圆点代表已用颜色，仍可复选。",
