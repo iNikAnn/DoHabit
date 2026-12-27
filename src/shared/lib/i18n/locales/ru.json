@@ -434,7 +434,16 @@
 			"edit": "Изменить"
 		},
 		"dialogs": {
-			"deleteConfirm": "Удалить выбранную заметку(и)?"
+			"deleteDescription": "Восстановить удалённые заметки нельзя.",
+			"deleteDescription_few": "Восстановить удалённые заметки нельзя.",
+			"deleteDescription_many": "Восстановить удалённые заметки нельзя.",
+			"deleteDescription_one": "Восстановить удалённую заметку нельзя.",
+			"deleteDescription_other": "Восстановить удалённые заметки нельзя.",
+			"deleteTitle": "Удалить заметки?",
+			"deleteTitle_few": "Удалить заметки?",
+			"deleteTitle_many": "Удалить заметки?",
+			"deleteTitle_one": "Удалить заметку?",
+			"deleteTitle_other": "Удалить заметки?"
 		},
 		"form": {
 			"textPlaceholder": "Текст заметки..."

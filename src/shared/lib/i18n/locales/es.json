@@ -434,7 +434,12 @@
 			"edit": "Editar nota"
 		},
 		"dialogs": {
-			"deleteConfirm": "¿Seguro que quieres eliminar esta(s) nota(s)?"
+			"deleteDescription": "Las notas eliminadas no se pueden recuperar.",
+			"deleteDescription_one": "La nota eliminada no se puede recuperar.",
+			"deleteDescription_other": "Las notas eliminadas no se pueden recuperar.",
+			"deleteTitle": "¿Eliminar notas?",
+			"deleteTitle_one": "¿Eliminar nota?",
+			"deleteTitle_other": "¿Eliminar notas?"
 		},
 		"form": {
 			"textPlaceholder": "Escribe tu nota aquí..."

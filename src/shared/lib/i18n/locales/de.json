@@ -333,7 +333,12 @@
 			"edit": ""
 		},
 		"dialogs": {
-			"deleteConfirm": ""
+			"deleteDescription": "Gelöschte Notizen können nicht wiederhergestellt werden.",
+			"deleteDescription_one": "Gelöschte Notiz kann nicht wiederhergestellt werden.",
+			"deleteDescription_other": "Gelöschte Notizen können nicht wiederhergestellt werden.",
+			"deleteTitle": "Notizen löschen?",
+			"deleteTitle_one": "Notiz löschen?",
+			"deleteTitle_other": "Notizen löschen?"
 		},
 		"form": {
 			"textPlaceholder": ""

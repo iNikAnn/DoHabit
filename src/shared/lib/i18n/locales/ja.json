@@ -434,7 +434,10 @@
 			"edit": "ノートを編集する"
 		},
 		"dialogs": {
-			"deleteConfirm": "このノートを削除してもよろしいですか？"
+			"deleteDescription": "削除したノートは元に戻せません。",
+			"deleteDescription_other": "削除したノートは元に戻せません。",
+			"deleteTitle": "ノートを削除しますか？",
+			"deleteTitle_other": "ノートを削除しますか？"
 		},
 		"form": {
 			"textPlaceholder": "ノートを入力してください。"

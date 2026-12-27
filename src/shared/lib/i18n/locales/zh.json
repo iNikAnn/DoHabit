@@ -434,7 +434,10 @@
 			"edit": "编辑"
 		},
 		"dialogs": {
-			"deleteConfirm": "确认删除所选笔记吗？"
+			"deleteDescription": "删除后无法恢复。",
+			"deleteDescription_other": "删除后无法恢复。",
+			"deleteTitle": "删除笔记？",
+			"deleteTitle_other": "删除笔记？"
 		},
 		"form": {
 			"textPlaceholder": "在这里输入笔记..."

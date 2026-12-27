@@ -434,7 +434,12 @@
 			"edit": "Edit note"
 		},
 		"dialogs": {
-			"deleteConfirm": "Are you sure you want to delete this note(s)?"
+			"deleteDescription": "Deleted notes cannot be restored.",
+			"deleteDescription_one": "Deleted note cannot be restored.",
+			"deleteDescription_other": "Deleted notes cannot be restored.",
+			"deleteTitle": "Delete notes?",
+			"deleteTitle_one": "Delete note?",
+			"deleteTitle_other": "Delete notes?"
 		},
 		"form": {
 			"textPlaceholder": "Enter your note here..."
