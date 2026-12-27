@@ -20,3 +20,10 @@
 	border: 1px solid var(--bg-color-tertiary);
 	border-radius: var(--border-radius-tertiary);
 }
+
+/* loader */
+.loader {
+	align-self: center;
+	font-size: 2rem;
+	color: var(--color-secondary);
+}

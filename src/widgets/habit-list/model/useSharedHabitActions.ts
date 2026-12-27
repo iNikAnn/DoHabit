@@ -37,7 +37,7 @@ function useSharedHabitActions() {
 				icon: FaTrash,
 				label: t('habits.shared.delete'),
 				variant: 'danger',
-				onClick: () => removeSharedHabit(sharedHabit.shareId)
+				onClick: () => void removeSharedHabit(sharedHabit.shareId)
 			},
 
 			// Change the optional local author label

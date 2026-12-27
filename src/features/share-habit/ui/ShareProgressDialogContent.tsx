@@ -1,13 +1,15 @@
 import styles from './ShareProgressDialogContent.module.css';
 import { useState } from 'react';
+import clsx from 'clsx';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { FaSpinner } from 'react-icons/fa';
 import { useHabitsStore } from '@entities/habit';
 import type { Habit } from '@entities/habit/model/types';
-import { Button, useDialogStore } from '@shared/ui';
+import { Button, confirmDialog, dialogStore, useDialogStore } from '@shared/ui';
 import { createSharedHabit } from '../api/createSharedHabit';
 import { revokeSharedHabit } from '../api/revokeSharedHabit';
+import { getShareProgressDialogOptions } from '../model/getShareProgressDialogOptions';
 import { createShareCode, prepareSharedHabit } from '../model/prepareSharedHabit';
 import { copyToClipboard } from '@shared/lib/dom';
 
@@ -22,9 +24,18 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 	const { t } = useTranslation();
 	const habitsDispatch = useHabitsStore((s) => s.habitsDispatch);
 	const dialogId = useDialogStore((s) => s.dialogId);
+	const open = useDialogStore((s) => s.open);
 	const openIfCurrent = useDialogStore((s) => s.openIfCurrent);
 	const closeDialog = useDialogStore((s) => s.close);
 	const [isLoading, setIsLoading] = useState(false);
+
+	// Restore the share dialog after the confirmation is dismissed
+	const reopenShareDialog = () => {
+		open({
+			...getShareProgressDialogOptions(habit),
+			children: <ShareProgressDialogContent habit={habit} />
+		});
+	};
 
 	const handleCopy = async (text: string) => {
 		const success = await copyToClipboard({ text });
@@ -61,17 +72,21 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				}
 			});
 
+			const updatedHabit = { ...habit, share };
+
+			// Replace the create form with the dialog that shows the new code
 			openIfCurrent(dialogId, {
-				title: t('habits.shareProgress.readyTitle'),
-				subTitle: t('habits.shareProgress.readyDescription'),
-				children: <ShareProgressDialogContent habit={{ ...habit, share }} />
+				...getShareProgressDialogOptions(updatedHabit),
+				children: <ShareProgressDialogContent habit={updatedHabit} />
 			}, { replace: true });
 		} catch (error) {
 			console.error('Failed to prepare shared habit:', error);
 
 			openIfCurrent(dialogId, {
-				title: t('habits.actions.shareProgress'),
-				text: t('habits.shareProgress.error')
+				status: 'error',
+				align: 'center',
+				title: t('habits.shareProgress.createErrorTitle'),
+				text: t('habits.shareProgress.createErrorDescription')
 			}, { replace: true });
 		}
 	};
@@ -80,9 +95,34 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 		const share = habit.share;
 		if (!share) return;
 
-		if (!window.confirm(t('habits.shareProgress.revokeConfirm'))) return;
+		// Confirmation replaces the share dialog because dialogs cannot stack
+		const confirmed = await confirmDialog({
+			status: 'warning',
+			align: 'center',
+			title: t('habits.shareProgress.revokeTitle'),
+			subTitle: t('habits.shareProgress.revokeDescription'),
+			confirmLabel: t('habits.shareProgress.revoke'),
+			confirmVariant: 'danger'
+		}, { replace: true });
 
-		setIsLoading(true);
+		// Cancel and dismiss both resolve false, so bring the share dialog back
+		if (!confirmed) {
+			reopenShareDialog();
+			return;
+		}
+
+		// Take ownership of the dialog while the revoke request is in flight
+		open({
+			align: 'center',
+			title: t('habits.shareProgress.revoking'),
+			hideCloseAction: true,
+			children: (
+				<FaSpinner className={clsx('spinner', styles.loader)} />
+			)
+		});
+
+		// Keep the loader id to ignore stale results after the dialog is dismissed
+		const revokeDialogId = dialogStore.getState().dialogId;
 
 		try {
 			await revokeSharedHabit(share.shareId, share.ownerSecret);
@@ -92,17 +132,25 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 				payload: { habitId: habit.id }
 			});
 
-			openIfCurrent(dialogId, {
+			openIfCurrent(revokeDialogId, {
+				status: 'success',
+				align: 'center',
 				title: t('habits.shareProgress.revokedTitle'),
 				text: t('habits.shareProgress.revokedDescription')
 			}, { replace: true });
 		} catch (error) {
 			console.error('Failed to revoke shared habit:', error);
-			toast.error(t('habits.shareProgress.revokeError'));
-			setIsLoading(false);
+
+			openIfCurrent(revokeDialogId, {
+				status: 'error',
+				align: 'center',
+				title: t('habits.shareProgress.revokeErrorTitle'),
+				text: t('habits.shareProgress.revokeErrorDescription')
+			}, { replace: true });
 		}
 	};
 
+	// Existing share: show the code and its revoke/copy actions
 	if (habit.share) {
 		const code = createShareCode(habit.share.shareId, habit.share.shareKey);
 
@@ -114,18 +162,13 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 					<Button
 						variant='danger'
 						className={styles.actionButton}
-						disabled={isLoading}
-						icon={isLoading ? <FaSpinner className='spinner' /> : undefined}
 						onClick={() => void revokeShare()}
 					>
-						{isLoading
-							? t('habits.shareProgress.revoking')
-							: t('habits.shareProgress.revoke')}
+						{t('habits.shareProgress.revoke')}
 					</Button>
 
 					<Button
 						className={styles.actionButton}
-						disabled={isLoading}
 						onClick={() => {
 							void handleCopy(code);
 							closeDialog();
@@ -138,6 +181,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 		);
 	}
 
+	// No share yet: stay in this dialog while the code is being created
 	return (
 		<div className={styles.actions}>
 			<Button
