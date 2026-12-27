@@ -6,10 +6,16 @@ export interface DialogAction extends ButtonProps {
 	flex?: CSSProperties['flex'];
 }
 
+export type DialogStatus = 'success' | 'error' | 'info' | 'warning';
+export type DialogAlign = 'start' | 'center';
+
 export interface DialogContent {
 	title?: string;
 	subTitle?: string;
 	imgSrc?: string;
+	/** Renders a centered status icon. */
+	status?: DialogStatus;
+	align?: DialogAlign;
 	text?: string;
 	children?: ReactNode;
 	actions?: DialogAction[];

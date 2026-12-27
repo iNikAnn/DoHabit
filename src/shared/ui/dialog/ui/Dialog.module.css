@@ -26,6 +26,33 @@
 	color: var(--color-secondary);
 }
 
+/* status */
+.statusIcon {
+	align-self: center;
+	width: 64px;
+	height: 64px;
+}
+
+.success {
+	color: var(--color-success);
+}
+
+.error {
+	color: var(--color-error);
+}
+
+.info {
+	color: var(--color-info);
+}
+
+.warning {
+	color: var(--color-warning);
+}
+
+.centered {
+	text-align: center;
+}
+
 /* img */
 .img {
 	align-self: center;

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useDialogStore } from '../model/store';
 import { variants } from '../model/animations';
+import { DIALOG_STATUS_ICONS } from '../model/status';
 import type { DialogAction } from '../model/types';
 import { useNativeBackClose } from '@shared/lib/dom';
 import { Button, Overlay } from '@shared/ui';
@@ -20,6 +21,20 @@ function Dialog() {
 	const closeDialog = useDialogStore((s) => s.close);
 	useNativeBackClose(Boolean(content), closeDialog);
 
+	const {
+		title,
+		subTitle,
+		imgSrc,
+		status,
+		align = 'start',
+		text,
+		children,
+		actions: contentActions,
+		hideCloseAction
+	} = content ?? {};
+
+	const StatusIcon = status ? DIALOG_STATUS_ICONS[status] : null;
+
 	const closeAction: DialogAction = {
 		label: t('common.close'),
 		variant: 'secondary',
@@ -28,7 +43,7 @@ function Dialog() {
 
 	// Always show a close action unless explicitly hidden
 	const actions: DialogAction[] = content
-		? [...(content.hideCloseAction ? [] : [closeAction]), ...(content.actions ?? [])]
+		? [...(hideCloseAction ? [] : [closeAction]), ...(contentActions ?? [])]
 		: [];
 
 	return (
@@ -46,32 +61,37 @@ function Dialog() {
 							animate='animate'
 							exit='exit'
 						>
-							<div className={styles.content}>
-								{content.title && (
-									<div>
-										<h3>{content.title}</h3>
+							<div className={clsx(styles.content, align === 'center' && styles.centered)}>
+								{(status && StatusIcon) && (
+									<StatusIcon
+										className={clsx(styles.statusIcon, styles[status])}
+										aria-hidden
+									/>
+								)}
 
-										{content.subTitle && (
+								{title && (
+									<div>
+										<h3>{title}</h3>
+
+										{subTitle && (
 											<small className={styles.subTitle}>
-												{content.subTitle}
+												{subTitle}
 											</small>
 										)}
 									</div>
 								)}
 
-								{content.imgSrc && (
-									<img src={content.imgSrc} alt={content.title} className={styles.img} />
-								)}
+								{imgSrc && <img src={imgSrc} alt={title} className={styles.img} />}
 
-								{content.text && (
+								{text && (
 									<div className={styles.text}>
-										{content.text.split('\n').map((line, i) => (
+										{text.split('\n').map((line, i) => (
 											<div key={i}>{line}</div>
 										))}
 									</div>
 								)}
 
-								{content.children}
+								{children}
 
 								{actions.length > 0 && (
 									<ul className={styles.actions}>
