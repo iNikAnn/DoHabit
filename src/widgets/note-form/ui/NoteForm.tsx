@@ -1,6 +1,6 @@
 import styles from './NoteForm.module.css';
 import clsx from 'clsx';
-import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -43,19 +43,6 @@ function NoteForm(props: Props) {
 	const closeForm = useNoteFormStore((s) => s.closeForm);
 
 	useNativeBackClose(isOpen, () => closeForm(isEditMode));
-
-	const inputRef = useRef<HTMLTextAreaElement>(null);
-
-	// FIXME: Delay focus by 50ms to prevent the iOS keyboard from overlapping the form
-	useEffect(() => {
-		if (!isOpen) return;
-
-		const timeoutId = setTimeout(() => {
-			inputRef.current?.focus();
-		}, 0);
-
-		return () => clearTimeout(timeoutId);
-	}, [isOpen]);
 
 	/**
 	 * Handles note submission.
@@ -130,7 +117,7 @@ function NoteForm(props: Props) {
 							onSubmit={handleSubmitForm}
 						>
 							<TextareaAutosize
-								ref={inputRef}
+								autoFocus
 								name='note-input'
 								id='note-input'
 								minRows={1}
