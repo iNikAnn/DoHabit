@@ -21,29 +21,49 @@ function getOpenState(
 }
 
 export const useDialogStore = create<DialogState>(
-	(set) => ({
+	(set, get) => ({
 		content: null,
 		dialogId: 0,
 		queue: [],
 
-		open: (content, options) => set((state) => getOpenState(state, content, options)),
+		open: (content, options) => {
+			const state = get();
+			const previous = state.content;
+
+			set(getOpenState(state, content, options));
+
+			if (options?.replace) {
+				previous?.onClose?.();
+			}
+		},
 
 		// Ignores stale async results when the dialog was closed or replaced
-		openIfCurrent: (dialogId, content, options) => set((state) => (
-			state.dialogId === dialogId
-				? getOpenState(state, content, options)
-				: state
-		)),
+		openIfCurrent: (dialogId, content, options) => {
+			const state = get();
 
-		close: () => set((state) => {
+			if (state.dialogId !== dialogId) return;
+
+			const previous = state.content;
+
+			set(getOpenState(state, content, options));
+
+			if (options?.replace) {
+				previous?.onClose?.();
+			}
+		},
+
+		close: () => {
+			const state = get();
 			const [next, ...queue] = state.queue;
 
-			return {
+			set({
 				content: next ?? null,
 				queue,
 				dialogId: ++nextDialogId
-			};
-		})
+			});
+
+			state.content?.onClose?.();
+		}
 	})
 );
 

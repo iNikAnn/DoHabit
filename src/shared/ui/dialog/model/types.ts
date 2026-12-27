@@ -13,13 +13,18 @@ export interface DialogContent {
 	title?: string;
 	subTitle?: string;
 	imgSrc?: string;
+
 	/** Renders a centered status icon. */
 	status?: DialogStatus;
+
 	align?: DialogAlign;
 	text?: string;
 	children?: ReactNode;
 	actions?: DialogAction[];
 	hideCloseAction?: boolean;
+
+	/** Called when the dialog is closed or replaced. */
+	onClose?: () => void;
 }
 
 export interface OpenDialogOptions {
