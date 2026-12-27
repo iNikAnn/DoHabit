@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { useDialogStore } from './store';
 
 const dialog = (title: string) => ({ title });
@@ -86,5 +86,29 @@ describe('dialog store', () => {
 		expect(state.content).toBe(replacement);
 		expect(state.queue).toEqual([queued]);
 		expect(state.dialogId).toBeGreaterThan(previousId);
+	});
+
+	test('calls onClose for the closed dialog only', () => {
+		const firstClose = vi.fn();
+		const secondClose = vi.fn();
+
+		useDialogStore.getState().open({ title: 'First', onClose: firstClose });
+		useDialogStore.getState().open({ title: 'Second', onClose: secondClose });
+		useDialogStore.getState().close();
+
+		expect(firstClose).toHaveBeenCalledTimes(1);
+		expect(secondClose).not.toHaveBeenCalled();
+	});
+
+	test('calls onClose when the current dialog is replaced', () => {
+		const firstClose = vi.fn();
+		const queuedClose = vi.fn();
+
+		useDialogStore.getState().open({ title: 'First', onClose: firstClose });
+		useDialogStore.getState().open({ title: 'Queued', onClose: queuedClose });
+		useDialogStore.getState().open({ title: 'Replacement' }, { replace: true });
+
+		expect(firstClose).toHaveBeenCalledTimes(1);
+		expect(queuedClose).not.toHaveBeenCalled();
 	});
 });

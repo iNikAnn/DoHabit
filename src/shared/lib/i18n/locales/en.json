@@ -117,6 +117,7 @@
 		"cancel": "Cancel",
 		"clear": "Clear",
 		"close": "Close",
+		"confirm": "Confirm",
 		"continue": "Continue",
 		"day": "Day",
 		"end": "End",
@@ -181,10 +182,13 @@
 			"title": "Add habit"
 		},
 		"dialogs": {
-			"archiveConfirm": "Are you sure you want to archive this habit?",
-			"deleteConfirm": "Are you sure you want to delete this habit? Deleted data cannot be recovered.",
+			"archiveDescription": "You can restore it later from the archive.",
+			"archiveTitle": "Archive habit?",
+			"deleteDescription": "Deleted data cannot be recovered.",
+			"deleteTitle": "Delete habit?",
 			"manageTitle": "Manage Habit",
-			"restoreConfirm": "Are you sure you want to restore this habit?"
+			"restoreDescription": "It will return to your active habits.",
+			"restoreTitle": "Restore habit?"
 		},
 		"form": {
 			"colorDesc": "Dots mark colors already in use. You can still reuse them.",
@@ -228,7 +232,8 @@
 			"byPlaceholder": "e.g. Alice",
 			"byTitle": "Author label",
 			"delete": "Delete",
-			"deleteConfirm": "Remove this shared habit from your list? The owner's share will stay active.",
+			"deleteDescription": "It will be removed from your list.",
+			"deleteTitle": "Remove shared habit?",
 			"editBy": "Change label",
 			"refresh": "Refresh",
 			"refreshError": "Could not refresh the shared habit. Try again.",
@@ -237,17 +242,20 @@
 		"shareProgress": {
 			"copy": "Copy code",
 			"create": "Create code",
+			"createErrorDescription": "Check your connection and try again.",
+			"createErrorTitle": "Could not create code",
 			"description": "Create a code to share your habit progress. Anyone with the code can see your completed days. They cannot mark days or change your habit.",
-			"error": "Could not create the code. Try again.",
 			"prepared": "Share code:",
 			"preparing": "Creating code...",
 			"readyDescription": "Share this code with anyone you want.",
 			"readyTitle": "Your code is ready",
 			"revoke": "Revoke sharing",
-			"revokeConfirm": "Revoke the share code? Anyone with the old code will lose access.",
 			"revokedDescription": "The share code no longer works.",
+			"revokeDescription": "Anyone with the old code will lose access.",
 			"revokedTitle": "Sharing revoked",
-			"revokeError": "Could not revoke sharing. Try again.",
+			"revokeErrorDescription": "Try again.",
+			"revokeErrorTitle": "Could not revoke sharing",
+			"revokeTitle": "Revoke sharing?",
 			"revoking": "Revoking..."
 		},
 		"stats": {
@@ -433,7 +441,12 @@
 			"edit": "Edit note"
 		},
 		"dialogs": {
-			"deleteConfirm": "Are you sure you want to delete this note(s)?"
+			"deleteDescription": "Deleted notes cannot be restored.",
+			"deleteDescription_one": "Deleted note cannot be restored.",
+			"deleteDescription_other": "Deleted notes cannot be restored.",
+			"deleteTitle": "Delete notes?",
+			"deleteTitle_one": "Delete note?",
+			"deleteTitle_other": "Delete notes?"
 		},
 		"form": {
 			"textPlaceholder": "Enter your note here..."

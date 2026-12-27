@@ -13,12 +13,12 @@ function useHabitExtraActions(habitId: string, onSuccess: () => void): DrawerAct
 			icon: FaTrash,
 			label: t('habits.actions.delete'),
 			variant: 'danger',
-			onClick: () => removeHabit(habitId, onSuccess)
+			onClick: () => void removeHabit(habitId, onSuccess)
 		},
 		{
 			icon: HiArchiveBoxArrowDown,
 			label: t('habits.actions.archive'),
-			onClick: () => archiveHabit(habitId, onSuccess)
+			onClick: () => void archiveHabit(habitId, onSuccess)
 		}
 	];
 

@@ -27,6 +27,10 @@ input[type='number'] {
 	--accent-color: dodgerblue;
     --color-primary: light-dark(hsl(0deg 0% 15%), hsl(0deg 0% 94%));
     --color-secondary: light-dark(hsl(0deg 0% 45%), hsl(0deg 0% 62%));
+    --color-success: light-dark(hsl(142deg 70% 35%), hsl(142deg 70% 45%));
+    --color-error: light-dark(hsl(0deg 75% 45%), hsl(0deg 75% 65%));
+    --color-info: light-dark(hsl(210deg 85% 45%), hsl(210deg 85% 65%));
+    --color-warning: light-dark(hsl(32deg 95% 36%), hsl(32deg 95% 55%));
     --bg: light-dark(hsl(0deg 0% 98%), black);
     --bg-color-primary: light-dark(hsl(0deg 0% 100%), hsl(0deg 0% 8%));
     --bg-color-secondary: light-dark(hsl(0deg 0% 92%), hsl(0deg 0% 16%));

@@ -76,8 +76,10 @@ function AddSharedHabitDialogContent() {
 			});
 
 			openIfCurrent(dialogId, {
+				status: 'success',
+				align: 'center',
 				title: t('habits.addByCode.successTitle'),
-				text: t('habits.addByCode.successDescription')
+				subTitle: t('habits.addByCode.successDescription')
 			}, { replace: true });
 
 			return;
