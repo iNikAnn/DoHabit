@@ -1,37 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Habit, SharedHabitSyncStatus } from '@entities/habit';
-import { updateSharedHabit } from '../api/updateSharedHabit';
-import { prepareSharedSnapshot } from '../lib/prepareSharedHabit';
+import { syncSharedHabit } from './syncSharedHabit';
 
 const SYNC_DELAY_MS = 1000;
 const IDLE_STATUS: SharedHabitSyncStatus = 'idle';
 
-async function syncSharedHabit(habit: Habit): Promise<void> {
-	if (!habit.share) return;
-
-	const { shareId, shareKey, ownerSecret } = habit.share;
-	const encryptedSnapshot = await prepareSharedSnapshot(habit, shareKey);
-	await updateSharedHabit({ shareId, encryptedSnapshot }, ownerSecret);
-}
-
 /**
  * Synchronizes a shared habit when its completed-day count changes.
+ * The status becomes `error` only after all retries fail.
  */
 function useSyncSharedHabitProgress(habit: Habit): SharedHabitSyncStatus {
 	const [status, setStatus] = useState<SharedHabitSyncStatus>(IDLE_STATUS);
 	const daysCount = habit.completedDays.length;
 	const lastDaysCount = useRef(daysCount);
-	const habitRef = useRef(habit);
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-	const requestId = useRef(0);
+	const controller = useRef<AbortController>(undefined);
 
 	useEffect(() => {
-		habitRef.current = habit;
-
 		// Reset when sharing is removed
 		if (!habit.share) {
 			clearTimeout(timer.current);
-			requestId.current += 1;
+			controller.current?.abort();
 			lastDaysCount.current = daysCount;
 			return;
 		}
@@ -39,7 +28,10 @@ function useSyncSharedHabitProgress(habit: Habit): SharedHabitSyncStatus {
 		if (lastDaysCount.current === daysCount) return;
 		lastDaysCount.current = daysCount;
 
-		const id = ++requestId.current;
+		// A newer change replaces the running sync and its retries
+		controller.current?.abort();
+		controller.current = new AbortController();
+		const { signal } = controller.current;
 		setStatus('pending');
 
 		// Debounce: only the last change within the delay is sent
@@ -48,14 +40,15 @@ function useSyncSharedHabitProgress(habit: Habit): SharedHabitSyncStatus {
 			setStatus('syncing');
 
 			try {
-				await syncSharedHabit(habitRef.current);
+				await syncSharedHabit(habit.id, signal);
 
 				// Ignore result if a newer sync started
-				if (id === requestId.current) setStatus(IDLE_STATUS);
+				if (!signal.aborted) setStatus(IDLE_STATUS);
 			} catch (error) {
-				console.error('Failed to update shared habit:', error);
+				if (signal.aborted) return;
 
-				if (id === requestId.current) setStatus('error');
+				console.error('Failed to update shared habit:', error);
+				setStatus('error');
 			}
 		}, SYNC_DELAY_MS);
 	}, [habit, daysCount]);
