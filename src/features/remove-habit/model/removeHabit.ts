@@ -1,15 +1,18 @@
 import { t } from 'i18next';
 import { habitsStore } from '@entities/habit';
 import { notesStore } from '@entities/note';
-import { confirmDialog } from '@shared/ui';
+import { revokeSharedHabit } from '@features/share-habit';
+import { confirmDialog, dialogStore } from '@shared/ui';
 
 /**
  * Deletes a habit and all associated notes.
  *
- * Triggers confirmation before performing the deletion.
+ * Triggers confirmation before performing the deletion and revokes an active
+ * share first, so the share code stops working.
  */
 async function removeHabit(habitId: string, onSuccess?: () => void) {
-	const habitsDispatch = habitsStore.getState().habitsDispatch;
+	const habitsState = habitsStore.getState();
+	const habitsDispatch = habitsState.habitsDispatch;
 	const notesDispatch = notesStore.getState().notesDispatch;
 
 	const confirmed = await confirmDialog({
@@ -21,14 +24,33 @@ async function removeHabit(habitId: string, onSuccess?: () => void) {
 		confirmVariant: 'danger'
 	});
 
-	if (confirmed) {
-		const payload = { habitId };
+	if (!confirmed) return;
 
-		habitsDispatch({ type: 'deleteHabit', payload });
-		notesDispatch({ type: 'deleteHabitNotes', payload });
+	const share = habitsState.habits.find((habit) => habit.id === habitId)?.share;
 
-		onSuccess?.();
+	if (share) {
+		try {
+			await revokeSharedHabit(share.shareId, share.ownerSecret);
+		} catch (error) {
+			console.error('Failed to revoke shared habit:', error);
+
+			dialogStore.getState().open({
+				status: 'error',
+				align: 'center',
+				title: t('habits.shareProgress.revokeErrorTitle'),
+				subTitle: t('habits.shareProgress.revokeErrorDescription')
+			});
+
+			return;
+		}
 	}
+
+	const payload = { habitId };
+
+	habitsDispatch({ type: 'deleteHabit', payload });
+	notesDispatch({ type: 'deleteHabitNotes', payload });
+
+	onSuccess?.();
 }
 
 export { removeHabit };

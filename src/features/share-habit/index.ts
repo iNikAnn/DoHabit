@@ -1,3 +1,4 @@
+export { revokeSharedHabit } from './api/revokeSharedHabit';
 export { openShareProgressDialog } from './model/openShareProgressDialog';
 export { openAddSharedHabitDialog } from './model/openAddSharedHabitDialog';
 export { openEditSharedHabitByDialog } from './model/openEditSharedHabitByDialog';
