@@ -52,7 +52,7 @@ describe('syncSharedHabit', () => {
 
 		store.habits = [createHabit(3)];
 
-		await vi.advanceTimersByTimeAsync(3999);
+		await vi.advanceTimersByTimeAsync(2999);
 		expect(updateMock).toHaveBeenCalledTimes(2);
 		await vi.advanceTimersByTimeAsync(1);
 
@@ -70,12 +70,12 @@ describe('syncSharedHabit', () => {
 		const onError = vi.fn();
 		void syncSharedHabit('habit-1', new AbortController().signal).catch(onError);
 
-		await vi.advanceTimersByTimeAsync(61_999);
+		await vi.advanceTimersByTimeAsync(51_999);
 		expect(onError).not.toHaveBeenCalled();
 		await vi.advanceTimersByTimeAsync(1);
 
 		expect(onError).toHaveBeenCalledWith(networkError);
-		expect(updateMock).toHaveBeenCalledTimes(6);
+		expect(updateMock).toHaveBeenCalledTimes(7);
 	});
 
 	test('stops retrying when aborted', async () => {

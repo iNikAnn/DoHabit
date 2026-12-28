@@ -3,8 +3,7 @@ import { habitsStore } from '@entities/habit';
 import { updateSharedHabit } from '../api/updateSharedHabit';
 import { prepareSharedSnapshot } from '../lib/prepareSharedHabit';
 
-const MAX_RETRIES = 5;
-const RETRY_BASE_DELAY_MS = 2000;
+const RETRY_DELAYS_SECONDS = [2, 3, 5, 8, 13, 21];
 
 async function sendLatestSnapshot(habitId: string): Promise<void> {
 	// Read on every attempt: the habit may have changed since the last one
@@ -19,14 +18,17 @@ async function sendLatestSnapshot(habitId: string): Promise<void> {
 
 /**
  * Uploads the latest snapshot of a shared habit.
- * Failed attempts are retried with increasing delay until the signal is aborted.
+ * Failed attempts are retried with Fibonacci backoff until the signal is aborted
+ * or the retry delays are exhausted.
  */
 function syncSharedHabit(habitId: string, signal: AbortSignal): Promise<void> {
 	return retry(() => sendLatestSnapshot(habitId), {
 		signal,
-		delay: (attempt) => RETRY_BASE_DELAY_MS * 2 ** attempt,
+		delay: (attempt) => RETRY_DELAYS_SECONDS[attempt] * 1000,
 		// Unlike `retries`, this does not wait again after the last attempt
-		shouldRetry: (_error, attempt) => !signal.aborted && attempt < MAX_RETRIES
+		shouldRetry: (_error, attempt) => (
+			!signal.aborted && attempt < RETRY_DELAYS_SECONDS.length
+		)
 	});
 }
 
