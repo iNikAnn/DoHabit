@@ -123,6 +123,10 @@
 		"icon": "",
 		"info": "",
 		"logo": "",
+		"notifications": {
+			"copyError": "Kopieren fehlgeschlagen.",
+			"copySuccess": "Kopiert!"
+		},
 		"password": "",
 		"reload": "",
 		"screenshot": "",
@@ -352,8 +356,6 @@
 			"selected": ""
 		},
 		"notifications": {
-			"copyError": "",
-			"copySuccess": "",
 			"createSuccess": "",
 			"deleteSuccess": "",
 			"editSuccess": ""

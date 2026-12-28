@@ -126,6 +126,10 @@
 		"info": "Информация",
 		"loading": "Загрузка...",
 		"logo": "Логотип",
+		"notifications": {
+			"copyError": "Не удалось скопировать",
+			"copySuccess": "Скопировано!"
+		},
 		"ok": "ОК",
 		"password": "Пароль",
 		"reload": "Обновить",
@@ -461,8 +465,6 @@
 			"selected": "Выбрано заметок"
 		},
 		"notifications": {
-			"copyError": "Ошибка.",
-			"copySuccess": "Скопировано!",
 			"createSuccess": "Создано!",
 			"deleteSuccess": "Удалено!",
 			"editSuccess": "Сохранено!"
@@ -519,8 +521,6 @@
 			"title": "Поддержать проект"
 		},
 		"notifications": {
-			"copyError": "Не удалось скопировать",
-			"copySuccess": "Скопировано в буфер",
 			"donationError": "Ошибка обработки доната. Попробуйте еще раз.",
 			"statusChecked": "Статус: {{status}}",
 			"statusCheckError": "Ошибка проверки статуса. Попробуйте еще раз."

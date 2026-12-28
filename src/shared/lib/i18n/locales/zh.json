@@ -126,6 +126,10 @@
 		"info": "消息",
 		"loading": "加载中...",
 		"logo": "标志",
+		"notifications": {
+			"copyError": "复制失败。",
+			"copySuccess": "已复制！"
+		},
 		"ok": "确定",
 		"password": "密码",
 		"reload": "重载",
@@ -455,8 +459,6 @@
 			"selected": "已选择笔记"
 		},
 		"notifications": {
-			"copyError": "复制失败。",
-			"copySuccess": "已复制！",
 			"createSuccess": "笔记已创建！",
 			"deleteSuccess": "笔记已删除！",
 			"editSuccess": "修改已保存！"
@@ -513,8 +515,6 @@
 			"title": "支持本项目"
 		},
 		"notifications": {
-			"copyError": "复制失败",
-			"copySuccess": "已复制到剪贴板",
 			"donationError": "处理捐赠失败，请重试。",
 			"statusChecked": "状态：{{status}}",
 			"statusCheckError": "检查状态失败，请重试。"

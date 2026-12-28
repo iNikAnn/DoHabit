@@ -1,9 +1,9 @@
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { FaCopy, FaPencilAlt, FaTrash } from 'react-icons/fa';
+import { copyText } from '@features/copy-to-clipboard';
 import { removeNote } from '@features/remove-note';
 import { type Note } from '@entities/note';
-import { copyToClipboard } from '@shared/lib/dom';
 import { type DrawerAction, useDrawerStore } from '@shared/ui';
 
 interface OpenMenuParams {
@@ -47,15 +47,7 @@ function useNoteActions() {
 			{
 				icon: FaCopy,
 				label: t('notes.actions.copy'),
-				onClick: async () => {
-					const success = await copyToClipboard({ text: note.text });
-
-					if (success) {
-						toast.success(t('notes.notifications.copySuccess'));
-					} else {
-						toast.error(t('notes.notifications.copyError'));
-					}
-				}
+				onClick: () => copyText(note.text)
 			}
 		];
 	};

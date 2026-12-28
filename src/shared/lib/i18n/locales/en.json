@@ -126,6 +126,10 @@
 		"info": "Information",
 		"loading": "Loading...",
 		"logo": "logo",
+		"notifications": {
+			"copyError": "Copy failed.",
+			"copySuccess": "Copied!"
+		},
 		"ok": "OK",
 		"password": "Password",
 		"reload": "Reload",
@@ -457,8 +461,6 @@
 			"selected": "Notes Selected"
 		},
 		"notifications": {
-			"copyError": "Copy failed.",
-			"copySuccess": "Copied!",
 			"createSuccess": "Note created!",
 			"deleteSuccess": "Note(s) deleted!",
 			"editSuccess": "Changes saved!"
@@ -515,8 +517,6 @@
 			"title": "Support the project"
 		},
 		"notifications": {
-			"copyError": "Failed to copy",
-			"copySuccess": "Copied to clipboard",
 			"donationError": "Failed to process donation. Please try again.",
 			"statusChecked": "Status: {{status}}",
 			"statusCheckError": "Failed to check status. Please try again."

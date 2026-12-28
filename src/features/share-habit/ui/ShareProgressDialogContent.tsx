@@ -1,9 +1,9 @@
 import styles from './ShareProgressDialogContent.module.css';
 import { useState } from 'react';
 import clsx from 'clsx';
-import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { FaSpinner } from 'react-icons/fa';
+import { copyText } from '@features/copy-to-clipboard';
 import { useHabitsStore } from '@entities/habit';
 import type { Habit } from '@entities/habit/model/types';
 import { Button, confirmDialog, dialogStore, useDialogStore } from '@shared/ui';
@@ -11,7 +11,6 @@ import { createSharedHabit } from '../api/createSharedHabit';
 import { revokeSharedHabit } from '../api/revokeSharedHabit';
 import { getShareProgressDialogOptions } from '../model/getShareProgressDialogOptions';
 import { createShareCode, prepareSharedHabit } from '../model/prepareSharedHabit';
-import { copyToClipboard } from '@shared/lib/dom';
 
 interface ShareProgressDialogContentProps {
 	habit: Habit;
@@ -35,16 +34,6 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 			...getShareProgressDialogOptions(habit),
 			children: <ShareProgressDialogContent habit={habit} />
 		});
-	};
-
-	const handleCopy = async (text: string) => {
-		const success = await copyToClipboard({ text });
-
-		if (success) {
-			toast.success(t('support.notifications.copySuccess'));
-		} else {
-			toast.error(t('support.notifications.copyError'));
-		}
 	};
 
 	const createShare = async () => {
@@ -170,7 +159,7 @@ function ShareProgressDialogContent({ habit }: ShareProgressDialogContentProps) 
 					<Button
 						className={styles.actionButton}
 						onClick={() => {
-							void handleCopy(code);
+							void copyText(code);
 							closeDialog();
 						}}
 					>

@@ -126,6 +126,10 @@
 		"info": "情報",
 		"loading": "読み込み中...",
 		"logo": "ロゴ",
+		"notifications": {
+			"copyError": "コピーに失敗しました",
+			"copySuccess": "コピーしました"
+		},
 		"ok": "OK",
 		"password": "パスワード",
 		"reload": "リロード",
@@ -455,8 +459,6 @@
 			"selected": "ノートを選択しました"
 		},
 		"notifications": {
-			"copyError": "コピーが失敗しました",
-			"copySuccess": "コピー完了",
 			"createSuccess": "ノートを作成しました",
 			"deleteSuccess": "ノートを削除しました",
 			"editSuccess": "変更を保存しました!"
@@ -513,8 +515,6 @@
 			"title": "プロジェクトを支援"
 		},
 		"notifications": {
-			"copyError": "コピーに失敗しました",
-			"copySuccess": "クリップボードにコピーしました",
 			"donationError": "寄付の処理に失敗しました。再試行してください。",
 			"statusChecked": "ステータス: {{status}}",
 			"statusCheckError": "確認に失敗しました。再試行してください。"

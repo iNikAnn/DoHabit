@@ -4,11 +4,10 @@ import type { CSSProperties } from 'react';
 import { FaCopy } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
 import QRCode from 'react-qr-code';
-import { toast } from 'sonner';
 import CheckStatusButton from '../check-status-button/CheckStatusButton';
 import { NETWORK_ICONS, PAYMENT_STATUS_CONFIG, SUPPORTED_CURRENCIES, TOKEN_ICONS } from '../../model/constants';
 import type { PaymentData, PaymentStatus } from '../../model/types';
-import { copyToClipboard } from '@shared/lib/dom';
+import { copyText } from '@features/copy-to-clipboard';
 import { renderIcon } from '@shared/lib/react';
 import { Button } from '@shared/ui';
 
@@ -35,16 +34,6 @@ function DonationPaymentDetails(props: DonationPaymentDetailsProps) {
 
 	const currencyInfo = SUPPORTED_CURRENCIES[payCurrency];
 
-	const handleCopy = async (text: string) => {
-		const success = await copyToClipboard({ text });
-
-		if (success) {
-			toast.success(t('support.notifications.copySuccess'));
-		} else {
-			toast.error(t('support.notifications.copyError'));
-		}
-	};
-
 	return (
 		<div className={styles.container}>
 			{/* Amount */}
@@ -58,7 +47,7 @@ function DonationPaymentDetails(props: DonationPaymentDetailsProps) {
 						variant='secondary'
 						icon={<FaCopy />}
 						className={clsx(styles.copyButton, styles.copyAmountButton)}
-						onClick={() => handleCopy(String(payAmount))}
+						onClick={() => void copyText(String(payAmount))}
 					>
 						{t('support.actions.copyAmount')}
 					</Button>
@@ -114,7 +103,7 @@ function DonationPaymentDetails(props: DonationPaymentDetailsProps) {
 				<Button
 					icon={<FaCopy />}
 					className={clsx(styles.copyButton, styles.copyAddressButton)}
-					onClick={() => handleCopy(payAddress)}
+					onClick={() => void copyText(payAddress)}
 				>
 					{t('support.actions.copyAddress')}
 				</Button>

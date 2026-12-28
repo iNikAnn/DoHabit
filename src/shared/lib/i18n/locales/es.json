@@ -126,6 +126,10 @@
 		"info": "Información",
 		"loading": "Cargando...",
 		"logo": "logo",
+		"notifications": {
+			"copyError": "No se pudo copiar.",
+			"copySuccess": "¡Copiado!"
+		},
 		"ok": "Aceptar",
 		"password": "Contraseña",
 		"reload": "Recargar",
@@ -457,8 +461,6 @@
 			"selected": "Notas seleccionadas"
 		},
 		"notifications": {
-			"copyError": "No se pudo copiar.",
-			"copySuccess": "¡Copiado!",
 			"createSuccess": "¡Nota creada!",
 			"deleteSuccess": "¡Nota(s) eliminada(s)!",
 			"editSuccess": "¡Cambios guardados!"
@@ -515,8 +517,6 @@
 			"title": "Apoyar el proyecto"
 		},
 		"notifications": {
-			"copyError": "Error al copiar",
-			"copySuccess": "Copiado al portapapeles",
 			"donationError": "Error al procesar la donación. Inténtalo de nuevo.",
 			"statusChecked": "Estado: {{status}}",
 			"statusCheckError": "Error al verificar estado. Inténtalo de nuevo."
