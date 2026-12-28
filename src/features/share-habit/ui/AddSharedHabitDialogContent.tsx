@@ -5,7 +5,7 @@ import { FaSpinner } from 'react-icons/fa';
 import { useHabitsStore } from '@entities/habit';
 import { useSharedHabitsStore } from '@entities/shared-habit';
 import { Button, useDialogStore } from '@shared/ui';
-import { loadSharedHabit, parseShareCode } from '../model/loadSharedHabit';
+import { loadSharedHabit, parseShareCode } from '../lib/loadSharedHabit';
 import type { SharedHabitLoadErrorStatus } from '../model/types';
 
 // Localized error keys by load failure status

@@ -64,6 +64,12 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 	const handleRefresh = async () => {
 		const res = await refreshSharedHabit(sharedHabit);
 
+		// A revoked share is removed automatically without a retry toast
+		if (res?.status === 'not-found') {
+			toast.info(t('habits.shared.revokedInfo'));
+			return;
+		}
+
 		if (res && res.status !== 'ok') {
 			toast.error(t('habits.shared.refreshError'));
 		}

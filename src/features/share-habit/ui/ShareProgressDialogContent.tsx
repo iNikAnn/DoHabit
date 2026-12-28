@@ -10,7 +10,7 @@ import { Button, confirmDialog, dialogStore, useDialogStore } from '@shared/ui';
 import { createSharedHabit } from '../api/createSharedHabit';
 import { revokeSharedHabit } from '../api/revokeSharedHabit';
 import { getShareProgressDialogOptions } from '../model/getShareProgressDialogOptions';
-import { createShareCode, prepareSharedHabit } from '../model/prepareSharedHabit';
+import { createShareCode, prepareSharedHabit } from '../lib/prepareSharedHabit';
 
 interface ShareProgressDialogContentProps {
 	habit: Habit;

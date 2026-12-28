@@ -3,7 +3,7 @@
 import type { SharedHabitSnapshotV1 } from '@entities/habit';
 import { decryptJsonWithPassword, isEncryptedBackup } from '@shared/lib/crypto';
 import { getSharedHabit } from '../api/getSharedHabit';
-import type { SharedHabitLoadResult, SharedHabitRecord } from './types';
+import type { SharedHabitLoadResult, SharedHabitRecord } from '../model/types';
 
 function parseShareCode(code: string): { shareId: string; shareKey: string } | null {
 	const parts = code.trim().split('.');

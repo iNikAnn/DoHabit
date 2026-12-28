@@ -241,6 +241,9 @@
 			"editBy": "ラベルを変更",
 			"refresh": "更新",
 			"refreshError": "更新できませんでした。再試行してください。",
+			"revokedBatch": "{{count}} 件の共有習慣のアクセスが取り消されました。削除しました。",
+			"revokedBatch_other": "{{count}} 件の共有習慣のアクセスが取り消されました。削除しました。",
+			"revokedInfo": "アクセスが取り消されました。共有習慣を削除しました。",
 			"save": "保存"
 		},
 		"shareProgress": {

@@ -241,6 +241,10 @@
 			"editBy": "Cambiar etiqueta",
 			"refresh": "Cargar",
 			"refreshError": "No se pudo actualizar. Inténtalo de nuevo.",
+			"revokedBatch": "Se revocó el acceso a {{count}} hábitos compartidos. Se quitaron.",
+			"revokedBatch_one": "Se revocó el acceso a {{count}} hábito compartido. Se quitó.",
+			"revokedBatch_other": "Se revocó el acceso a {{count}} hábitos compartidos. Se quitaron.",
+			"revokedInfo": "Se revocó el acceso. El hábito compartido se quitó.",
 			"save": "Guardar"
 		},
 		"shareProgress": {

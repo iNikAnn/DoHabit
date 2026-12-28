@@ -1,11 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { useSharedHabitsStore } from '@entities/shared-habit';
+import { countRemovedSharedHabits } from '../lib/countRemovedSharedHabits';
 import { useRefreshSharedHabit } from './useRefreshSharedHabit';
 
 /**
  * Refreshes persisted shared habits once after store hydration.
  */
 function useRefreshSharedHabitsOnStart() {
+	const { t } = useTranslation();
 	const sharedHabits = useSharedHabitsStore((s) => s.sharedHabits);
 	const isReady = useSharedHabitsStore((s) => s._hasHydrated);
 	const refreshSharedHabit = useRefreshSharedHabit();
@@ -17,10 +21,25 @@ function useRefreshSharedHabitsOnStart() {
 
 		hasStarted.current = true;
 
-		sharedHabits.forEach((sharedHabit) => {
-			void refreshSharedHabit(sharedHabit);
+		void Promise.allSettled(
+			sharedHabits.map((sharedHabit) => refreshSharedHabit(sharedHabit))
+		).then((results) => {
+			const removedCount = countRemovedSharedHabits(
+				results.map((result) => (
+					result.status === 'fulfilled' ? result.value : null
+				))
+			);
+
+			if (removedCount === 0) return;
+
+			if (removedCount === 1) {
+				toast.info(t('habits.shared.revokedInfo'));
+				return;
+			}
+
+			toast.info(t('habits.shared.revokedBatch', { count: removedCount }));
 		});
-	}, [isReady, refreshSharedHabit, sharedHabits]);
+	}, [isReady, refreshSharedHabit, sharedHabits, t]);
 }
 
 export { useRefreshSharedHabitsOnStart };

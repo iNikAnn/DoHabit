@@ -114,6 +114,35 @@ describe('refreshSharedHabit', () => {
 	});
 
 
+	test('removes the shared habit when the share is not found', async () => {
+		const shareId = 'refresh-not-found';
+		const sharedHabit = createSharedHabit(shareId, 'share-key');
+		vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+			ok: false,
+			status: 404
+		}));
+
+		const dispatch = vi.fn<SharedHabitState['sharedHabitsDispatch']>();
+		const setRefreshing = vi.fn<SharedHabitState['setSharedHabitRefreshing']>();
+
+		const result = await refreshSharedHabit({
+			sharedHabit,
+			dispatch,
+			setRefreshing
+		});
+
+		expect(result).toEqual({ status: 'not-found' });
+		expect(dispatch).toHaveBeenCalledTimes(1);
+		expect(dispatch).toHaveBeenCalledWith({
+			type: 'deleteSharedHabit',
+			payload: { shareId }
+		});
+		expect(setRefreshing.mock.calls).toEqual([
+			[shareId, true],
+			[shareId, false]
+		]);
+	});
+
 	test('aborts an active refresh and resolves without updating the store', async () => {
 		const shareId = 'refresh-cancel';
 		const sharedHabit = createSharedHabit(shareId, 'share-key');

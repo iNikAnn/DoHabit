@@ -1,6 +1,6 @@
 import type { SharedHabit, SharedHabitState } from '@entities/shared-habit';
-import { loadSharedHabit } from './loadSharedHabit';
-import { createShareCode } from './prepareSharedHabit';
+import { loadSharedHabit } from '../lib/loadSharedHabit';
+import { createShareCode } from '../lib/prepareSharedHabit';
 import type { SharedHabitLoadResult } from './types';
 
 interface RefreshSharedHabitParams {
@@ -45,6 +45,14 @@ async function executeRefresh(
 					snapshot: res.snapshot
 				}
 			}
+		});
+	}
+
+	// A revoked share no longer exists on the owner side
+	if (res.status === 'not-found') {
+		dispatch({
+			type: 'deleteSharedHabit',
+			payload: { shareId }
 		});
 	}
 

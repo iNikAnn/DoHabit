@@ -1,6 +1,6 @@
 import { mapHabitToSharedSnapshot } from '@entities/habit/lib/mapHabitToSharedSnapshot';
 import type { Habit } from '@entities/habit/model/types';
-import type { PreparedSharedHabit } from './types';
+import type { PreparedSharedHabit } from '../model/types';
 import { encryptJsonWithPassword } from '@shared/lib/crypto';
 
 /**

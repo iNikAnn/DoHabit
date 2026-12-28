@@ -241,6 +241,9 @@
 			"editBy": "修改标签",
 			"refresh": "刷新",
 			"refreshError": "无法刷新共享习惯，请重试。",
+			"revokedBatch": "{{count}} 个共享习惯的访问权限已被撤销。已移除。",
+			"revokedBatch_other": "{{count}} 个共享习惯的访问权限已被撤销。已移除。",
+			"revokedInfo": "访问权限已被撤销。共享习惯已移除。",
 			"save": "保存"
 		},
 		"shareProgress": {

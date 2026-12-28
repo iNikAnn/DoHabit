@@ -241,6 +241,10 @@
 			"editBy": "Change label",
 			"refresh": "Refresh",
 			"refreshError": "Could not refresh the shared habit. Try again.",
+			"revokedBatch": "Access was revoked for {{count}} shared habits. They were removed.",
+			"revokedBatch_one": "Access was revoked for {{count}} shared habit. It was removed.",
+			"revokedBatch_other": "Access was revoked for {{count}} shared habits. They were removed.",
+			"revokedInfo": "Access was revoked. The shared habit was removed.",
 			"save": "Save"
 		},
 		"shareProgress": {

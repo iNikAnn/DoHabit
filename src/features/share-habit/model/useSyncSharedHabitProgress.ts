@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Habit, SharedHabitSyncStatus } from '@entities/habit';
 import { updateSharedHabit } from '../api/updateSharedHabit';
-import { prepareSharedSnapshot } from './prepareSharedHabit';
+import { prepareSharedSnapshot } from '../lib/prepareSharedHabit';
 
 const SYNC_DELAY_MS = 1000;
 const IDLE_STATUS: SharedHabitSyncStatus = 'idle';
