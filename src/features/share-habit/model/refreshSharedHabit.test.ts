@@ -2,7 +2,11 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { SharedHabitSnapshotV1 } from '@entities/habit';
 import type { SharedHabit, SharedHabitState } from '@entities/shared-habit';
 import { encryptJsonWithPassword } from '@shared/lib/crypto';
-import { cancelSharedHabitRefresh, refreshSharedHabit } from './refreshSharedHabit';
+import {
+	cancelSharedHabitRefresh,
+	refreshSharedHabit,
+	shouldRefreshSharedHabit
+} from './refreshSharedHabit';
 
 const initialSnapshot: SharedHabitSnapshotV1 = {
 	schemaVersion: 1,
@@ -40,6 +44,7 @@ async function createRecord(shareId: string, shareKey: string, revision: number)
 
 describe('refreshSharedHabit', () => {
 	afterEach(() => {
+		vi.useRealTimers();
 		vi.unstubAllGlobals();
 	});
 
@@ -167,6 +172,53 @@ describe('refreshSharedHabit', () => {
 			[shareId, true],
 			[shareId, false]
 		]);
+	});
+
+	test('throttles automatic refreshes per share', async () => {
+		vi.useFakeTimers();
+		const now = 1_000_000;
+		vi.setSystemTime(now);
+
+		const shareId = 'refresh-throttle';
+		const shareKey = 'share-key';
+		const sharedHabit = createSharedHabit(shareId, shareKey);
+		const record = await createRecord(shareId, shareKey, 2);
+		vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+			ok: true,
+			status: 200,
+			json: () => Promise.resolve(record)
+		}));
+
+		const dispatch = vi.fn<SharedHabitState['sharedHabitsDispatch']>();
+		const setRefreshing = vi.fn<SharedHabitState['setSharedHabitRefreshing']>();
+
+		expect(shouldRefreshSharedHabit(shareId, now)).toBe(true);
+
+		await refreshSharedHabit({ sharedHabit, dispatch, setRefreshing });
+
+		expect(shouldRefreshSharedHabit(shareId, now + 5 * 60 * 1000)).toBe(false);
+		expect(shouldRefreshSharedHabit(shareId, now + 10 * 60 * 1000)).toBe(true);
+	});
+
+	test('does not throttle explicit refreshes', async () => {
+		const shareId = 'refresh-manual';
+		const shareKey = 'share-key';
+		const sharedHabit = createSharedHabit(shareId, shareKey);
+		const record = await createRecord(shareId, shareKey, 2);
+		const fetchMock = vi.fn().mockResolvedValue({
+			ok: true,
+			status: 200,
+			json: () => Promise.resolve(record)
+		});
+		vi.stubGlobal('fetch', fetchMock);
+
+		const dispatch = vi.fn<SharedHabitState['sharedHabitsDispatch']>();
+		const setRefreshing = vi.fn<SharedHabitState['setSharedHabitRefreshing']>();
+
+		await refreshSharedHabit({ sharedHabit, dispatch, setRefreshing });
+		await refreshSharedHabit({ sharedHabit, dispatch, setRefreshing });
+
+		expect(fetchMock).toHaveBeenCalledTimes(2);
 	});
 
 	test('reuses the active request for concurrent refreshes of one share', async () => {

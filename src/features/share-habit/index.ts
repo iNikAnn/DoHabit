@@ -5,7 +5,7 @@ export { openEditSharedHabitByDialog } from './model/openEditSharedHabitByDialog
 export { removeSharedHabit } from './model/removeSharedHabit';
 export { useSyncSharedHabitProgress } from './model/useSyncSharedHabitProgress';
 export { useRefreshSharedHabit } from './model/useRefreshSharedHabit';
-export { useRefreshSharedHabitsOnStart } from './model/useRefreshSharedHabitsOnStart';
+export { useAutoRefreshSharedHabits } from './model/useAutoRefreshSharedHabits';
 export { loadSharedHabit, parseShareCode } from './lib/loadSharedHabit';
 export { createShareCode } from './lib/prepareSharedHabit';
 export type { SharedHabitLoadResult } from './model/types';
