@@ -1,6 +1,10 @@
 import { HttpError } from './http';
 import type { RevokeSharedHabitRequest, SharedHabitSnapshotRequest } from '../types';
 
+const MAX_ENCRYPTED_SNAPSHOT_BYTES = 128 * 1024;
+const MAX_REQUEST_BODY_BYTES = 160 * 1024;
+const textEncoder = new TextEncoder();
+
 /** Narrows unknown JSON values to plain objects. */
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -15,12 +19,33 @@ function requireNonEmptyString(value: unknown): string {
 	return value;
 }
 
+/** Rejects values whose UTF-8 representation exceeds the byte limit. */
+function requireMaxBytes(value: string, maxBytes: number): string {
+	if (textEncoder.encode(value).byteLength > maxBytes) {
+		throw new HttpError(413, 'Payload Too Large');
+	}
+
+	return value;
+}
+
 /**
- * Parses a JSON request body or throws a 400 error.
+ * Parses a JSON request body or throws a 400/413 error.
  */
 export async function readJsonBody(request: Request): Promise<unknown> {
+	const contentLength = request.headers.get('Content-Length');
+
+	if (contentLength !== null && Number(contentLength) > MAX_REQUEST_BODY_BYTES) {
+		throw new HttpError(413, 'Payload Too Large');
+	}
+
+	const text = await request.text();
+
+	if (textEncoder.encode(text).byteLength > MAX_REQUEST_BODY_BYTES) {
+		throw new HttpError(413, 'Payload Too Large');
+	}
+
 	try {
-		return await request.json();
+		return JSON.parse(text) as unknown;
 	} catch {
 		throw new HttpError(400, 'Invalid payload');
 	}
@@ -38,7 +63,10 @@ export async function readSnapshotRequest(request: Request): Promise<SharedHabit
 
 	return {
 		shareId: requireNonEmptyString(body.shareId),
-		encryptedSnapshot: requireNonEmptyString(body.encryptedSnapshot)
+		encryptedSnapshot: requireMaxBytes(
+			requireNonEmptyString(body.encryptedSnapshot),
+			MAX_ENCRYPTED_SNAPSHOT_BYTES
+		)
 	};
 }
 

@@ -131,6 +131,26 @@ describe('shared habits API', () => {
 	});
 
 	test.each([
+		['create', onRequestPost],
+		['update', onRequestPut]
+	])('%s rejects oversized encryptedSnapshot with 413', async (_label, route) => {
+		const first = vi.fn<DbMethod>().mockResolvedValue({ revision: 2 });
+		const run = vi.fn<DbMethod>().mockResolvedValue({ success: true });
+		const body = {
+			shareId: 'share-1',
+			encryptedSnapshot: 'a'.repeat(128 * 1024 + 1)
+		};
+
+		const response = await route(createContext(jsonRequest(body), { first, run }));
+
+		expect(response.status).toBe(413);
+		expect(response.headers.get('Cache-Control')).toBe('no-store');
+		expect(await response.json()).toEqual({ error: 'Payload Too Large' });
+		expect(first).not.toHaveBeenCalled();
+		expect(run).not.toHaveBeenCalled();
+	});
+
+	test.each([
 		['create', onRequestPost, { shareId: '', encryptedSnapshot: 'cipher' }],
 		['update', onRequestPut, { shareId: 'share-1' }],
 		['revoke', onRequestDelete, null]

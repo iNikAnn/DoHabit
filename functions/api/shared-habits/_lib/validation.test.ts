@@ -2,12 +2,21 @@ import { describe, expect, test } from 'vitest';
 import { HttpError } from './http';
 import { readShareIdRequest, readSnapshotRequest } from './validation';
 
-function jsonRequest(body: unknown): Request {
+const MAX_REQUEST_BODY_BYTES = 160 * 1024;
+
+function jsonRequest(body: unknown, headers: Record<string, string> = {}): Request {
 	return new Request('https://example.com', {
 		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
+		headers: { 'Content-Type': 'application/json', ...headers },
 		body: typeof body === 'string' ? body : JSON.stringify(body)
 	});
+}
+
+function createBodyOfSize(size: number): string {
+	const base = JSON.stringify({ shareId: 'share-1', encryptedSnapshot: 'cipher', padding: '' });
+	const padding = 'a'.repeat(size - base.length);
+
+	return JSON.stringify({ shareId: 'share-1', encryptedSnapshot: 'cipher', padding });
 }
 
 describe('readSnapshotRequest', () => {
@@ -39,6 +48,66 @@ describe('readSnapshotRequest', () => {
 
 	test('throws HttpError for malformed JSON', async () => {
 		await expect(readSnapshotRequest(jsonRequest('{invalid'))).rejects.toBeInstanceOf(HttpError);
+	});
+
+	test('accepts encryptedSnapshot at 128 KiB UTF-8', async () => {
+		const body = { shareId: 'share-1', encryptedSnapshot: 'a'.repeat(128 * 1024) };
+
+		await expect(readSnapshotRequest(jsonRequest(body))).resolves.toEqual(body);
+	});
+
+	test('accepts multibyte encryptedSnapshot within 128 KiB UTF-8 bytes', async () => {
+		const encryptedSnapshot = 'д'.repeat(64 * 1024);
+		const body = { shareId: 'share-1', encryptedSnapshot };
+
+		await expect(readSnapshotRequest(jsonRequest(body))).resolves.toEqual(body);
+	});
+
+	test.each([
+		['one byte over 128 KiB', 'a'.repeat(128 * 1024 + 1)],
+		['multibyte string over 128 KiB UTF-8 bytes', 'д'.repeat(64 * 1024 + 1)]
+	])('rejects encryptedSnapshot with %s', async (_label, encryptedSnapshot) => {
+		await expect(readSnapshotRequest(jsonRequest({ shareId: 'share-1', encryptedSnapshot }))).rejects.toMatchObject({
+			status: 413,
+			message: 'Payload Too Large'
+		});
+	});
+
+	test('accepts request body at 160 KiB', async () => {
+		await expect(readShareIdRequest(jsonRequest(createBodyOfSize(MAX_REQUEST_BODY_BYTES)))).resolves.toEqual({
+			shareId: 'share-1'
+		});
+	});
+
+	test('rejects request body one byte over 160 KiB', async () => {
+		await expect(
+			readShareIdRequest(jsonRequest(createBodyOfSize(MAX_REQUEST_BODY_BYTES + 1)))
+		).rejects.toMatchObject({
+			status: 413,
+			message: 'Payload Too Large'
+		});
+	});
+
+	test('rejects Content-Length over 160 KiB', async () => {
+		const request = jsonRequest({ shareId: 'share-1' }, {
+			'Content-Length': String(MAX_REQUEST_BODY_BYTES + 1)
+		});
+
+		await expect(readShareIdRequest(request)).rejects.toMatchObject({
+			status: 413,
+			message: 'Payload Too Large'
+		});
+	});
+
+	test('does not trust a small Content-Length header', async () => {
+		const request = jsonRequest(createBodyOfSize(MAX_REQUEST_BODY_BYTES + 1), {
+			'Content-Length': '1'
+		});
+
+		await expect(readShareIdRequest(request)).rejects.toMatchObject({
+			status: 413,
+			message: 'Payload Too Large'
+		});
 	});
 });
 
