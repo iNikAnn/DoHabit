@@ -17,6 +17,19 @@ interface PendingRefresh {
 
 const inFlightRefreshes = new Map<string, PendingRefresh>();
 
+// Runtime-only throttle state; reload triggers the start refresh anyway
+const REFRESH_THROTTLE_MS = 10 * 60 * 1000;
+const lastRefreshAt = new Map<string, number>();
+
+/**
+ * Checks whether an automatic refresh of the share is allowed by the throttle.
+ */
+function shouldRefreshSharedHabit(shareId: string, now = Date.now()): boolean {
+	const last = lastRefreshAt.get(shareId);
+
+	return last === undefined || now - last >= REFRESH_THROTTLE_MS;
+}
+
 async function executeRefresh(
 	params: RefreshSharedHabitParams,
 	controller: AbortController
@@ -50,6 +63,8 @@ async function executeRefresh(
 
 	// A revoked share no longer exists on the owner side
 	if (res.status === 'not-found') {
+		lastRefreshAt.delete(shareId);
+
 		dispatch({
 			type: 'deleteSharedHabit',
 			payload: { shareId }
@@ -68,6 +83,9 @@ function refreshSharedHabit(params: RefreshSharedHabitParams): Promise<SharedHab
 	const existingRefresh = inFlightRefreshes.get(shareId);
 
 	if (existingRefresh) return existingRefresh.promise;
+
+	// Stamped before the request so a paired focus/visibilitychange event sees the throttle
+	lastRefreshAt.set(shareId, Date.now());
 
 	const controller = new AbortController();
 	params.setRefreshing(shareId, true);
@@ -99,8 +117,9 @@ function cancelSharedHabitRefresh(shareId: string): void {
 	if (!pending) return;
 
 	inFlightRefreshes.delete(shareId);
+	lastRefreshAt.delete(shareId);
 	pending.controller.abort();
 	pending.setRefreshing(shareId, false);
 }
 
-export { refreshSharedHabit, cancelSharedHabitRefresh };
+export { refreshSharedHabit, cancelSharedHabitRefresh, shouldRefreshSharedHabit };

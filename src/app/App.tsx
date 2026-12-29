@@ -5,7 +5,7 @@ import { AppRouter } from './providers';
 import PWABadge from '../PWABadge';
 import { useCheckAchievements } from '@features/check-achievements';
 import { useBackupReminder } from '@features/data-management/backup-reminder';
-import { useRefreshSharedHabitsOnStart } from '@features/share-habit';
+import { useAutoRefreshSharedHabits } from '@features/share-habit';
 import { useSettingsStore, useTheme } from '@entities/settings';
 import { useSystemMotion } from '@shared/lib/react';
 import { Dialog, Drawer } from '@shared/ui';
@@ -16,7 +16,7 @@ function App() {
 	const theme = useTheme();
 	useCheckAchievements();
 	useBackupReminder();
-	useRefreshSharedHabitsOnStart();
+	useAutoRefreshSharedHabits();
 
 	return (
 		<MotionConfig skipAnimations={!settings.isAnimationsEnabled || hasReducedMotion}>
