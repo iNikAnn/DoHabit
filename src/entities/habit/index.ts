@@ -17,5 +17,6 @@ export { getCompletedDatesSet } from './lib/getCompletedDatesSet';
 export { getCompletionCountPerDay } from './lib/getCompletionCountPerDay';
 export { getCompletionCountPerMonth } from './lib/getCompletionCountPerMonth';
 export { getStreaks } from './lib/getStreaks';
+export { getYearCompletionRate } from './lib/getYearCompletionRate';
 export { getTodayProgress } from './lib/getTodayProgress';
 export { isYesterdayCompleted } from './lib/isYesterdayCompleted';
