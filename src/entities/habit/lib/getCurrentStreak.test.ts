@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { formatDate } from '@shared/lib/date-time';
 import { getCurrentStreak } from './getCurrentStreak';
 
@@ -14,6 +14,15 @@ function dateDaysAgo(daysAgo: number): string {
 }
 
 describe('getCurrentStreak', () => {
+	beforeEach(() => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2026, 6, 10, 12, 0));
+	});
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
 	test('returns zero without completions', () => {
 		expect(getCurrentStreak([])).toBe(0);
 	});

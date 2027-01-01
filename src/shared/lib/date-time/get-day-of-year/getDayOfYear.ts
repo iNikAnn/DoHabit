@@ -1,4 +1,4 @@
-import { DAY_MS } from '@shared/const/date-time';
+import { DAY_MS } from '@shared/const';
 
 /**
  * Returns the ordinal day number of the date within its year.

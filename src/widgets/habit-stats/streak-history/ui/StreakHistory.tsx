@@ -64,7 +64,7 @@ function StreakHistory({ streaks }: StreakHistoryProps) {
 			extra={(
 				<Button
 					variant='secondary'
-					aria-label={t('habits.stats.streakFilterTitle')}
+					aria-label={`${t('habits.stats.streakFilterTitle')}: ${minStreak}+`}
 					style={{ width: 'var(--badge-target-size)', padding: 0 }}
 					onClick={handleOpenFilter}
 				>

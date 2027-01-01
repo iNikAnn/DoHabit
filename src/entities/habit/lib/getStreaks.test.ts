@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { formatDate } from '@shared/lib/date-time';
 import { getStreaks } from './getStreaks';
 
@@ -14,6 +14,15 @@ function dateDaysAgo(daysAgo: number): string {
 }
 
 describe('getStreaks', () => {
+	beforeEach(() => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date(2026, 6, 10, 12, 0));
+	});
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
 	test('returns empty result without completions', () => {
 		expect(getStreaks([])).toEqual({
 			allStreaks: [],
@@ -71,5 +80,20 @@ describe('getStreaks', () => {
 
 		expect(result.currentStreak).toBe(0);
 		expect(result.longestStreak).toBe(2);
+	});
+
+	test('keeps current streak shorter than the longest one', () => {
+		const result = getStreaks(createDays([
+			dateDaysAgo(0),
+			dateDaysAgo(1),
+			dateDaysAgo(4),
+			dateDaysAgo(5),
+			dateDaysAgo(6),
+			dateDaysAgo(7),
+			dateDaysAgo(8)
+		]));
+
+		expect(result.currentStreak).toBe(2);
+		expect(result.longestStreak).toBe(5);
 	});
 });

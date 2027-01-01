@@ -40,6 +40,7 @@ function TotalCompletedMetric({ days, year }: Props) {
 				<div
 					className={styles.progress}
 					style={{ backgroundColor: PROGRESS_TRACK_BG }}
+					aria-hidden
 				>
 					<div
 						className={styles.progressFill}

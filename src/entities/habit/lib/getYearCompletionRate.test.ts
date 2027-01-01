@@ -20,6 +20,12 @@ describe('getYearCompletionRate', () => {
 		expect(rate).toEqual({ completed: 100, totalDays: 183, percent: 55 });
 	});
 
+	test('uses elapsed days for the current leap year', () => {
+		const rate = getYearCompletionRate(30, 2024, new Date(2024, 1, 29));
+
+		expect(rate).toEqual({ completed: 30, totalDays: 60, percent: 50 });
+	});
+
 	test('returns zero percent without completions', () => {
 		const rate = getYearCompletionRate(0, 2025, new Date(2026, 0, 15));
 

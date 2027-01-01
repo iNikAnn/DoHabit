@@ -38,14 +38,12 @@ function HabitStatisticsPage() {
 
 	// Selected year and its days
 	const currYear = new Date().getFullYear();
-	const earliestYear = new Date(
-		completedDays.at(-1)?.date ?? String(currYear)
-	).getFullYear();
+	const earliestYear = Number(
+		completedDays.at(-1)?.date.slice(0, 4) ?? currYear
+	);
 	const [selectedYear, setSelectedYear] = useState(currYear);
 	const selectedDays = useMemo(
-		() => completedDays.filter(
-			(day) => new Date(day.date).getFullYear() === selectedYear
-		),
+		() => completedDays.filter((day) => day.date.startsWith(`${selectedYear}-`)),
 		[completedDays, selectedYear]
 	);
 
