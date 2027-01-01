@@ -1,5 +1,5 @@
 import styles from './HabitStatisticsPage.module.css';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { type ChartOptions } from 'chart.js';
@@ -8,41 +8,62 @@ import { StreakHistory } from '@widgets/habit-stats/streak-history';
 import { StreakOverview } from '@widgets/habit-stats/streak-overview';
 import { TotalCompletedMetric } from '@widgets/habit-stats/total-completed-metric';
 import { WeekdayChart } from '@widgets/habit-stats/weekday-chart';
-import { getCompletedDatesSet, getStreaks, useHabitsStore } from '@entities/habit';
+import {
+	getCompletedDatesSet,
+	getCurrentStreak,
+	getYearStreaks,
+	useHabitsStore
+} from '@entities/habit';
 import { getPaletteStyle } from '@shared/lib/theme';
 import { Calendar, useDialogStore, YearPicker } from '@shared/ui';
 import { useRouteState } from '@shared/lib/router';
 
 function HabitStatisticsPage() {
+	// Localization, navigation, and stores
 	const { t } = useTranslation();
 	const { habitId } = useRouteState<'STATISTICS'>();
 	const habits = useHabitsStore((s) => s.habits);
-	const habit = habits.find((h) => h.id === habitId);
 	const openDialog = useDialogStore((s) => s.open);
 
+	// Habit and palette
+	const habit = useMemo(
+		() => habits.find((h) => h.id === habitId),
+		[habits, habitId]
+	);
 	const paletteStyle = getPaletteStyle(habit?.colorIndex ?? 0);
+	const completedDays = useMemo(
+		() => habit?.completedDays ?? [],
+		[habit]
+	);
 
-	const completedDays = habit ? habit.completedDays : [];
-
-	// --- Selected Year:START ---
+	// Selected year and its days
 	const currYear = new Date().getFullYear();
 	const earliestYear = new Date(
 		completedDays.at(-1)?.date ?? String(currYear)
 	).getFullYear();
-
 	const [selectedYear, setSelectedYear] = useState(currYear);
-	// --- Selected Year:END ---
-
-	const selectedDays = completedDays.filter(
-		(day) => new Date(day.date).getFullYear() === selectedYear
+	const selectedDays = useMemo(
+		() => completedDays.filter(
+			(day) => new Date(day.date).getFullYear() === selectedYear
+		),
+		[completedDays, selectedYear]
 	);
 
-	// --- Streaks:START ---
-	const { currentStreak } = getStreaks(completedDays);
-	const { allStreaks, longestStreak } = getStreaks(selectedDays);
-	const filteredStreaks = allStreaks.filter((s) => s.length > 1);
-	// --- Streaks:END ---
+	// Streaks
+	const currentStreak = useMemo(
+		() => getCurrentStreak(completedDays),
+		[completedDays]
+	);
+	const { allStreaks, longestStreak } = useMemo(
+		() => getYearStreaks(completedDays, selectedYear),
+		[completedDays, selectedYear]
+	);
+	const filteredStreaks = useMemo(
+		() => allStreaks.filter((s) => s.length > 1),
+		[allStreaks]
+	);
 
+	// Chart options and palette color for canvas
 	const chartOptions: ChartOptions<'bar' | 'line'> = {
 		scales: {
 			x: {
@@ -66,6 +87,7 @@ function HabitStatisticsPage() {
 	const computedColor = getComputedStyle(tempDiv).color;
 	tempDiv.remove();
 
+	// Actions
 	const handleOpenYearCalendar = () => {
 		openDialog({
 			title: t('habits.stats.yearCalendarTitle', { year: selectedYear }),
@@ -98,7 +120,7 @@ function HabitStatisticsPage() {
 			/>
 
 			<StreakOverview
-				currentStreak={currentStreak}
+				currentStreak={selectedYear === currYear ? currentStreak : undefined}
 				longestStreak={longestStreak}
 			/>
 

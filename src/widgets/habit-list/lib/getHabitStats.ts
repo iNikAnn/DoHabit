@@ -1,4 +1,4 @@
-import { getStreaks, getTodayProgress, type Habit, isYesterdayCompleted } from '@entities/habit';
+import { getCurrentStreak, getTodayProgress, type Habit, isYesterdayCompleted } from '@entities/habit';
 
 /**
  * Get stats for a specific habit.
@@ -11,7 +11,7 @@ function getHabitStats(habit: Habit) {
 
 	const isYdayCompleted = isYesterdayCompleted(completedDays);
 	const { isCompleted: isTodayCompleted } = getTodayProgress(habit);
-	const { currentStreak } = getStreaks(completedDays);
+	const currentStreak = getCurrentStreak(completedDays);
 
 	return {
 		isTodayCompleted,

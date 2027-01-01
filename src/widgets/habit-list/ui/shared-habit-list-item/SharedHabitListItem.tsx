@@ -6,7 +6,7 @@ import { getCardMotionProps } from '../../model/animations';
 import { useSharedHabitActions } from '../../model/useSharedHabitActions';
 import {
 	getCompletedDatesSet,
-	getStreaks,
+	getCurrentStreak,
 	HabitCard
 } from '@entities/habit';
 import { type SharedHabit, useSharedHabitsStore } from '@entities/shared-habit';
@@ -57,7 +57,7 @@ const SharedHabitListItem = memo((props: SharedHabitListItemProps) => {
 	);
 
 	const currentStreak = useMemo(
-		() => getStreaks(completedDays).currentStreak,
+		() => getCurrentStreak(completedDays),
 		[completedDays]
 	);
 

@@ -5,7 +5,7 @@ import { FaFire } from 'react-icons/fa';
 import { Card } from '@shared/ui';
 
 interface StreakOverviewProps {
-	currentStreak: number;
+	currentStreak?: number;
 	longestStreak: number;
 }
 
@@ -25,20 +25,22 @@ function StreakOverview(props: StreakOverviewProps) {
 
 	return (
 		<div className={styles.wrapper}>
-			<Card
-				title={t('habits.stats.currentStreak')}
-				description={t('habits.stats.streak')}
-				badgeIcon={<FaFire />}
-				badgeColors={{
-					bg: CURRENT_BG,
-					color: '#ed602c'
-				}}
-				style={{ backgroundColor: CURRENT_BG }}
-			>
-				<div className={styles.content}>
-					{currentStreak}
-				</div>
-			</Card>
+			{currentStreak !== undefined && (
+				<Card
+					title={t('habits.stats.currentStreak')}
+					description={t('habits.stats.streak')}
+					badgeIcon={<FaFire />}
+					badgeColors={{
+						bg: CURRENT_BG,
+						color: '#ed602c'
+					}}
+					style={{ backgroundColor: CURRENT_BG }}
+				>
+					<div className={styles.content}>
+						{currentStreak}
+					</div>
+				</Card>
+			)}
 
 			<Card
 				title={t('habits.stats.longestStreak')}
