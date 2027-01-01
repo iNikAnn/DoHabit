@@ -4,9 +4,11 @@ export { extractYearsFromTimeline } from './extract-years-from-timeline/extractY
 export { formatDate } from './format-date/formatDate';
 export { formatRelativeTime } from './format-relative-time/formatRelativeTime';
 export { getDatesRange } from './get-dates-range/getDatesRange';
+export { getDayOfYear } from './get-day-of-year/getDayOfYear';
 export { getDaysInMonth } from './get-days-in-month/getDaysInMonth';
 export { getMonthLabels } from './get-month-labels/getMonthLabels';
 export { getMonthStartOffset } from './get-month-start-offset/getMonthStartOffset';
 export { getWeekdayLabels } from './get-weekday-labels/getWeekdayLabels';
 export { getYearBoundaries } from './get-year-boundaries/getYearBoundaries';
 export { getYesterday } from './get-yesterday/getYesterday';
+export { isLeapYear } from './is-leap-year/isLeapYear';
