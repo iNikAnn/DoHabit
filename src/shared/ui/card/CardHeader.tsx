@@ -32,6 +32,8 @@ function CardHeader(props: CardHeaderProps) {
 
 			{(extra || badgeIcon) && (
 				<div className={styles.actions}>
+					{extra}
+
 					{badgeIcon && (
 						<div
 							style={{
@@ -44,8 +46,6 @@ function CardHeader(props: CardHeaderProps) {
 							{badgeIcon}
 						</div>
 					)}
-
-					{extra}
 				</div>
 			)}
 		</div>

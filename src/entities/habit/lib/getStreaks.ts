@@ -5,7 +5,7 @@ import { type Streak } from '@shared/model';
 
 interface HabitStreaks {
 	allStreaks: Streak[];
-	currentStreak: number
+	currentStreak: number;
 	longestStreak: number;
 }
 
@@ -14,59 +14,50 @@ interface HabitStreaks {
  * based on completed days.
  */
 function getStreaks(completedDays: CompletedDay[]): HabitStreaks {
-	// Return 'zero streaks' if the input array is empty
-	if (completedDays[0] === undefined) {
+	const totalDays = completedDays.length;
+	if (totalDays === 0) {
 		return { allStreaks: [], currentStreak: 0, longestStreak: 0 };
 	}
 
 	const allStreaks: Streak[] = [];
-	let currentSeries = 1;
+	let longestStreak = 0;
+
+	let streakLength = 1;
+	let streakStart = completedDays[0].date;
 	let streakEnd = completedDays[0].date;
+	let previousTs = new Date(completedDays[0].date).getTime();
 
-	// Map dates to timestamps
-	const daysWithTs = completedDays.map((day) => ({
-		date: day.date,
-		ts: new Date(day.date).getTime()
-	}));
+	for (let i = 1; i < totalDays; i++) {
+		const date = completedDays[i].date;
+		const ts = new Date(date).getTime();
 
-	// Iterate through the array to get ALL streaks
-	daysWithTs.forEach((day, i) => {
-		const nextDay = daysWithTs[i + 1];
+		if (previousTs - ts === DAY_MS) {
+			streakLength += 1;
+			streakStart = date;
+		} else {
+			allStreaks.push({ length: streakLength, start: streakStart, end: streakEnd });
+			longestStreak = Math.max(longestStreak, streakLength);
 
-		if (nextDay) {
-			// Check if the next day is exactly one day apart
-			if ((day.ts - nextDay.ts) / DAY_MS === 1) {
-				currentSeries++;
-				return; // Keep extending the current streak
-			}
+			streakLength = 1;
+			streakStart = date;
+			streakEnd = date;
 		}
 
-		// Streak broken or end of array reached - save the result
-		allStreaks.push({
-			length: currentSeries,
-			start: day.date,
-			end: streakEnd
-		});
+		previousTs = ts;
+	}
 
-		// Reset for the next streak
-		if (nextDay) {
-			currentSeries = 1;
-			streakEnd = nextDay.date;
-		}
-	});
+	allStreaks.push({ length: streakLength, start: streakStart, end: streakEnd });
+	longestStreak = Math.max(longestStreak, streakLength);
 
 	const todayMs = new Date(formatDate(new Date())).getTime();
 	const lastCompletedMs = new Date(completedDays[0].date).getTime();
+	const daysSinceLastCompletion = (todayMs - lastCompletedMs) / DAY_MS;
 
 	// Streak is active if the last completion was today or yesterday
-	const isStreakActive = (todayMs - lastCompletedMs) / DAY_MS <= 1;
-	const currentStreak = isStreakActive ? (allStreaks[0]?.length ?? 0) : 0;
+	const isStreakActive = daysSinceLastCompletion >= 0 && daysSinceLastCompletion <= 1;
+	const currentStreak = isStreakActive ? allStreaks[0].length : 0;
 
-	return {
-		allStreaks,
-		currentStreak,
-		longestStreak: Math.max(0, ...allStreaks.map((s) => s.length))
-	};
+	return { allStreaks, currentStreak, longestStreak };
 }
 
 export { getStreaks };
