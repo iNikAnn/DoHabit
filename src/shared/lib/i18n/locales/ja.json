@@ -275,7 +275,7 @@
 			"streakHistoryDesc": "2日以上の連続記録",
 			"streakHistoryTitle": "連続履歴",
 			"title": "統計",
-			"totalCompletedDesc": "今年の合計完了回数",
+			"totalCompletedDesc": "{{year}}年の合計完了回数",
 			"totalCompletedTitle": "総完了数",
 			"weekdayChartDesc": "曜日ごとの達成内訳",
 			"weekdayChartTitle": "曜日別達成数",

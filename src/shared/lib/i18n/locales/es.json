@@ -276,7 +276,7 @@
 			"streakHistoryDesc": "Muestra rachas de 2 días o más",
 			"streakHistoryTitle": "Historial de rachas",
 			"title": "Estadísticas",
-			"totalCompletedDesc": "Veces cumplido durante este año",
+			"totalCompletedDesc": "Veces cumplido en {{year}}",
 			"totalCompletedTitle": "Cumplimientos totales",
 			"weekdayChartDesc": "Distribución de cumplimientos por día",
 			"weekdayChartTitle": "Cumplimientos por día",

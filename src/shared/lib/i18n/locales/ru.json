@@ -278,7 +278,7 @@
 			"streakHistoryDesc": "Серии от 2 дней",
 			"streakHistoryTitle": "История серий",
 			"title": "Статистика",
-			"totalCompletedDesc": "За этот год",
+			"totalCompletedDesc": "За {{year}} год",
 			"totalCompletedTitle": "Выполнено раз",
 			"weekdayChartDesc": "Распределение активности по дням",
 			"weekdayChartTitle": "Выполнения по дням недели",

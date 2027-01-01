@@ -276,7 +276,7 @@
 			"streakHistoryDesc": "Shows streaks of 2 days or more",
 			"streakHistoryTitle": "Streak history",
 			"title": "Statistics",
-			"totalCompletedDesc": "Times completed during this year",
+			"totalCompletedDesc": "Times completed in {{year}}",
 			"totalCompletedTitle": "Total completions",
 			"weekdayChartDesc": "Distribution of completions across days",
 			"weekdayChartTitle": "Completions by weekday",

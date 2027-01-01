@@ -110,6 +110,7 @@ function HabitStatisticsPage() {
 
 			<TotalCompletedMetric
 				days={selectedDays}
+				year={selectedYear}
 			/>
 
 			<MonthlyChart

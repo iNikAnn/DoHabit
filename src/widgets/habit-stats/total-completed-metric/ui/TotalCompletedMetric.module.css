@@ -1,6 +1,34 @@
 .content {
 	display: flex;
-	justify-content: center;
-	font-size: 40px;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.stats {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.count {
+	font-size: 2.6rem;
 	font-weight: bold;
+	line-height: 1;
+}
+
+.percent {
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: var(--color-secondary);
+}
+
+.progress {
+	height: 10px;
+	overflow: hidden;
+	border-radius: 999px;
+}
+
+.progressFill {
+	height: 100%;
+	border-radius: inherit;
 }
