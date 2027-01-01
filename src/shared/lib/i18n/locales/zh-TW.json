@@ -1,0 +1,589 @@
+{
+  "achievements": {
+    "desc": "追蹤里程碑與進度",
+    "groups": {
+      "onboarding": "新手入門"
+    },
+    "items": {
+      "accumulated-year": {
+        "desc": "你累計完成了同一個習慣 365 次！當然，中間有過中斷、幾週的懶散，偶爾還會陷入存在危機……不過呢，從數學上來看，這不就湊成一整年了嗎！",
+        "title": "一年……算是吧"
+      },
+      "compact-calendar": {
+        "desc": "砰！你已將日曆切換為緊湊檢視。密度拉滿，干擾歸零。",
+        "hint": "啟用緊湊日曆",
+        "title": "空間管理大師"
+      },
+      "diane-morning-log": {
+        "desc": "「黛安，早上 7:30……」你在 9:00 前寫下了一則筆記。來杯超棒的咖啡和甜甜圈吧——庫柏探員一定會認可你的晨間日常！",
+        "title": "早安，黛安"
+      },
+      "first-archive": {
+        "desc": "眼不見，但不遺忘。你已成功封存你的第一個習慣。",
+        "hint": "封存一個習慣",
+        "title": "重新開始"
+      },
+      "first-note": {
+        "desc": "你剛建立了你的第一則筆記。繼續記錄你的想法吧。",
+        "hint": "建立你的第一則筆記",
+        "title": "第一則筆記"
+      },
+      "fresh-start": {
+        "desc": "歡迎加入！你剛建立了你的第一個習慣。讓我們堅持下去。",
+        "hint": "建立你的第一個習慣",
+        "title": "全新開始"
+      },
+      "gotham-protector": {
+        "desc": "你在 00:00 之後寫了一則筆記。是什麼讓你睡不著？你是在守護高譚市，還是又想太多了？",
+        "title": "黑暗騎士"
+      },
+      "gravity-falls-journal": {
+        "desc": "你正積極寫下你的想法與異常現象。在奧勒岡州的某處，迪普·派恩斯正拼命想找到你的筆記本，來解開你人生的謎團！",
+        "title": "日誌 #4"
+      },
+      "habit-vacation-over": {
+        "desc": "你在中斷 21 天以上後回到了這個習慣。友善提醒一下：規則是連續堅持 21 天來養成習慣，而不是放它三週假！不過，歡迎回來！",
+        "title": "習慣養成"
+      },
+      "ill-be-back": {
+        "desc": "你已封存 5 個習慣——畢竟能收集，為什麼要真的去做呢？",
+        "title": "我會回來的"
+      },
+      "main-quest-abandoned": {
+        "desc": "世界即將毀滅，奧杜因來了，但你已連續 7 天忽視這個習慣。典型的龍裔行為。讓我們猜猜，你是去追蝴蝶了？",
+        "title": "龍裔可以等"
+      },
+      "new-years-resolution": {
+        "desc": "你打破了詛咒！在 1 月 1 日、其他人都還在睡覺時，開始並完成了一個習慣。",
+        "title": "新年，新我"
+      },
+      "not-twitter-approved": {
+        "desc": "太棒了！你寫了一則超過 140 個字元的筆記。以前這絕對塞不進一則推文，但你現在已擺脫那些古老的限制。繼續寫吧！",
+        "title": "推特不核准"
+      },
+      "overachiever-day": {
+        "desc": "哇，一天三個習慣！誰知道你有這麼多空閒時間？拖延的樣子很適合你！",
+        "title": "今日成就超標者！"
+      },
+      "perfect-day": {
+        "desc": "你有 3 個或更多習慣，而且每一個都完成了！",
+        "title": "完美的一天！"
+      },
+      "perfect-year": {
+        "desc": "365 天的絕對自律。你從 1 月 1 日開始，整年沒有漏掉任何一天。",
+        "title": "日曆征服者"
+      },
+      "storage_info": {
+        "desc": "閱讀資料儲存資訊，了解你的習慣如何儲存。",
+        "hint": "閱讀資料儲存資訊",
+        "title": "資料守護者"
+      },
+      "time-traveler": {
+        "desc": "你已正式掌握假裝有生產力的藝術——五次了！",
+        "title": "我發誓我有做！"
+      },
+      "tolstoy-mode": {
+        "desc": "令人印象深刻！你的筆記總字元數足以讓列夫·托爾斯泰相形見絀。",
+        "title": "戰爭與和平及其他"
+      }
+    },
+    "list": {
+      "emptyDesc": "定期使用應用程式，解鎖稀有成就！",
+      "emptyTitle": "尚無成就"
+    },
+    "notification": {
+      "desc": "似乎有新成就已解鎖！\\n你可以在成就區查看。",
+      "title": "成就已解鎖！"
+    },
+    "title": "成就"
+  },
+  "app": {
+    "errorBoundary": {
+      "desc": "試著重新載入。如果沒有幫助，請重設應用程式資料（你的進度會儲存為備份）。",
+      "dialogs": {
+        "resetConfirm": "備份你的資料並重設應用程式？"
+      },
+      "title": "糟糕！發生錯誤"
+    },
+    "update": {
+      "text": "請點擊重新載入按鈕以同步最新功能。",
+      "title": "更新已就緒！"
+    }
+  },
+  "common": {
+    "all": "全部",
+    "anonymous": "匿名",
+    "app": "應用程式",
+    "cancel": "取消",
+    "clear": "清除",
+    "close": "關閉",
+    "confirm": "確認",
+    "continue": "繼續",
+    "day": "天",
+    "end": "結束",
+    "habits": "習慣",
+    "icon": "圖示",
+    "info": "資訊",
+    "loading": "載入中...",
+    "logo": "標誌",
+    "notifications": {
+      "copyError": "複製失敗。",
+      "copySuccess": "已複製！"
+    },
+    "ok": "確定",
+    "password": "密碼",
+    "reload": "重新載入",
+    "screenshot": "螢幕截圖",
+    "settings": "設定",
+    "showLess": "顯示較少",
+    "showMore": "顯示更多",
+    "start": "開始",
+    "status": "狀態",
+    "support": "支援",
+    "theme": {
+      "auto": "自動",
+      "dark": "深色",
+      "light": "淺色"
+    },
+    "ui": "介面",
+    "version": "版本"
+  },
+  "habits": {
+    "actions": {
+      "archive": "封存習慣",
+      "create": "建立習慣",
+      "createNew": "建立新習慣",
+      "delete": "刪除習慣",
+      "doneYesterday": "昨日完成",
+      "edit": "編輯習慣",
+      "notes": "筆記",
+      "share": "分享圖片",
+      "shareProgress": "分享進度",
+      "undoYesterday": "復原昨日",
+      "update": "儲存變更"
+    },
+    "addByCode": {
+      "description": "輸入你從習慣擁有者收到的分享代碼。",
+      "errors": {
+        "alreadyAdded": "此分享習慣已新增。",
+        "decrypt": "無法解密此分享習慣。",
+        "invalidCode": "分享代碼無效。請檢查代碼後再試。",
+        "invalidSnapshot": "分享習慣資料無效。",
+        "network": "無法載入分享習慣。請檢查連線後再試。",
+        "notFound": "找不到此分享代碼，或它已不再有效。",
+        "ownShare": "你無法新增自己的分享習慣。"
+      },
+      "load": "載入",
+      "loading": "載入中...",
+      "placeholder": "分享代碼",
+      "successDescription": "你現在可以在分享習慣清單中找到它。",
+      "successTitle": "已新增分享習慣",
+      "title": "以代碼新增"
+    },
+    "addMenu": {
+      "byCode": "以代碼新增",
+      "new": "新習慣",
+      "title": "新增習慣"
+    },
+    "dialogs": {
+      "archiveDescription": "你之後可以從封存中還原它。",
+      "archiveTitle": "封存習慣？",
+      "deleteDescription": "已刪除的資料無法復原。",
+      "deleteTitle": "刪除習慣？",
+      "manageTitle": "管理習慣",
+      "restoreDescription": "它將回到你的進行中習慣。",
+      "restoreTitle": "還原習慣？"
+    },
+    "form": {
+      "colorDesc": "圓點標示已使用的顏色。你仍可重複使用。",
+      "colorTitle": "顏色",
+      "errors": {
+        "alreadyExists": "已存在。"
+      },
+      "frequencyDesc": "你想每天重複此習慣的次數。",
+      "frequencyTitle": "頻率",
+      "iconDesc": "淡色圖示表示已使用。你仍可重複使用。",
+      "iconTitle": "圖示",
+      "namePlaceholder": "輸入習慣名稱...",
+      "nameTitle": "名稱",
+      "orderDesc": "習慣在清單中的位置。",
+      "orderSorting": {
+        "btnAlreadyAtBottom": "已在最下方",
+        "btnAlreadyAtTop": "已在最上方",
+        "btnMoveToBottom": "移至最下方",
+        "btnMoveToTop": "移至最上方",
+        "btnStepDown": "下移一步",
+        "btnStepUp": "上移一步"
+      },
+      "orderTitle": "順序"
+    },
+    "list": {
+      "createFirst": "建立第一個習慣",
+      "emptyActiveDesc": "何不現在就建立一個？",
+      "emptyActiveTitle": "找不到進行中的習慣",
+      "emptyArchivedDesc": "你可以透過編輯來封存習慣。",
+      "emptyArchivedTitle": "找不到已封存的習慣"
+    },
+    "share": {
+      "desc": "看看這個！",
+      "error": "產生圖片失敗。",
+      "notSupported": "不支援分享。",
+      "title": "分享"
+    },
+    "shared": {
+      "by": "由 {{name}} 提供",
+      "byDescription": "顯示在分享習慣卡片上的選填標籤。",
+      "byPlaceholder": "例如 Alice",
+      "byTitle": "作者標籤",
+      "delete": "刪除",
+      "deleteDescription": "它將從你的清單中移除。",
+      "deleteTitle": "移除分享習慣？",
+      "editBy": "變更標籤",
+      "refresh": "重新整理",
+      "refreshError": "無法重新整理分享習慣。請再試一次。",
+      "revokedBatch": "已撤銷 {{count}} 個分享習慣的存取權。它們已被移除。",
+      "revokedBatch_one": "已撤銷 {{count}} 個分享習慣的存取權。它已被移除。",
+      "revokedBatch_other": "已撤銷 {{count}} 個分享習慣的存取權。它們已被移除。",
+      "revokedInfo": "存取權已撤銷。分享習慣已被移除。",
+      "save": "儲存"
+    },
+    "shareProgress": {
+      "copy": "複製代碼",
+      "create": "建立代碼",
+      "createErrorDescription": "請檢查連線後再試。",
+      "createErrorTitle": "無法建立代碼",
+      "description": "建立代碼以分享你的習慣進度。任何持有代碼的人都能看到你完成的天數。他們無法標記天數或變更你的習慣。",
+      "prepared": "分享代碼：",
+      "preparing": "正在建立代碼...",
+      "readyDescription": "將此代碼分享給任何你想分享的人。",
+      "readyTitle": "你的代碼已就緒",
+      "revoke": "撤銷分享",
+      "revokedDescription": "分享代碼已失效。",
+      "revokeDescription": "持有舊代碼的任何人都將失去存取權。",
+      "revokedTitle": "已撤銷分享",
+      "revokeErrorDescription": "請再試一次。",
+      "revokeErrorTitle": "無法撤銷分享",
+      "revokeTitle": "撤銷分享？",
+      "revoking": "正在撤銷..."
+    },
+    "stats": {
+      "chartCompletions": "完成次數",
+      "currentStreak": "目前",
+      "longestStreak": "最長",
+      "monthlyChartDesc": "各月份的完成次數分布",
+      "monthlyChartTitle": "依月份的完成次數",
+      "streak": "連續紀錄",
+      "streakHistoryDesc": "顯示 2 天或以上的連續紀錄",
+      "streakHistoryTitle": "連續紀錄歷史",
+      "title": "統計",
+      "totalCompletedDesc": "今年完成的次數",
+      "totalCompletedTitle": "總完成次數",
+      "weekdayChartDesc": "各星期的完成次數分布",
+      "weekdayChartTitle": "依星期的完成次數",
+      "yearCalendarButton": "開啟 {{year}} 年日曆",
+      "yearCalendarTitle": "{{year}} 年日曆"
+    },
+    "tabs": {
+      "my": "我的",
+      "shared": "已分享"
+    }
+  },
+  "menu": {
+    "appearance": {
+      "animations": {
+        "desc": "轉場與介面效果",
+        "disabledBySystem": "已透過系統「減少動態效果」停用",
+        "title": "動畫"
+      },
+      "calendar": {
+        "compact": "緊湊",
+        "default": "預設",
+        "highlightToday": {
+          "title": "醒目提示今天"
+        },
+        "sectionTitle": "日曆",
+        "showDayNumbers": {
+          "desc": "僅適用於預設日曆",
+          "title": "顯示日期數字"
+        },
+        "showWeekdayNames": {
+          "desc": "僅適用於預設日曆",
+          "title": "顯示星期名稱"
+        },
+        "typeDesc": "目前：{{type}}",
+        "typeTitle": "緊湊日曆檢視"
+      },
+      "desc": "自訂應用程式外觀",
+      "language": {
+        "desc": "目前：{{lang}}",
+        "dialogs": {
+          "selectTitle": "選擇語言"
+        },
+        "title": "語言"
+      },
+      "theme": {
+        "desc": "目前：{{theme}}",
+        "dialogs": {
+          "selectThemeTitle": "選擇主題"
+        },
+        "selectTitle": "選擇主題",
+        "title": "主題"
+      },
+      "title": "外觀"
+    },
+    "archive": {
+      "desc": "檢視或管理已封存的習慣",
+      "title": "封存"
+    },
+    "dataManagement": {
+      "backup": {
+        "export": {
+          "desc": "將備份資料儲存到你的裝置",
+          "dialogs": {
+            "exportConfirm": "下載備份檔案到你的裝置？",
+            "passwordPrompt": {
+              "desc": "選填：輸入密碼以加強保護。",
+              "submitBtn": "下載備份",
+              "title": "加密備份"
+            }
+          },
+          "notifications": {
+            "error": "匯出備份資料失敗。",
+            "success": "備份檔案下載已開始。"
+          },
+          "title": "匯出"
+        },
+        "import": {
+          "desc": "從備份檔案上傳你的應用程式資料",
+          "dialogs": {
+            "passwordPrompt": {
+              "desc": "輸入密碼以解密備份：",
+              "title": "解密備份"
+            }
+          },
+          "notifications": {
+            "corrupted": "備份檔案已損毀。",
+            "error": "匯入期間發生錯誤。",
+            "newerVersion": "此備份是在較新的應用程式版本中建立的。請更新應用程式後再試。",
+            "success": "資料匯入成功！應用程式現在將重新載入。",
+            "unsupportedFormat": "不支援的備份檔案格式。請使用 DoHabit 匯出的備份。",
+            "wrongPassword": "解密失敗。密碼可能不正確，或檔案已損毀。"
+          },
+          "title": "匯入"
+        },
+        "lastBackup": "上次備份：{{time}}",
+        "noBackup": "尚無備份",
+        "sectionTitle": "備份"
+      },
+      "danger": {
+        "clearAll": {
+          "desc": "刪除所有應用程式資料",
+          "dialogs": {
+            "confirm": "確定要刪除所有應用程式資料嗎？\\n\\n這包括：\\n- 你的所有習慣\\n- 所有成就\\n- 所有日記項目\\n\\n此動作無法復原！",
+            "prompt": "若要確認，請輸入：「{{phrase}}」："
+          },
+          "notifications": {
+            "error": "動作已取消或短語不正確。",
+            "success": "所有資料已成功移除。應用程式現在將重新載入。"
+          },
+          "title": "全部清除"
+        },
+        "sectionTitle": "危險區"
+      },
+      "desc": "備份、還原或清除應用程式資料",
+      "info": {
+        "storage": {
+          "description": "你的習慣資料如何及儲存在何處",
+          "title": "資料儲存"
+        }
+      },
+      "reminder": {
+        "enabled": {
+          "desc": "取得匯出備份的提醒",
+          "title": "備份提醒"
+        },
+        "interval": {
+          "desc": "目前：{{interval}}",
+          "dialogs": {
+            "selectTitle": "選擇提醒間隔"
+          },
+          "options": {
+            "daily": "每天",
+            "monthly": "每月",
+            "weekly": "每週"
+          },
+          "title": "提醒間隔"
+        },
+        "notifications": {
+          "actions": {
+            "backup": "立即備份",
+            "later": "稍後"
+          },
+          "message": "是時候備份你的資料了。匯出備份檔案以妥善保存。",
+          "title": "備份提醒"
+        },
+        "sectionTitle": "備份提醒"
+      },
+      "title": "資料管理"
+    },
+    "shared": {
+      "feedback": {
+        "desc": "回報錯誤或建議新功能",
+        "title": "回報問題"
+      },
+      "gitHub": {
+        "desc": "檢視專案或參與貢獻",
+        "title": "GitHub 儲存庫"
+      },
+      "support": {
+        "desc": "捐款與排行榜前列",
+        "title": "支援專案"
+      }
+    },
+    "title": "選單"
+  },
+  "notes": {
+    "actions": {
+      "copy": "複製文字",
+      "delete": "刪除筆記",
+      "edit": "編輯筆記"
+    },
+    "dialogs": {
+      "deleteDescription": "已刪除的筆記無法還原。",
+      "deleteDescription_one": "已刪除的筆記無法還原。",
+      "deleteDescription_other": "已刪除的筆記無法還原。",
+      "deleteTitle": "刪除筆記？",
+      "deleteTitle_one": "刪除筆記？",
+      "deleteTitle_other": "刪除筆記？"
+    },
+    "form": {
+      "textPlaceholder": "在此輸入你的筆記..."
+    },
+    "list": {
+      "emptyDesc": "新增你的第一則筆記，開始追蹤你的進度與想法。",
+      "emptyTitle": "日記是空的",
+      "selected": "已選取筆記"
+    },
+    "notifications": {
+      "createSuccess": "筆記已建立！",
+      "deleteSuccess": "筆記已刪除！",
+      "editSuccess": "變更已儲存！"
+    },
+    "tags": {
+      "all": "所有標籤",
+      "emptyDesc": "若要建立標籤，只需在寫筆記時在任何字詞前加上井字號（#）。",
+      "emptyTitle": "找不到標籤",
+      "forYear": "{{year}} 年的標籤"
+    },
+    "title": "主要日記"
+  },
+  "storageInfo": {
+    "actions": {
+      "confirm": "我了解"
+    },
+    "intro": "應用程式將所有資料直接儲存在你的裝置上。",
+    "notice": "定期備份。備份是一個小小的 JSON 檔案，你可以將它移到任何裝置。",
+    "privacy": "完全隱私：沒有遠端伺服器、沒有雲端同步、沒有追蹤器。你的資料完全屬於你。",
+    "pwa": "為了更安全，請將此應用程式安裝到主畫面。已安裝的 PWA 儲存空間受作業系統保護，很少會被自動清除。",
+    "warning": "如果你透過一般瀏覽器使用，清除歷史紀錄或快取將會刪除你的習慣。"
+  },
+  "support": {
+    "actions": {
+      "checkingStatus": "正在檢查...",
+      "checkStatus": "檢查狀態",
+      "cooldownStatus": "等待 {{seconds}} 秒",
+      "copyAddress": "複製地址",
+      "copyAmount": "複製金額",
+      "donate": "進行捐款",
+      "submitPayment": "前往付款"
+    },
+    "allTimeTopTitle": "頂尖支持者",
+    "anonymousPaymentWarning": "未設定使用者名稱。付款將以匿名方式進行。",
+    "emptyDescription": "成為第一個支援此專案的人！",
+    "emptyTitle": "尚無捐款",
+    "errorDescription": "發生錯誤。請稍後再試。",
+    "errorTitle": "載入資料失敗",
+    "form": {
+      "amount": {
+        "description": "選擇金額或輸入自訂值（最低 ${{min}}）",
+        "placeholder": "自訂",
+        "title": "金額"
+      },
+      "crypto": {
+        "description": "選擇加密貨幣與網路",
+        "title": "付款方式"
+      },
+      "message": {
+        "description": "捐款 ${{min}} 或以上即可使用",
+        "placeholder": "輸入訊息",
+        "title": "訊息"
+      },
+      "title": "支援專案"
+    },
+    "notifications": {
+      "donationError": "處理捐款失敗。請再試一次。",
+      "statusChecked": "狀態：{{status}}",
+      "statusCheckError": "檢查狀態失敗。請再試一次。"
+    },
+    "recentTab": "近期",
+    "recentTitle": "近期捐款",
+    "status": {
+      "confirmed": "已確認",
+      "confirming": "確認中...",
+      "expired": "已過期",
+      "failed": "付款失敗",
+      "finished": "已完成",
+      "partiallyPaid": "部分付款",
+      "waiting": "等待付款"
+    },
+    "success": {
+      "title": "已收到捐款！"
+    },
+    "topTab": "排行榜"
+  },
+  "user": {
+    "avatarUrl": "頭像 URL",
+    "avatarUrlPlaceholder": "https://example.com/avatar.png",
+    "editProfile": "編輯個人檔案",
+    "username": "使用者名稱",
+    "usernameHint": "字母 A-Z、數字、- 與 _（2-20 個字元）",
+    "usernamePlaceholder": "輸入使用者名稱"
+  },
+  "welcome": {
+    "actions": {
+      "continue": "在瀏覽器中繼續",
+      "install": "安裝到裝置"
+    },
+    "benefits": {
+      "offline": {
+        "desc": "不需要網際網路連線。",
+        "title": "純離線"
+      },
+      "privacy": {
+        "desc": "沒有帳戶，沒有伺服器。",
+        "title": "100% 隱私"
+      },
+      "secure": {
+        "desc": "你的資料，由你掌控。",
+        "title": "你擁有資料"
+      },
+      "simplicity": {
+        "desc": "跳過設定，立即追蹤。",
+        "title": "立即開始"
+      }
+    },
+    "description": "一個輕量助手，具備視覺化統計、連續紀錄成就與內建進度日誌。",
+    "pwa": {
+      "chromeNudge": {
+        "text": "原生安裝支援 Chromium 系瀏覽器。\\n請在 Google Chrome 中開啟此應用程式，以將它安裝到你的裝置。",
+        "title": "需要 Google Chrome"
+      },
+      "ios": {
+        "steps": "在 Safari 中開啟此頁面，點選瀏覽器選單中的「分享」圖示，然後選擇「加入主畫面」。",
+        "title": "在 iOS 上安裝"
+      }
+    },
+    "titleLine1": "建立你的日常。",
+    "titleLine2": "擁有你的資料。"
+  }
+}
