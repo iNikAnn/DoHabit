@@ -54,13 +54,10 @@ function HabitStatisticsPage() {
 		() => getCurrentStreak(completedDays),
 		[completedDays]
 	);
+
 	const { allStreaks, longestStreak } = useMemo(
 		() => getYearStreaks(completedDays, selectedYear),
 		[completedDays, selectedYear]
-	);
-	const filteredStreaks = useMemo(
-		() => allStreaks.filter((s) => s.length > 1),
-		[allStreaks]
 	);
 
 	// Chart options and palette color for canvas
@@ -142,7 +139,7 @@ function HabitStatisticsPage() {
 			/>
 
 			<StreakHistory
-				streaks={filteredStreaks}
+				streaks={allStreaks}
 			/>
 		</div>
 	);

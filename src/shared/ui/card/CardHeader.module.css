@@ -38,6 +38,12 @@
     align-items: center;
 }
 
+.actions > button,
+.actions > a {
+    height: var(--badge-target-size);
+	border-radius: var(--border-radius-tertiary, 12px);
+}
+
 /* badge */
 .badge {
     display: flex;
